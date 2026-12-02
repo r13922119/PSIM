@@ -6,7 +6,7 @@
 # Refuses to move anything while run_batch1.sh or variant_finetune.py is running: a running queue keeps writing to the old paths.
 # Run from the PSIM folder:   bash exp_fixed_r08/move_to_env1202.sh
 set -u
-if pgrep -f run_batch1.sh > /dev/null || pgrep -f variant_finetune.py > /dev/null; then
+if pgrep -f "run_[b]atch1.sh" > /dev/null || pgrep -f "variant_[f]inetune.py" > /dev/null; then
   echo "run_batch1.sh or variant_finetune.py is still running; nothing moved"; exit 1
 fi
 mkdir -p logs_env1202

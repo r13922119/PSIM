@@ -15,7 +15,7 @@
 # run_batch1.sh's log and done file to logs_env1202/ too. From the PSIM folder:
 #   cd /project/dsp/r13922119/PSIM
 #   DRY=1 bash exp_fixed_r08/run_batch2.sh                                         # prints the 27 runs, trains nothing
-#   nohup bash -c 'while pgrep -f run_batch1.sh > /dev/null; do sleep 300; done; bash exp_fixed_r08/move_to_env1202.sh && bash exp_fixed_r08/run_batch2.sh' > /dev/null 2>&1 &
+#   nohup bash -c 'while pgrep -f "run_[b]atch1.sh" > /dev/null; do sleep 300; done; bash exp_fixed_r08/move_to_env1202.sh && bash exp_fixed_r08/run_batch2.sh' > /dev/null 2>&1 &
 # Time: about 8 h judging by the old runs (median 11, 18, 23 min for base, cl, clsvd).
 # Stop: pkill -f run_batch2.sh; pkill -f variant_finetune.py   (a cut-off run is not marked done). Start again: the same command.
 NAME=env1202; source ./v2_common.sh
