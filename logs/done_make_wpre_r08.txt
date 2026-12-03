@@ -1,0 +1,2 @@
+make_wpre envcheck s0 r=0.8|efdb065e
+make_wpre whiten fixed r=0.8 s1 s2 s3 tol1e-4|efdb065e
