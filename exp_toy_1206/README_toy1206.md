@@ -1,6 +1,6 @@
 # 第 3、4 章合成實驗（2026-12-06 22:39 至 12-07）
 
-- **狀態**：程式、輸出和圖放在 repo 的 `exp_toy_1206/`，檔案在同一層，沒有子資料夾。核對方式：在 repo 資料夾執行 `sha256sum -c exp_toy_1206/SHA256SUMS`。這份 README 是 2026-12-07 的修正版：改正第 4 節 tanh 那一句（第 5 節第 6 點），並把第 7 節改成攤平的檔案結構。Project 和簡報沒有動。
+- **狀態**：程式、輸出和圖放在 repo 的 `exp_toy_1206/`：程式在最上層，輸出在 `results_ch3/`、`results_ch4/`，圖在 `figs/`。核對方式：在 repo 資料夾執行 `sha256sum -c exp_toy_1206/SHA256SUMS`。這份 README 是 2026-12-07 的修正版：改正第 4 節 tanh 那一句（第 5 節第 6 點），第 7 節對應目前的資料夾結構。Project 和簡報沒有動。
 - **規格來源**：本對話 2026-12-06 你的決定，經 Gemini 轉述，我確認過：
   - 資料用 GMM；
   - 第 3 章主張改成「方向確定」，換成新圖；
@@ -190,20 +190,21 @@
   - `ch4_long.py`：收斂趨勢的探測；
   - `mech_receipt.py`、`robust_units.py`：機制收據和穩健性；
   - `plot_ch3.py`、`plot_ch4.py`：畫圖。
-- **輸出**（repo 的 `exp_toy_1206/`，全部在同一層）：
-  - 第 3 章：`summary_ch3.txt`、`ch3.npz`；
-  - 第 4 章：`summary_ch4.txt`、`ch4_<φ>.npz`、`mech_receipt_<φ>.txt`、`robust_units_<φ>.txt` / `.npz`；
-  - 圖：`fig_ch3.png`、`fig_ch4_tau.png`、`fig_ch4_decomp.png`、`fig_ch4_decomp_sep.png`、`fig_ch4_traj.png`；
-  - ΔW 權重約 8 MB 一個，不在 repo；`mech_receipt.py`、`robust_units.py` 需要它，要先重跑 `ch4.py main` 才會產生。
-- **重跑會寫到子資料夾**：程式預設把新輸出寫到 `exp_toy_1206/results_ch3/`、`exp_toy_1206/results_ch4/`，不會覆蓋同一層的現有檔。
-- **只從現有輸出重畫圖**（在 repo 資料夾執行）：
+- **輸出**：
+  - `results_ch3/`：`summary_ch3.txt`、`ch3.npz`；
+  - `results_ch4/`：`summary_ch4.txt`、`ch4_<φ>.npz`、`mech_receipt_<φ>.txt`、`robust_units_<φ>.txt` / `.npz`；
+  - `figs/`：`fig_ch3.png`、`fig_ch4_tau.png`、`fig_ch4_decomp.png`、`fig_ch4_decomp_sep.png`、`fig_ch4_traj.png`；
+  - ΔW 權重約 8 MB 一個，不在 repo；`mech_receipt.py`、`robust_units.py` 需要它，要先重跑 `ch4.py main` 才會產生在 `results_ch4/`。
+- **只從現有輸出重畫圖**（在 repo 資料夾執行；會覆寫 `figs/` 裡的圖，內容應逐位元相同）：
 
 ```
-python3 exp_toy_1206/plot_ch3.py exp_toy_1206/ch3.npz exp_toy_1206/fig_ch3.png
-python3 exp_toy_1206/plot_ch4.py exp_toy_1206 exp_toy_1206
+python3 exp_toy_1206/plot_ch3.py exp_toy_1206/results_ch3/ch3.npz exp_toy_1206/figs/fig_ch3.png
+python3 exp_toy_1206/plot_ch4.py exp_toy_1206/results_ch4 exp_toy_1206/figs
 ```
 
 - **從頭重跑**（在 repo 資料夾執行）：
+  - 新輸出會寫進 `results_ch3/`、`results_ch4/`，覆寫現有檔；`summary_ch4.txt` 是附加寫入；
+  - 跑完用 `git diff --stat exp_toy_1206` 看哪些檔變了。
 
 ```
 python3 exp_toy_1206/ch3.py
@@ -212,8 +213,8 @@ python3 exp_toy_1206/ch4.py main --seeds 20 --steps 60000 --decay 10000 --every 
 python3 exp_toy_1206/ch4.py main --seeds 20 --steps 60000 --decay 10000 --every 10000 --phis tanh
 python3 exp_toy_1206/mech_receipt.py relu
 python3 exp_toy_1206/robust_units.py relu
-python3 exp_toy_1206/plot_ch3.py exp_toy_1206/results_ch3/ch3.npz exp_toy_1206/results_ch3/fig_ch3.png
-python3 exp_toy_1206/plot_ch4.py exp_toy_1206/results_ch4 exp_toy_1206/results_ch4
+python3 exp_toy_1206/plot_ch3.py exp_toy_1206/results_ch3/ch3.npz exp_toy_1206/figs/fig_ch3.png
+python3 exp_toy_1206/plot_ch4.py exp_toy_1206/results_ch4 exp_toy_1206/figs
 ```
 
 - 需要 torch、numpy、scipy、matplotlib，以及 Noto Sans CJK TC 字型（cml30 上你已裝在 `~/.local/share/fonts/`）。
