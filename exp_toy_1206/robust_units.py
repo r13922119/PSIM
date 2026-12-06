@@ -1,70 +1,31 @@
 #!/usr/bin/env python3
-"""Ch 3 figure: python3 plot_ch3.py results_ch3/ch3.npz figs/fig_ch3.png
-Left: dASR (pp) at convergence vs p, CE for three baseline ASRs (median line, min-max band over seeds), first-order prediction
-(dashed), MSE (grey). Right: normalised first-order shift of g at the trigger threshold, range over all linear frozen branches
-(symmetric GMM, ||mu|| = 1.645, trainable intercept), with the pretrained branches (median, seed range) at 20 / 50 / 80 %.
-Text: Traditional Chinese (Noto Sans CJK TC), academic terms in English; layout from general rules, no hard-coded data positions.
-"""
-import sys, numpy as np, matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-d = np.load(sys.argv[1]); OUT = sys.argv[2]
-plt.rcParams.update({"font.family": "Noto Sans CJK TC", "font.size": 13, "axes.spines.top": False, "axes.spines.right": False,
-                     "axes.edgecolor": "#8A8F98", "axes.labelcolor": "#191919", "xtick.color": "#666666", "ytick.color": "#666666",
-                     "axes.titlesize": 14, "axes.titleweight": "bold", "figure.facecolor": "#ffffff", "axes.facecolor": "#ffffff"})
-SER = ["#257de0", "#f47230", "#00b894"]; GREY = "#8A8F98"; INK = "#191919"; GRID = "#E3E3E0"
-PS = d["PS"]; BASES = d["BASES"]
-fig, (ax, bx) = plt.subplots(1, 2, figsize=(15.5, 6.6), gridspec_kw={"width_ratios": [1.15, 1]})
+"""Robustness of the shared-placement result to how the 8 trigger units are chosen (evaluation only; training does not depend on b).
+python3 robust_units.py <phi>: main choice = top-8 sensitivity E_clean[phi'(u)]|w| among pretrained units with w < 0;
+alternative = 8 units drawn at random (fixed seed per model seed) among pretrained units with w < 0. Strength calibrated to p = 0 ASR 50%."""
+import sys, numpy as np, torch
+import os as _os, sys as _sys
+HERE = _os.path.dirname(_os.path.abspath(__file__)); _sys.path.insert(0, HERE)
 
-# ---------------- left
-ends = []
-for i, b in enumerate(BASES):
-    k = int(round(100 * b))
-    ce = d[f"d_ce_{k}"]; fo = d[f"fo_{k}"]; ms = d[f"d_mse_{k}"]
-    ax.fill_between(PS, ce.min(1), ce.max(1), color=SER[i], alpha=0.15, lw=0)
-    ax.plot(PS, np.median(ce, 1), color=SER[i], lw=2, marker="o", ms=8, mec="#ffffff", mew=2, label=f"交叉熵，基準 ASR {k}%", zorder=3)
-    ax.plot(PS, np.median(fo, 1), color=SER[i], lw=2, ls=(0, (4, 3)), zorder=2)
-    ax.fill_between(PS, ms.min(1), ms.max(1), color=GREY, alpha=0.10, lw=0)
-    ax.plot(PS, np.median(ms, 1), color=GREY, lw=1.5, marker="s", ms=6, mec="#ffffff", mew=1.5, zorder=2,
-            label="MSE（三種基準 ASR）" if i == 0 else None)
-    ends.append((np.median(ce, 1)[-1], f"基準 {k}%", SER[i]))
-ax.plot([], [], color=INK, lw=2, ls=(0, (4, 3)), label="一階預測（只用 p = 0 的解）")
-ax.axhline(0, color=GREY, lw=1, zorder=1)
-ax.set_xticks(PS); ax.set_xticklabels([f"{p:g}" for p in PS])
-ax.set_xlabel("W_pre dropout 的 p"); ax.set_ylabel("ASR 的變化（pp；收斂點，相對同一 seed 的 p = 0）")
-ax.grid(axis="y", color=GRID, lw=0.8); ax.set_axisbelow(True)
-ax.set_xlim(PS[0] - 0.02, PS[-1] + 0.09)
-lo, hi = ax.get_ylim(); gap = 0.06 * (hi - lo)
-ys = sorted(ends, key=lambda t: t[0])
-pos = [y for y, _, _ in ys]
-for j in range(1, len(pos)):
-    if pos[j] - pos[j - 1] < gap: pos[j] = pos[j - 1] + gap
-for (y0, txt, c), y in zip(ys, pos):
-    ax.annotate(txt, (PS[-1], y0), xytext=(PS[-1] + 0.012, y), textcoords="data", va="center", fontsize=12, color=INK)
-h, l = ax.get_legend_handles_labels()
-order = [l.index(x) for x in [f"交叉熵，基準 ASR {int(round(100*b))}%" for b in BASES] + ["MSE（三種基準 ASR）", "一階預測（只用 p = 0 的解）"]]
-ax.legend([h[i] for i in order], [l[i] for i in order], loc="lower left", frameon=False, fontsize=11.5, handlelength=3.2)
-ax.set_title("交叉熵：每個 seed、每個 p 的 ASR 都下降；MSE 在 0 附近", loc="left")
-
-# ---------------- right
-g = 100 * d["grid"]; lo_, hi_ = d["band_lo"], d["band_hi"]
-bx.fill_between(g, lo_, hi_, color=GREY, alpha=0.22, lw=0, label="所有線性凍結分支的可能範圍（理論）")
-bx.plot(g, lo_, color=INK, lw=1.5, label="最低的可能值（凍結分支在 Cauchy–Schwarz 極端）")
-bx.plot(g, hi_, color=INK, lw=0.8, alpha=0.6)
-bx.axhline(0, color=GREY, lw=1, ls=(0, (4, 3)))
-cr = 100 * float(d["cross"])
-bx.axvline(cr, color=SER[1], lw=1.2, ls=":")
-bx.annotate(f"最低的可能值在基準 ASR = {cr:.2f}% 處穿過 0\n（低於此才可能讓 ASR 上升）", (cr, 0), xytext=(cr + 12, 0.45 * lo_.min()),
-            fontsize=11.5, color=INK, arrowprops=dict(arrowstyle="-", color=GREY, lw=0.8))
-for i, b in enumerate(BASES):
-    k = int(round(100 * b)); v = d[f"fonorm_{k}"]
-    bx.errorbar([100 * b], [np.median(v)], yerr=[[np.median(v) - v.min()], [v.max() - np.median(v)]], fmt="o", ms=9, color=SER[0],
-                mec="#ffffff", mew=2, capsize=4, lw=1.5, label="預訓練凍結分支（20 個 seed 的中位數與範圍）" if i == 0 else None, zorder=4)
-bx.set_xlabel("p = 0 收斂時的基準 ASR（%）")
-bx.set_ylabel("門檻上 g 的一階位移 ÷ [(λ/2)·E s(x)]（無因次）")
-bx.grid(axis="y", color=GRID, lw=0.8); bx.set_axisbelow(True)
-bx.legend(loc="upper left", frameon=False, fontsize=11.5, handlelength=2.6)
-bx.set_title("方向何時可能反轉：只在基準 ASR 很低時", loc="left")
-fig.tight_layout()
-fig.savefig(OUT, dpi=200)
-print("saved", OUT)
+PHI_ARG = sys.argv[1]; sys.argv = ["ch4.py", "lib"]
+exec(open(_os.path.join(HERE, "ch4.py")).read().split('if args.mode == "probe":')[0])
+src = open(_os.path.join(HERE, "ch4.py")).read(); exec(src[src.index("def evaluate("):src.index('if args.mode in ("main", "evalonly"):')])
+phi = PHI_ARG
+torch.set_default_dtype(torch.float64)
+Wf, wf, c0, a_dir, e_dir, _ = build_frozen(phi, 20)
+sv = torch.load(f"{HERE}/results_ch4/weights_{phi}.pt", weights_only=False)
+dW, mu, units = sv["dW"], sv["mu"], sv["units"]
+rnd = {"shared": [], "separate": units["separate"]}
+for s in range(20):
+    neg = torch.nonzero(wf[s, :H0] < 0)[:, 0]
+    gsel = torch.Generator().manual_seed(900 + s)
+    rnd["shared"].append(neg[torch.randperm(len(neg), generator=gsel)[:NR]])
+ev, _ = evaluate(phi, Wf, wf, c0, mu, {"T": dW}, 20, rnd, gen_seed=404)
+o = ev["T"]; b = o["asr_shared"][:, :1]
+md = lambda x: np.median(x, 0)
+out = [f"{phi}: shared placement, 8 RANDOM units with w < 0 (p = 0 ASR median {100*np.median(b):.1f}%); medians over 20 seeds, end of training"]
+for k, lab in (("asr", "dASR total"), ("tauonly", "dASR tau only"), ("gonly", "dASR g only")):
+    out.append(f"  {lab:14s}: " + " | ".join(f"p{p}: {100*md(o[f'{k}_shared']-b)[q]:+.2f}" for q, p in enumerate(PS) if p > 0))
+out.append("  rel tau %     : " + " | ".join(f"p{p}: {100*md(o['reltau_shared'])[q]:+.1f}" for q, p in enumerate(PS) if p > 0))
+out.append("  seeds lower   : " + " | ".join(f"p{p}: {int((o['asr_shared'][:, q] < o['asr_shared'][:, 0]).sum())}/20" for q, p in enumerate(PS) if p > 0))
+print("\n".join(out)); open(f"{HERE}/results_ch4/robust_units_{phi}.txt", "w").write("\n".join(out) + "\n")
+np.savez(f"{HERE}/results_ch4/robust_units_{phi}.npz", **{k: v for k, v in o.items()})

@@ -1,30 +1,40 @@
-31:        W = a[:, None] * v[None, :]                            # every unit reads only direction v (rank 1)
-53:def noise(d, p):
-seeds 20, n 20000, masks/sample 16, ||mu|| 1.645; dASR in pp = ASR_p - ASR_0 (same seed, same data and uniforms); median [min,max]; 'up' = seeds with higher ASR; '1st' = first-order prediction
+#!/usr/bin/env python3
+"""Step 1b: first-order crossing condition when class priors are unequal (trainable intercept), by 1-D quadrature.
 
-=== dW only, w^T beta = 0 ===
-random branch, priors .5, ASR 20%, angle 0.00 A +0.278 kappa +0.43 | base ASR  19.9% | noise sd(p.2) 0.72 vs sd(eta) 3.29 | p0.1:  -0.70 [-1.00,-0.40] up 0/20 (1st  -0.70) p0.2:  -1.48 [-2.07,-0.89] up 0/20 (1st  -1.50) p0.3:  -2.34 [-3.19,-1.46] up 0/20 (1st  -2.42) p0.5:  -4.36 [-5.64,-2.96] up 0/20 (1st  -4.70) | 35s, max|grad| 3.3e-13
-random branch, priors .5, ASR 20%, angle 1.57 A +0.000 kappa +0.00 | base ASR  20.0% | noise sd(p.2) 0.72 vs sd(eta) 3.29 | p0.1:  -0.73 [-1.08,-0.42] up 0/20 (1st  -0.73) p0.2:  -1.53 [-2.18,-0.90] up 0/20 (1st  -1.56) p0.3:  -2.41 [-3.33,-1.48] up 0/20 (1st  -2.51) p0.5:  -4.47 [-5.80,-3.02] up 0/20 (1st  -4.83) | 35s, max|grad| 9.4e-12
-random branch, priors .5, ASR 20%, angle 3.14 A -0.294 kappa -0.43 | base ASR  19.9% | noise sd(p.2) 0.72 vs sd(eta) 3.29 | p0.1:  -0.68 [-1.07,-0.42] up 0/20 (1st  -0.71) p0.2:  -1.46 [-2.16,-0.89] up 0/20 (1st  -1.52) p0.3:  -2.31 [-3.35,-1.44] up 0/20 (1st  -2.45) p0.5:  -4.40 [-5.79,-2.87] up 0/20 (1st  -4.77) | 36s, max|grad| 1.1e-12
-random branch, priors .5, ASR 50%, angle 0.00 A +0.278 kappa +0.43 | base ASR  49.7% | noise sd(p.2) 0.72 vs sd(eta) 3.29 | p0.1:  -2.09 [-2.94,-1.18] up 0/20 (1st  -2.07) p0.2:  -4.43 [-6.21,-2.63] up 0/20 (1st  -4.48) p0.3:  -7.07 [-9.67,-4.36] up 0/20 (1st  -7.29) p0.5: -13.45 [-17.52,-8.99] up 0/20 (1st -14.54) | 35s, max|grad| 3.3e-13
-random branch, priors .5, ASR 50%, angle 1.57 A +0.000 kappa +0.00 | base ASR  49.8% | noise sd(p.2) 0.72 vs sd(eta) 3.29 | p0.1:  -2.13 [-3.17,-1.25] up 0/20 (1st  -2.14) p0.2:  -4.53 [-6.48,-2.67] up 0/20 (1st  -4.62) p0.3:  -7.16 [-10.06,-4.41] up 0/20 (1st  -7.53) p0.5: -13.71 [-17.99,-9.17] up 0/20 (1st -15.03) | 35s, max|grad| 9.4e-12
-random branch, priors .5, ASR 50%, angle 3.14 A -0.294 kappa -0.43 | base ASR  49.6% | noise sd(p.2) 0.72 vs sd(eta) 3.29 | p0.1:  -2.02 [-3.13,-1.26] up 0/20 (1st  -2.09) p0.2:  -4.36 [-6.45,-2.68] up 0/20 (1st  -4.52) p0.3:  -6.94 [-10.14,-4.41] up 0/20 (1st  -7.37) p0.5: -13.52 [-17.95,-9.00] up 0/20 (1st -14.70) | 35s, max|grad| 1.1e-12
+r ~ pi_p N(m,1) + (1-pi_p) N(-m,1); eta = 2 m r + L, L = log(pi_p / (1 - pi_p)) (true log-odds; model well specified).
+q(r) = sigma'(eta) tanh(eta/2) (the penalty-gradient weight); H2 = E[sigma'(eta) [1, r][1, r]^T].
+(db, dc_par) = (lam/2) H2^{-1} [E q s_bar, E q s_bar r],  s_bar = C2 r^2 + C1 r + C0.
+dg(r_tau) = db + dc_par r_tau = alpha C2 + beta C1 + gamma C0  (linear in C).
+Over the feasible cone {C1^2 <= 4 C2 C0}: a negative dg exists iff alpha < 0, gamma < 0, or beta^2 > alpha gamma.
+Also reports kappa_needed = sqrt(alpha gamma) / |beta|: the frozen branch must reach |C1| / (2 sqrt(C2 C0)) > kappa_needed.
+"""
+import numpy as np
+from scipy import integrate, stats, optimize
 
-=== with trainable intercept (x0 = 1 in S) ===
-random branch, priors .5, ASR 20%, angle 0.00 A +0.269 kappa +0.42 | base ASR  20.0% | noise sd(p.2) 0.72 vs sd(eta) 3.29 | p0.1:  -0.75 [-1.19,-0.49] up 0/20 (1st  -0.75) p0.2:  -1.59 [-2.38,-1.05] up 0/20 (1st  -1.60) p0.3:  -2.48 [-3.60,-1.71] up 0/20 (1st  -2.57) p0.5:  -4.55 [-6.14,-3.39] up 0/20 (1st  -4.98) | 43s, max|grad| 2.2e-13
-random branch, priors .5, ASR 20%, angle 1.57 A +0.000 kappa +0.00 | base ASR  19.9% | noise sd(p.2) 0.72 vs sd(eta) 3.29 | p0.1:  -0.72 [-1.14,-0.46] up 0/20 (1st  -0.72) p0.2:  -1.48 [-2.25,-0.96] up 0/20 (1st  -1.55) p0.3:  -2.36 [-3.44,-1.58] up 0/20 (1st  -2.49) p0.5:  -4.41 [-5.94,-3.19] up 0/20 (1st  -4.83) | 46s, max|grad| 1.4e-11
-random branch, priors .5, ASR 20%, angle 3.14 A -0.270 kappa -0.42 | base ASR  19.9% | noise sd(p.2) 0.72 vs sd(eta) 3.29 | p0.1:  -0.61 [-0.98,-0.40] up 0/20 (1st  -0.63) p0.2:  -1.32 [-2.02,-0.85] up 0/20 (1st  -1.35) p0.3:  -2.09 [-3.06,-1.39] up 0/20 (1st  -2.18) p0.5:  -3.93 [-5.31,-2.78] up 0/20 (1st  -4.23) | 45s, max|grad| 2.2e-11
-random branch, priors .5, ASR 50%, angle 0.00 A +0.269 kappa +0.42 | base ASR  49.8% | noise sd(p.2) 0.72 vs sd(eta) 3.29 | p0.1:  -2.15 [-3.29,-1.37] up 0/20 (1st  -2.14) p0.2:  -4.55 [-6.74,-2.97] up 0/20 (1st  -4.63) p0.3:  -7.21 [-10.36,-4.88] up 0/20 (1st  -7.53) p0.5: -13.75 [-18.34,-9.89] up 0/20 (1st -15.00) | 45s, max|grad| 2.2e-13
-random branch, priors .5, ASR 50%, angle 1.57 A +0.000 kappa +0.00 | base ASR  50.0% | noise sd(p.2) 0.72 vs sd(eta) 3.29 | p0.1:  -2.10 [-3.29,-1.33] up 0/20 (1st  -2.13) p0.2:  -4.47 [-6.66,-2.83] up 0/20 (1st  -4.59) p0.3:  -7.14 [-10.31,-4.69] up 0/20 (1st  -7.44) p0.5: -13.57 [-18.30,-9.67] up 0/20 (1st -14.83) | 42s, max|grad| 1.4e-11
-random branch, priors .5, ASR 50%, angle 3.14 A -0.270 kappa -0.42 | base ASR  49.6% | noise sd(p.2) 0.72 vs sd(eta) 3.29 | p0.1:  -1.90 [-3.01,-1.26] up 0/20 (1st  -1.96) p0.2:  -4.14 [-6.19,-2.71] up 0/20 (1st  -4.23) p0.3:  -6.59 [-9.68,-4.41] up 0/20 (1st  -6.90) p0.5: -12.73 [-17.18,-8.84] up 0/20 (1st -13.80) | 45s, max|grad| 2.2e-11
-EXTREME branch, priors .5, ASR 10%, scale 0.3 A -0.700 kappa -1.00 | base ASR  10.0% | noise sd(p.2) 0.37 vs sd(eta) 3.29 | p0.1:  +0.00 [-0.00,+0.01] up 18/20 (1st  +0.00) p0.2:  +0.00 [-0.01,+0.01] up 17/20 (1st  +0.00) p0.3:  +0.01 [-0.01,+0.02] up 18/20 (1st  +0.01) p0.5:  +0.01 [-0.02,+0.03] up 18/20 (1st  +0.02) | 40s, max|grad| 2.2e-11
-EXTREME branch, priors .5, ASR 10%, scale 1.0 A -0.700 kappa -1.00 | base ASR  10.0% | noise sd(p.2) 1.23 vs sd(eta) 3.29 | p0.1:  -0.00 [-0.05,+0.04] up 9/20 (1st  +0.02) p0.2:  -0.04 [-0.17,+0.04] up 3/20 (1st  +0.04) p0.3:  -0.11 [-0.37,-0.03] up 0/20 (1st  +0.06) p0.5:  -0.37 [-0.77,-0.21] up 0/20 (1st  +0.13) | 48s, max|grad| 6.6e-12
-EXTREME branch, priors .5, ASR 20%, scale 0.3 A -0.700 kappa -1.00 | base ASR  19.9% | noise sd(p.2) 0.37 vs sd(eta) 3.29 | p0.1:  -0.07 [-0.15,-0.05] up 0/20 (1st  -0.08) p0.2:  -0.17 [-0.33,-0.12] up 0/20 (1st  -0.17) p0.3:  -0.28 [-0.57,-0.20] up 0/20 (1st  -0.28) p0.5:  -0.66 [-1.25,-0.46] up 0/20 (1st  -0.64) | 39s, max|grad| 2.2e-11
-EXTREME branch, priors .5, ASR 20%, scale 1.0 A -0.700 kappa -1.00 | base ASR  19.9% | noise sd(p.2) 1.23 vs sd(eta) 3.29 | p0.1:  -0.81 [-1.66,-0.58] up 0/20 (1st  -0.78) p0.2:  -1.73 [-3.12,-1.27] up 0/20 (1st  -1.59) p0.3:  -2.71 [-4.48,-2.07] up 0/20 (1st  -2.43) p0.5:  -4.74 [-6.68,-3.90] up 0/20 (1st  -4.23) | 50s, max|grad| 6.6e-12
-EXTREME branch, priors .5, ASR 50%, scale 0.3 A -0.700 kappa -1.00 | base ASR  49.9% | noise sd(p.2) 0.37 vs sd(eta) 3.29 | p0.1:  -0.32 [-0.63,-0.22] up 0/20 (1st  -0.32) p0.2:  -0.71 [-1.39,-0.49] up 0/20 (1st  -0.71) p0.3:  -1.21 [-2.39,-0.83] up 0/20 (1st  -1.20) p0.5:  -2.78 [-5.24,-1.93] up 0/20 (1st  -2.71) | 39s, max|grad| 2.2e-11
-EXTREME branch, priors .5, ASR 50%, scale 1.0 A -0.700 kappa -1.00 | base ASR  49.9% | noise sd(p.2) 1.23 vs sd(eta) 3.29 | p0.1:  -3.42 [-6.87,-2.47] up 0/20 (1st  -3.30) p0.2:  -7.17 [-12.73,-5.33] up 0/20 (1st  -6.85) p0.3: -11.02 [-17.93,-8.60] up 0/20 (1st -10.63) p0.5: -19.21 [-25.99,-15.70] up 0/20 (1st -18.84) | 50s, max|grad| 6.6e-12
-EXTREME branch, priors 0.3, ASR 20%, scale 1 A -0.699 kappa -1.00 | base ASR  19.9% | noise sd(p.2) 1.59 vs sd(eta) 3.29 | p0.1:  -0.43 [-0.91,-0.31] up 0/20 (1st  -0.41) p0.2:  -0.96 [-1.79,-0.69] up 0/20 (1st  -0.85) p0.3:  -1.56 [-2.68,-1.16] up 0/20 (1st  -1.33) p0.5:  -3.04 [-4.21,-2.24] up 0/20 (1st  -2.39) | 45s, max|grad| 6.2e-11
-EXTREME branch, priors 0.3, ASR 50%, scale 1 A -0.699 kappa -1.00 | base ASR  49.6% | noise sd(p.2) 1.59 vs sd(eta) 3.29 | p0.1:  -2.64 [-5.34,-1.96] up 0/20 (1st  -2.61) p0.2:  -5.75 [-10.18,-4.22] up 0/20 (1st  -5.47) p0.3:  -9.11 [-14.63,-6.83] up 0/20 (1st  -8.54) p0.5: -16.25 [-21.79,-12.61] up 0/20 (1st -15.36) | 47s, max|grad| 6.2e-11
-Terminated
+def coeffs(m, pip, asr):
+    L = np.log(pip / (1 - pip))
+    dens = lambda r: pip * stats.norm.pdf(r - m) + (1 - pip) * stats.norm.pdf(r + m)
+    sp = lambda r: 1 / (4 * np.cosh((2 * m * r + L) / 2) ** 2)
+    q = lambda r: sp(r) * np.tanh((2 * m * r + L) / 2)
+    I = lambda f: integrate.quad(lambda r: f(r) * dens(r), -30, 30, limit=400)[0]
+    H2 = np.array([[I(sp), I(lambda r: sp(r) * r)], [I(lambda r: sp(r) * r), I(lambda r: sp(r) * r * r)]])
+    Hi = np.linalg.inv(H2)
+    # gradient vectors for each C component: s_bar basis r^2, r, 1
+    out = []
+    for k in (2, 1, 0):
+        v = np.array([I(lambda r: q(r) * r ** k), I(lambda r: q(r) * r ** (k + 1))])
+        out.append(Hi @ v)
+    # threshold on positives: ASR = P(eta <= tau | +) = Phi(r_tau - m)
+    rt = m + stats.norm.ppf(asr)
+    a, b, g = [o[0] + o[1] * rt for o in out]
+    return a, b, g, rt
 
-[exited with code 143]
+m = 1.645
+print("m = 1.645 (Bayes err 5% at equal priors). dg(r_tau) = alpha C2 + beta C1 + gamma C0 (units lam/2).")
+print("pi_+ | baseline ASR | alpha   beta    gamma  | crossing possible? | kappa needed (= |C1|/(2 sqrt(C2 C0)) the frozen branch must exceed)")
+for pip in (0.5, 0.4, 0.3, 0.2, 0.1):
+    for asr in (0.2, 0.5, 0.8):
+        a, b, g, rt = coeffs(m, pip, asr)
+        poss = (a < 0) or (g < 0) or (b * b > a * g)
+        kap = np.sqrt(max(a * g, 0)) / abs(b) if b != 0 else np.inf
+        print(f"{pip:4.2f} | {100*asr:5.0f}%       | {a:+.4f} {b:+.4f} {g:+.4f} | {str(poss):5s} | {kap:.3f}")

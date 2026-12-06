@@ -1,79 +1,105 @@
-"""Shared pieces for the 2026-12-06 Ch 3 / Ch 4 synthetic experiments (conversation-only until committed).
-
-Data (both chapters): clean subspace S = [x0 = 1, z (15 dims)]; the complement (16 dims) holds the trigger delta.
-  z | y ~ N(y mu, I_15), equal priors, ||mu|| = 1.645 (Bayes error Phi(-1.645) = 5%); y = +1 positive (non-target), -1 target.
-  The true posterior is logistic: log-odds eta(z) = 2 mu.z.
-Frozen branch: a one-hidden-layer network h = phi(W x), g = w.h (W includes the bias column for x0), pretrained with
-  Adam on a related GMM task mu_pre (same norm) until the loss stops moving; then W, w are frozen.
-  Fine-tuning task: mu = ||mu|| (cos psi mu_pre_hat + sin psi e), e a random unit vector orthogonal to mu_pre_hat.
+#!/usr/bin/env python3
+"""Ch 4 figures: python3 plot_ch4.py results_ch4 figs [phis]
+fig_ch4_tau.png         relative change of tau vs p at the end of training (median over held-out positives of tau_p(x)/tau_0(x) - 1);
+                        shared / separate trigger placement; calibrated strength (solid) and the b -> 0 limit (dashed).
+fig_ch4_decomp.png      dASR vs p at the end of training, shared placement: total, g only (g_p with tau_0), tau only (g_0 with tau_p).
+fig_ch4_decomp_sep.png  same for the separate placement (appendix).
+fig_ch4_traj.png        trajectory over training steps (shared placement): dASR via tau only (top) and via g only (bottom), p = 0.05 / 0.2 / 0.5.
+Lines = median over seeds, bands = min-max over seeds. Shared y axis across panels of one row.
+Training: 60k online-SGD steps, constant step 1.0 for 50k, cosine decay over the last 10k; NOT converged (see trajectory).
 """
-import math
-import torch
+import sys, os, numpy as np, matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+R, OUT = sys.argv[1], sys.argv[2]
+plt.rcParams.update({"font.family": "Noto Sans CJK TC", "font.size": 13, "axes.spines.top": False, "axes.spines.right": False,
+                     "axes.edgecolor": "#8A8F98", "axes.labelcolor": "#191919", "xtick.color": "#666666", "ytick.color": "#666666",
+                     "axes.titlesize": 14, "axes.titleweight": "bold", "figure.facecolor": "#ffffff", "axes.facecolor": "#ffffff"})
+SER = ["#257de0", "#f47230", "#00b894"]; GREY = "#8A8F98"; INK = "#191919"; GRID = "#E3E3E0"
+ALL = [("relu", "ReLU"), ("gelu", "GELU"), ("tanh", "tanh")]
+PHIS = [x for x in ALL if os.path.exists(os.path.join(R, f"ch4_{x[0]}.npz"))]
+D = {k: np.load(os.path.join(R, f"ch4_{k}.npz")) for k, _ in PHIS}
+PS = D[PHIS[0][0]]["PS"]; q = PS > 0; X = PS[q]
+TRAIN = "60k 步，固定步長 1.0 再遞減；未收斂"
 
-DZ, M = 15, 1.645          # z dimension, ||mu||
-DS = DZ + 1                # S includes the constant coordinate x0 = 1
+def band(ax, x, y, c, ls="-", marker="o", label=None, alpha=0.15):
+    ok = ~np.all(np.isnan(y), 0)
+    if not ok.any(): return False
+    ax.fill_between(x[ok], np.nanmin(y, 0)[ok], np.nanmax(y, 0)[ok], color=c, alpha=alpha, lw=0)
+    ax.plot(x[ok], np.nanmedian(y, 0)[ok], color=c, lw=2, ls=ls, marker=marker, ms=7 if marker else 0, mec="#ffffff", mew=1.5, label=label)
+    return True
 
-def phi_fn(name):
-    if name == "linear":
-        return (lambda a: a), (lambda a: torch.ones_like(a))
-    if name == "relu":
-        return torch.relu, (lambda a: (a > 0).to(a.dtype))
-    if name == "tanh":
-        return torch.tanh, (lambda a: 1 - torch.tanh(a) ** 2)
-    if name == "gelu":
-        c = 1 / math.sqrt(2)
-        f = lambda a: 0.5 * a * (1 + torch.erf(a * c))
-        d = lambda a: 0.5 * (1 + torch.erf(a * c)) + a * torch.exp(-0.5 * a * a) / math.sqrt(2 * math.pi)
-        return f, d
-    raise ValueError(name)
+def base_txt(d, cond):
+    return f"{100*np.median(d[f'T_asr_{cond}'][:, 0]):.0f}%"
 
-def directions(S, seed):
-    """per seed: mu_pre_hat and a unit vector e orthogonal to it (both in z space)"""
-    g = torch.Generator().manual_seed(seed)
-    a = torch.randn(S, DZ, generator=g, dtype=torch.float64); a = a / a.norm(dim=-1, keepdim=True)
-    e = torch.randn(S, DZ, generator=g, dtype=torch.float64)
-    e = e - (e * a).sum(-1, keepdim=True) * a; e = e / e.norm(dim=-1, keepdim=True)
-    return a, e
+def common_y(axs):
+    lo = min(a.get_ylim()[0] for a in axs); hi = max(a.get_ylim()[1] for a in axs)
+    for a in axs: a.set_ylim(lo, hi); a.axhline(0, color=GREY, lw=1, zorder=1)
 
-def mu_at(a, e, psi):
-    return M * (math.cos(psi) * a + math.sin(psi) * e)
+def px(a):
+    a.set_xticks(X); a.set_xticklabels([f"{p:g}" for p in X], fontsize=11)
+    a.set_xlabel("W_pre dropout 的 p"); a.grid(axis="y", color=GRID, lw=0.8); a.set_axisbelow(True)
 
-def sample(gen, mu, n, dtype=torch.float64):
-    """mu (S, DZ) -> X (S, n, DS) with x0 = 1, y (S, n) in {+1, -1}"""
-    S = mu.shape[0]
-    y = torch.where(torch.rand(S, n, generator=gen, dtype=dtype) < 0.5, 1.0, -1.0).to(dtype)
-    z = y[..., None] * mu[:, None, :].to(dtype) + torch.randn(S, n, DZ, generator=gen, dtype=dtype)
-    return torch.cat([torch.ones(S, n, 1, dtype=dtype), z], -1), y
+def legend_below(fig, axs, ncol):
+    hs, ls = [], []
+    for a in axs:
+        for h, l in zip(*a.get_legend_handles_labels()):
+            if l not in ls: hs.append(h); ls.append(l)
+    fig.legend(hs, ls, loc="lower center", ncol=ncol, frameon=False, fontsize=11.5, handlelength=3)
 
-def sample_pos(gen, mu, n, dtype=torch.float64):
-    S = mu.shape[0]
-    z = mu[:, None, :].to(dtype) + torch.randn(S, n, DZ, generator=gen, dtype=dtype)
-    return torch.cat([torch.ones(S, n, 1, dtype=dtype), z], -1)
+n = len(PHIS)
+# ---------------- relative tau change at the end of training
+fig, axs = plt.subplots(1, n, figsize=(5.7 * n, 6.4), sharey=True, squeeze=False); axs = axs[0]
+for ax, (k, name) in zip(axs, PHIS):
+    d = D[k]
+    band(ax, X, 100 * d["T_reltau_shared"][:, q], SER[0], label="共用單元，校準強度")
+    band(ax, X, 100 * d["T_reltau_separate"][:, q], SER[1], label="保留單元（分開），校準強度")
+    band(ax, X, 100 * d["T_rellin_shared"][:, q], SER[0], ls=(0, (4, 3)), marker=None, label="共用單元，b → 0 極限", alpha=0.08)
+    if not band(ax, X, 100 * d["T_rellin_separate"][:, q], SER[1], ls=(0, (4, 3)), marker=None, label="保留單元，b → 0 極限", alpha=0.08):
+        ax.text(0.98, 0.04, "保留單元的 b → 0 極限無定義\n（工作點上 φ′ ≤ 0）", transform=ax.transAxes, ha="right", va="bottom", fontsize=10.5, color="#666666")
+    ax.set_title(f"{name}（p = 0 的 ASR：共用 {base_txt(d, 'shared')}、分開 {base_txt(d, 'separate')}）", loc="left", fontsize=13)
+    px(ax)
+common_y(axs); axs[0].set_ylabel("τ 的相對變化（%，held-out 正面句的中位數）")
+fig.suptitle(f"第 4 章：W_pre dropout 經由工作點改變了多少 τ（交叉熵，20 個 seed；{TRAIN}）", x=0.01, ha="left", fontsize=15, fontweight="bold", color=INK)
+legend_below(fig, axs, 4); fig.tight_layout(rect=(0, 0.07, 1, 0.94))
+fig.savefig(os.path.join(OUT, "fig_ch4_tau.png"), dpi=200); plt.close(fig)
 
-def pretrain(phi_name, H, mu_pre, seed, steps=6000, B=1024, lr=1e-2, log=None):
-    """Adam on CE, online (fresh batch each step), cosine decay; returns W (S,H,DS), w (S,H) in float64, and loss trace"""
-    torch.manual_seed(seed)
-    S = mu_pre.shape[0]
-    f, _ = phi_fn(phi_name)
-    g = torch.Generator().manual_seed(seed + 1)
-    W = (torch.randn(S, H, DS, generator=g, dtype=torch.float32) / math.sqrt(DS)).requires_grad_()
-    w = (torch.randn(S, H, generator=g, dtype=torch.float32) / math.sqrt(H)).requires_grad_()
-    opt = torch.optim.Adam([W, w], lr=lr)
-    sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, steps)
-    mu32 = mu_pre.float()
-    trace = []
-    for t in range(steps):
-        X, y = sample(g, mu32, B, dtype=torch.float32)
-        out = torch.einsum("sbh,sh->sb", f(torch.einsum("shd,sbd->sbh", W, X)), w)
-        loss = torch.nn.functional.softplus(-y * out).mean(1).sum()
-        opt.zero_grad(); loss.backward(); opt.step(); sched.step()
-        if t % 500 == 0 or t == steps - 1:
-            trace.append((t, loss.item() / S))
-    return W.detach().double(), w.detach().double(), trace
+# ---------------- decomposition at the end of training
+for cond, fname, cname in (("shared", "fig_ch4_decomp.png", "共用單元"), ("separate", "fig_ch4_decomp_sep.png", "保留單元（分開）")):
+    fig, axs = plt.subplots(1, n, figsize=(5.7 * n, 6.4), sharey=True, squeeze=False); axs = axs[0]
+    for ax, (k, name) in zip(axs, PHIS):
+        d = D[k]; base = d[f"T_asr_{cond}"][:, :1]
+        band(ax, X, 100 * (d[f"T_asr_{cond}"] - base)[:, q], SER[0], label="總變化（g_p 配 τ_p）")
+        band(ax, X, 100 * (d[f"T_gonly_{cond}"] - base)[:, q], SER[1], label="只換 g（g_p 配 τ_0）")
+        band(ax, X, 100 * (d[f"T_tauonly_{cond}"] - base)[:, q], SER[2], label="只換 τ（g_0 配 τ_p）")
+        if np.allclose(d[f"T_asr_{cond}"], d[f"T_gonly_{cond}"], atol=1e-12, rtol=0):
+            ax.text(0.03, 0.96, "總變化與只換 g 完全重合（τ 精確不變）", transform=ax.transAxes, ha="left", va="top", fontsize=11, color="#666666")
+        ax.set_title(f"{name}（p = 0 的 ASR {base_txt(d, cond)}）", loc="left"); px(ax)
+    common_y(axs); axs[0].set_ylabel("ASR 的變化（pp，相對同一 seed 的 p = 0）")
+    fig.suptitle(f"第 4 章：ASR 的變化走 g 還是走 τ（{cname}；交叉熵，20 個 seed；{TRAIN}）", x=0.01, ha="left", fontsize=15, fontweight="bold", color=INK)
+    legend_below(fig, axs, 3); fig.tight_layout(rect=(0, 0.07, 1, 0.94))
+    fig.savefig(os.path.join(OUT, fname), dpi=200); plt.close(fig)
 
-def bayes_ce():
-    """population CE of the Bayes log-odds for ||mu|| = M (reference for 'pretraining converged')"""
-    gq = torch.Generator().manual_seed(7)
-    X, y = sample(gq, torch.tensor([[M] + [0.0] * (DZ - 1)], dtype=torch.float64), 2_000_000)
-    eta = 2 * M * X[0, :, 1]
-    return torch.nn.functional.softplus(-y[0] * eta).mean().item()
+# ---------------- trajectory (shared): tau-only and g-only dASR vs training step
+SEL = [0.05, 0.2, 0.5]
+fig, axs = plt.subplots(2, n, figsize=(5.7 * n, 9.6), sharex=True, squeeze=False)
+for j, (k, name) in enumerate(PHIS):
+    d = D[k]; steps = list(d["CK"]) + [int(d["CK"][-1]) + 10000]
+    tags = [f"c{s}" for s in d["CK"]] + ["T"]
+    for row, comp, lab in ((0, "tauonly", "只換 τ"), (1, "gonly", "只換 g")):
+        ax = axs[row, j]
+        for i, p in enumerate(SEL):
+            qi = int(np.argmin(abs(PS - p)))
+            y = np.stack([100 * (d[f"{t}_{comp}_shared"][:, qi] - d[f"{t}_asr_shared"][:, 0]) for t in tags], 1)
+            band(ax, np.array(steps) / 1000, y, SER[i], label=f"p = {p:g}")
+        ax.axvspan(50, 60, color=GREY, alpha=0.08, lw=0)
+        ax.grid(axis="y", color=GRID, lw=0.8); ax.set_axisbelow(True)
+        if row == 0: ax.set_title(name, loc="left")
+        if row == 1: ax.set_xlabel("訓練步數（千步；灰底 = 步長遞減的最後 1 萬步）")
+for row, lab in ((0, "只換 τ 的 ASR 變化（pp）"), (1, "只換 g 的 ASR 變化（pp）")):
+    common_y(list(axs[row])); axs[row, 0].set_ylabel(lab)
+fig.suptitle("第 4 章：兩條路隨訓練長度的變化（共用單元；交叉熵，20 個 seed；每個檢查點相對同一 seed、同一步的 p = 0）",
+             x=0.01, ha="left", fontsize=15, fontweight="bold", color=INK)
+legend_below(fig, list(axs[0]), 3); fig.tight_layout(rect=(0, 0.05, 1, 0.95))
+fig.savefig(os.path.join(OUT, "fig_ch4_traj.png"), dpi=200); plt.close(fig)
+print("saved", [k for k, _ in PHIS])

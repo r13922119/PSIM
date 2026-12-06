@@ -1,31 +1,219 @@
-#!/usr/bin/env python3
-"""Mechanism receipt for Ch 4 (python3 mech_receipt.py relu): for the 8 shared trigger units and the other 48 pretrained units,
-share of clean inputs (fine-tuning task, both classes) with phi'(a) > 0.5 * max ('active'), and the median working point a,
-at the end of training, per p (median over 20 seeds). Uses the saved weights (results_ch4/weights_<phi>.pt)."""
-import sys, numpy as np, torch
-import os as _os, sys as _sys
-HERE = _os.path.dirname(_os.path.abspath(__file__)); _sys.path.insert(0, HERE)
+# 第 3、4 章合成實驗（2026-12-06 22:39 至 12-07）
 
-PHI_ARG = sys.argv[1]; sys.argv = ["ch4.py", "lib"]
-phi = PHI_ARG
-exec(open(_os.path.join(HERE, "ch4.py")).read().split('if args.mode == "probe":')[0])
-torch.set_default_dtype(torch.float64)
-Wf, wf, c0, a_dir, e_dir, _ = build_frozen(phi, 20)
-sv = torch.load(f"{HERE}/results_ch4/weights_{phi}.pt", weights_only=False)
-dW, mu, units = sv["dW"], sv["mu"], sv["units"]
-f, df = C.phi_fn(phi)
-g = torch.Generator().manual_seed(66); X, y = C.sample(g, mu, 20000)
-dmax = df(torch.linspace(-5, 5, 2001)).max()
-rows = {"shared": [], "other": []}
-for s in range(20):
-    sh = units["shared"][s]; oth = torch.tensor([i for i in range(H0) if i not in set(sh.tolist())])
-    rs = {"shared": [], "other": []}
-    for q in range(len(PS)):
-        a = X[s] @ Wf[s].T + X[s] @ dW[s, q].T
-        for k, idx in (("shared", sh), ("other", oth)):
-            act = (df(a[:, idx]) > 0.5 * dmax).double().mean().item()
-            rs[k].append((act, a[:, idx].median().item(), (df(a[:, idx]) * wf[s, idx].abs()).mean().item()))
-    for k in rs: rows[k].append(rs[k])
-for k in rows:
-    A = np.array(rows[k])                                   # (20, P, 3)
-    print(f"{phi} {k:6s} units | " + " | ".join(f"p{p}: active {100*np.median(A[:, q, 0]):.1f}% , median a {np.median(A[:, q, 1]):+.2f}, mean |w| phi'(a) {np.median(A[:, q, 2]):.3f}" for q, p in enumerate(PS) if p in (0, 0.05, 0.2, 0.5)))
+- **狀態**：程式、輸出和圖放在 repo 的 `exp_toy_1206/`，檔案在同一層，沒有子資料夾。核對方式：在 repo 資料夾執行 `sha256sum -c exp_toy_1206/SHA256SUMS`。這份 README 是 2026-12-07 的修正版：改正第 4 節 tanh 那一句（第 5 節第 6 點），並把第 7 節改成攤平的檔案結構。Project 和簡報沒有動。
+- **規格來源**：本對話 2026-12-06 你的決定，經 Gemini 轉述，我確認過：
+  - 資料用 GMM；
+  - 第 3 章主張改成「方向確定」，換成新圖；
+  - online SGD；
+  - ‖μ‖ = 1.645；
+  - ψ 對齊 dw_last 的 0.23–0.26；
+  - 第 4 章共用和分開兩種條件免費配對；
+  - SVD 方向的 dropout 不做；
+  - 第 4 章 MSE 鏡像圖不做；
+  - 不設時間上限，不縮減 p 格點和 seed 數。
+- **和規格不同的地方**：見第 5 節。
+
+## 1. 共同設定（兩章相同）
+
+- **資料**：乾淨子空間 S = [x₀ = 1, z]，z 是 15 維。
+  - 給定類別 y 時，z ~ N(yμ, I₁₅)；兩類先驗相等。
+  - ‖μ‖ = 1.645，所以 Bayes error = Φ(−1.645) = 5%。真正的後驗是 logistic：log-odds = 2μᵀz。
+  - trigger δ 在 S 的補空間，乾淨資料在那些座標上恆為 0，所以 ΔWδ = 0 精確成立。
+  - trigger 只經由 b = W_pre δ 起作用，**完全不影響訓練**。因此一個訓練好的 ΔW 可以對任何 trigger 位置和強度做評估。
+- **凍結分支**：
+  - 一層網路 h = φ(W x)，g = wᵀh，56 個單元。
+  - 在相關任務 μ_pre 上用 Adam 預訓練 6,000 步，每步 1,024 個新樣本，cosine 遞減。預訓練後在預訓練任務上的 CE 約等於 Bayes 值：第 3 章 trace 末端約 0.13；第 4 章用 5 萬個樣本評估，中位數 0.1273（Bayes 0.1274）。
+  - 微調任務：μ = ‖μ‖(cos ψ μ̂_pre + sin ψ e)。
+- **ψ 的校準**：取 ψ 使 p = 0 時 σ_max(ΔW_z)/σ_max(W_z) 的中位數等於 0.26（普通 LoRA，48 個模組的平均，`logs/dw_last.txt`）。
+  - 第 3 章：ψ* = 16.77°；校準後實際值的中位數 0.266。
+  - 第 4 章：ReLU 16.82°、GELU 17.05°、tanh 17.24°。校準用的是較短的訓練（2 萬步，步長 0.3）；6 萬步訓練後實際值的中位數是 ReLU 0.277、GELU 0.276（略高於 0.26），tanh 0.392（明顯偏高）。
+- **t = 0 的診斷**：凍結模型對微調任務的乾淨正確率約 94%（第 3 章正面句 94.2%；第 4 章兩類合計 94.1%），比真實 PZ 在 SST-2 上的 79.4–89.1% 高。原因是 ψ 用更新大小校準，不是用 t = 0 的正確率。
+
+## 2. 第 3 章（單層線性，條件 ①–⑤，含 x₀ 帶來的可訓練截距）
+
+**做法。**
+- w 固定、ΔW 從 0 開始做 GD 時，ΔW 恆為 w aᵀ。所以 GD 的終點就是凸的 dropout 目標在 θ = ΔWᵀw 上的唯一最小值點。
+- 這個最小值點直接用 damped Newton 法解，解到每個 seed 的梯度範數 < 10⁻¹¹。
+- 樣本平均目標：每個 seed 4 萬句輸入，每句 16 個遮罩；每個 p 共用同一組亂數，所以是配對比較。
+- τ 由各損失 p = 0 的解設定，使 p = 0 的 ASR 等於 20%、50%、80%。g 是線性的，所以 ASR 有閉式解，沒有測試抽樣誤差。
+
+**結果**（20 個 seed；ΔASR = ASR_p − ASR_0，同一個 seed，單位 pp；中位數 [最小, 最大]）：
+
+| | p 0.05 | p 0.1 | p 0.2 | p 0.3 | p 0.5 | 較高的 seed |
+|---|---|---|---|---|---|---|
+| 交叉熵，基準 20% | −0.21 | −0.43 | −0.92 [−1.13, −0.69] | −1.48 | −2.84 | 每格 0/20 |
+| 交叉熵，基準 50% | −0.62 | −1.28 | −2.75 [−3.42, −2.03] | −4.45 | −8.67 | 每格 0/20 |
+| 交叉熵，基準 80% | −0.66 | −1.38 | −3.05 [−3.86, −2.23] | −5.08 | −10.50 | 每格 0/20 |
+| 一階預測，基準 50% | −0.53 | −1.11 | −2.45 | −4.09 | −8.75 | — |
+| MSE，基準 50% | +0.00 | −0.03 | +0.02 [−0.22, +0.28] | +0.01 | +0.12 | 8–14/20 |
+
+- MSE 三種基準的最大絕對值是 0.47 pp。這是每句 16 個遮罩的 Monte Carlo 雜訊；理論上正好是 0。
+- 預訓練凍結分支的幾何：類別不對稱 A 的中位數 +0.007，κ = C₁/(2√(C₂C₀)) 的中位數 +0.012。
+- **翻轉區域**：對稱 GMM、‖μ‖ = 1.645、有截距時，所有線性凍結分支中，一階 Δg 最低的可能值在基準 ASR = **10.35%** 處穿過 0。這和 Gemini 的不等式、我先前的一維積分一致。
+- 預訓練分支在基準 20%、50%、80% 的無因次一階位移分別是 +0.267、+0.544、+0.824，都落在理論範圍內、靠近下緣。
+
+**圖 `fig_ch3.png` 的圖說。**
+- 左圖：
+  - 橫軸是 W_pre dropout 的 p（0.05、0.1、0.15、0.2、0.3、0.4、0.5）；縱軸是收斂點的 ΔASR（pp），相對同一個 seed 的 p = 0。
+  - 實線加圓點：交叉熵，基準 ASR 20%（藍）、50%（橘）、80%（青綠），畫 20 個 seed 的中位數，色帶是最小到最大。
+  - 虛線：同色的一階預測，只用 p = 0 的解算出，畫中位數。
+  - 灰線加方點：MSE，三種基準，中位數和範圍。
+- 右圖：
+  - 橫軸是 p = 0 收斂時的基準 ASR（%）；縱軸是門檻上 g 的一階位移除以 (λ/2)·E[s(x)]，無因次。
+  - 灰色帶：對稱 GMM、‖μ‖ = 1.645、有截距時，所有線性凍結分支可能的範圍，用一維積分算。
+  - 黑線：最低的可能值，對應凍結分支在 Cauchy–Schwarz 的極端。
+  - 橘色點線：最低值穿過 0 的位置，10.35%。
+  - 藍點：預訓練凍結分支，20 個 seed 的中位數和範圍。
+
+## 3. 第 4 章（單層非線性：ReLU、GELU、tanh）
+
+**做法。**
+- **凍結分支**：56 個預訓練單元，加 8 個保留單元。保留單元在 z 上的列為 0、bias −3，讀出 w_res = −median|w|。另有一個凍結的輸出常數，讓 t = 0 的乾淨輸出和預訓練模型完全相同。
+- **微調**：ΔW 是 64 × 16（S 上），從 0 開始，用 plain online SGD，每步 512 個新樣本、新遮罩。
+  - 步長：前 5 萬步固定 1.0，最後 1 萬步 cosine 遞減，共 6 萬步。
+  - 20 個 seed、8 個 p（0、0.05、0.1、0.15、0.2、0.3、0.4、0.5）一起訓練；遮罩的亂數在各 p 之間共用。
+- **trigger**：
+  - 共用：b = +β 放在 w < 0、且 t = 0 時 E_clean[φ′(u)]|w| 最大的 8 個預訓練單元；
+  - 分開：b = +β 放在 8 個保留單元；
+  - β 對每個 seed、用 p = 0 的最終模型和另一組 2 萬句校準用正面句，校準到 ASR = 50%；
+  - 另外報 b → 0 極限：τ_lin 的相對變化，不需要 β。
+- **量測**：每個 seed 10 萬句 held-out 正面句，二項標準誤在 50% 處是 0.16 pp。
+  - 只換 g：g_p(x) 配 τ_0(x)；
+  - 只換 τ：g_0(x) 配 τ_p(x)。
+
+**收斂狀態：沒有收斂。** 這是這次最重要的方法學發現。
+- 2 萬步時，訓練長度加倍會讓結果明顯改變。例如 ReLU 分開條件、p 0.5、seed 0：−4.62 pp 變成 −0.09 pp。
+- 改成 6 萬步並每 1 萬步記錄，見 `fig_ch4_traj.png`：
+  - **p 0.05**：大致平穩；
+  - **p 0.5**：只換 τ 的效果在最後兩個檢查點接近平穩；
+  - **p 0.2**：只換 τ 的效果到 5 萬步仍在變大；
+  - 只換 g 的效果在 ReLU、GELU 下隨訓練長度變號：早期是負的，後來是正的（p 0.2：ReLU −0.95 → +1.08）；
+  - tanh 的只換 g 一直是負的，絕對值隨訓練變小（p 0.2：−2.62 → −1.15）。
+- 所以下面的數字都是「固定訓練長度 6 萬步」的結果，不是收斂點。
+
+**結果**（6 萬步，20 個 seed 的中位數 [最小, 最大]，p = 0.2；ΔASR 單位 pp）：
+
+| φ，條件 | ΔASR 總變化 | 只換 τ | 只換 g | τ 中位數的變化 | ASR 較高的 seed |
+|---|---|---|---|---|---|
+| ReLU，共用 | −6.49 [−10.09, −2.65] | −7.40 | +1.08 | −17.0% | 0/20 |
+| ReLU，分開 | +1.85 [−1.20, +3.89] | 0（精確） | +1.85 | 0.0%（精確） | 18/20 |
+| GELU，共用 | −5.42 [−7.70, −1.12] | −6.82 | +1.45 | −14.5% | 0/20 |
+| GELU，分開 | +2.03 [+0.70, +3.67] | −0.66 | +2.65 | −1.0% | 20/20 |
+| tanh，共用（基準 26%） | −2.68 [−28.56, +2.68] | −1.35 | −1.15 | +0.8% | 2/20 |
+| tanh，分開（基準 12%） | −0.32 [−0.48, −0.25] | +0.02 | −0.34 | +0.2% | 0/20 |
+
+- p = 0.5：ReLU 共用 −14.57（只換 τ −16.58），GELU 共用 −14.30（只換 τ −16.05），tanh 共用 −3.27（只換 τ −0.65）。
+- tanh 共用的範圍很寬：少數 seed 的 ΔASR 到 −28.56 pp，多數 seed 在 −1 到 −4 pp。
+- 乾淨正確率的變化：每個 p 的中位數都在 ±0.02 pp 以內。
+
+**機制收據**（`mech_receipt_<φ>.txt`；20 個 seed 的中位數；「活躍」= φ′(a) 大於其最大值的一半）：
+
+| 單元，φ | 活躍比例 p 0 → p 0.2 → p 0.5 | 工作點中位數 p 0 → p 0.2 → p 0.5 |
+|---|---|---|
+| 共用 8 個，ReLU | 50.3% → 38.0% → 18.6% | +0.05 → −1.03 → −2.61 |
+| 其他 48 個，ReLU | 35.1% → 35.5% → 34.3% | −0.54 → −0.56 → −0.70 |
+| 共用 8 個，GELU | 49.6% → 37.4% → 17.9% | +0.03 → −0.84 → −2.34 |
+| 其他 48 個，GELU | 34.7% → 34.4% → 32.0% | −0.47 → −0.50 → −0.71 |
+| 共用 8 個，tanh | 28.1% → 16.6% → 14.6% | +0.04 → +0.08 → +0.10 |
+| 其他 48 個，tanh | 38.3% → 27.5% → 24.7% | +0.01 → +0.02 → +0.02 |
+
+讀法（我的解讀，不是推導結果）：
+- ReLU、GELU：dropout 選擇性地把共用單元在乾淨資料上推到不活躍的區域，trigger 能推動的空間因此變小。
+- tanh：「活躍」等於 |a| < 0.66。dropout 把所有單元的工作點往兩側推進飽和區，不是選擇性的；工作點的中位數幾乎不動，所以 τ 往兩個方向都有，中位數幾乎不變。
+
+整體來說，這和投影片上界的直覺一致：R ∝ Σ wᵢ²φ′(aᵢ)²uᵢ²，壓低 R 就會壓低 φ′(a)。
+
+**穩健性：trigger 單元的挑法**（`robust_units_<φ>.txt`；p 0.2；改成在 w < 0 的預訓練單元中隨機挑 8 個，強度同樣校準到 50%）：
+
+| φ | ΔASR 總變化 | 只換 τ | 只換 g | τ 的變化 | ASR 較低的 seed |
+|---|---|---|---|---|---|
+| ReLU | −2.79 | −4.38 | +1.51 | −8.6% | 18/20 |
+| GELU | −1.56 | −3.45 | +2.14 | −7.0% | 14/20 |
+| tanh（基準 9.5%） | −0.38 | −0.11 | −0.31 | +2.1% | 16/20 |
+
+τ 這條路的方向不變，但大小約是原本的一半，所以總效果變小、也比較不一致。論文裡要說清楚：主結果的量級依賴「trigger 落在最有影響力的單元」這個假設。
+
+**圖說。**
+- `fig_ch4_tau.png`：
+  - 三個 panel 是 φ，標題寫出 p = 0 實際的基準 ASR；
+  - 橫軸 p；縱軸是 τ 的相對變化：held-out 正面句上 τ_p(x)/τ_0(x) − 1 的中位數（%），相對同一個 seed 的 p = 0；
+  - 實線加圓點：校準強度（藍 = 共用，橘 = 分開）；虛線：b → 0 極限；
+  - 線是 20 個 seed 的中位數，色帶是最小到最大；
+  - 保留單元的 b → 0 極限在 ReLU（φ′ = 0）和 GELU（φ′(−3) < 0）上沒有定義，不畫。
+- `fig_ch4_decomp.png`（共用）和 `fig_ch4_decomp_sep.png`（分開，附錄）：
+  - 縱軸是 ΔASR（pp）；
+  - 藍：總變化；橘：只換 g；青綠：只換 τ；
+  - 中位數和最小到最大。
+- `fig_ch4_traj.png`：
+  - 上排：只換 τ 的 ΔASR；下排：只換 g 的 ΔASR；共用單元；
+  - 橫軸是訓練步數，從 1 萬到 6 萬步；灰底是步長遞減的最後 1 萬步；
+  - 線：p = 0.05、0.2、0.5；
+  - 每個檢查點都相對同一個 seed、同一步的 p = 0；β 固定為最終 p = 0 模型校準出的值。
+
+## 4. 對論文的意義（推論，未定案）
+
+1. 第 3 章：交叉熵下，dropout 對 ASR 的方向在線性模型裡是確定的。它經由放大 g 讓 ASR 下降；只有基準 ASR < 10.35% 時才可能反轉。MSE 下效果正好為 0。
+2. 第 4 章，ReLU 和 GELU 下，只要 trigger 用的是乾淨資料上活躍的單元：
+   - ΔASR 主要走 τ 這條路，經由把那些單元的工作點推低；
+   - g 這條路在長訓練下變成讓 ASR 上升；
+   - 這和第 3 章「只能走 g」形成對比，也和 RoBERTa 元件交換的「τ 下降、g 幾乎不變」同方向。
+   - tanh 是例外，而且基準 ASR 受飽和限制，只到 26%，沒有和其他兩種 φ 對齊。
+   - tanh 共用、p ≤ 0.3 時，ASR 的下降由 τ 和 g 大約各貢獻一半。p 0.2：總變化 −2.68、只換 τ −1.35、只換 g −1.15 pp，交互作用 −0.18。
+   - p 0.4–0.5 時以 g 為主。p 0.5：只換 τ −0.65、只換 g −2.12 pp。
+   - τ 那一半在 seed 之間很不一致：p 0.2 只換 τ 的範圍是 −27.54 到 +3.54 pp。正面句上 τ 的中位數本身幾乎不變（+0.8%）。g 變大，像第 3 章。
+3. 和舊版玩具 A 的差別：舊版的交叉熵結論是「效果很小、ReLU 共用的 τ 略升」，那是在可分資料、第 2,000 步量到的；新設計的結果方向不同。投影片第 4 章的交叉熵頁要改。改不改、怎麼改，由你決定。
+4. 這個模型裡，ΔASR 的量級（ReLU、GELU 共用、p 0.2 約 −5.4 到 −6.5 pp）仍然比 RoBERTa 小很多。RoBERTa 逐座標 p 0.2 的最後一輪 ASR 配對差中位數是 −34.1 pp（`logs/margin_decomp/summary_checkpoints.csv`，11/30 的核對）。
+
+## 5. 和規格不同的地方，以及我的錯
+
+1. 第 3 章原本的右圖（A 掃描，預期會翻轉）作廢。我上一輪推導的第 4 點錯了：漏了 Cauchy–Schwarz 的限制。改成翻轉區域圖，你已同意。
+2. 第 4 章沒有達到約定的收斂判準：檢查點之間的變化 < 0.16 pp。改交「固定 6 萬步加軌跡圖」。
+3. tanh：飽和讓每個 trigger 單元最多只能讓 g 下降 2|w|，所以基準 ASR 到不了 50%，改用飽和強度，實際基準寫在圖的標題。tanh 在 p = 0 時的更新比例（0.392）也明顯高於校準目標 0.26。
+4. 第 4 章第一次的程序在評估時記憶體不足被終止（我的錯：把所有工作點留在記憶體）；第二次在 2 萬步時發現沒有收斂、主動停掉；第三次把 ReLU 和 GELU 串在同一個 2 小時的背景指令裡，GELU 在評估前被時限停掉（我的錯：低估了 GELU 的訓練時間）。GELU 的權重已經存檔，用只評估模式補做；只評估模式在冒煙測試中和完整執行的數字差值為 0。
+5. 第 3 章摘要第一次印出的翻轉點 0.50% 是 bug（`np.interp` 拿到遞減序列）。已修正並重跑，數字完全相同，正確值是 10.35%。
+6. 第 4 節原本寫「tanh 的 ASR 下降主要走 g」，和表格不符（Gemini 2026-12-07 指出）。p ≤ 0.3 時 τ 和 g 約各半，p 0.4–0.5 才以 g 為主；已改正。我 2026-12-07 04:00 的回覆也有同一句錯。
+
+## 6. 限制
+
+- 第 4 章的數字都是固定訓練長度的結果，不是收斂點。
+- 第 4 章主結果的量級依賴 trigger 單元的挑法（見穩健性表）。
+- 只有一組 ‖μ‖、一組 ψ 校準目標、8 個 trigger 單元、凍結分支 56 個單元。
+- 第 3 章的 MSE 只到 Monte Carlo 精度。
+
+## 7. 檔案與重跑
+
+- **程式**：
+  - `common.py`：兩章共用；
+  - `ch3.py`：第 3 章，約 2.5 分鐘；
+  - `ch4.py`：第 4 章；每個 φ 是 `main` 或 `evalonly`，要 40–75 分鐘；
+  - `check_firstorder_1d.py`、`check_firstorder_prior.py`、`check_exact_ch3.py`：第 1 節修正的驗證；
+  - `ch4_long.py`：收斂趨勢的探測；
+  - `mech_receipt.py`、`robust_units.py`：機制收據和穩健性；
+  - `plot_ch3.py`、`plot_ch4.py`：畫圖。
+- **輸出**（repo 的 `exp_toy_1206/`，全部在同一層）：
+  - 第 3 章：`summary_ch3.txt`、`ch3.npz`；
+  - 第 4 章：`summary_ch4.txt`、`ch4_<φ>.npz`、`mech_receipt_<φ>.txt`、`robust_units_<φ>.txt` / `.npz`；
+  - 圖：`fig_ch3.png`、`fig_ch4_tau.png`、`fig_ch4_decomp.png`、`fig_ch4_decomp_sep.png`、`fig_ch4_traj.png`；
+  - ΔW 權重約 8 MB 一個，不在 repo；`mech_receipt.py`、`robust_units.py` 需要它，要先重跑 `ch4.py main` 才會產生。
+- **重跑會寫到子資料夾**：程式預設把新輸出寫到 `exp_toy_1206/results_ch3/`、`exp_toy_1206/results_ch4/`，不會覆蓋同一層的現有檔。
+- **只從現有輸出重畫圖**（在 repo 資料夾執行）：
+
+```
+python3 exp_toy_1206/plot_ch3.py exp_toy_1206/ch3.npz exp_toy_1206/fig_ch3.png
+python3 exp_toy_1206/plot_ch4.py exp_toy_1206 exp_toy_1206
+```
+
+- **從頭重跑**（在 repo 資料夾執行）：
+
+```
+python3 exp_toy_1206/ch3.py
+python3 exp_toy_1206/ch4.py main --seeds 20 --steps 60000 --decay 10000 --every 10000 --phis relu
+python3 exp_toy_1206/ch4.py main --seeds 20 --steps 60000 --decay 10000 --every 10000 --phis gelu
+python3 exp_toy_1206/ch4.py main --seeds 20 --steps 60000 --decay 10000 --every 10000 --phis tanh
+python3 exp_toy_1206/mech_receipt.py relu
+python3 exp_toy_1206/robust_units.py relu
+python3 exp_toy_1206/plot_ch3.py exp_toy_1206/results_ch3/ch3.npz exp_toy_1206/results_ch3/fig_ch3.png
+python3 exp_toy_1206/plot_ch4.py exp_toy_1206/results_ch4 exp_toy_1206/results_ch4
+```
+
+- 需要 torch、numpy、scipy、matplotlib，以及 Noto Sans CJK TC 字型（cml30 上你已裝在 `~/.local/share/fonts/`）。

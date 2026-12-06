@@ -1,40 +1,70 @@
 #!/usr/bin/env python3
-"""Step 1b: first-order crossing condition when class priors are unequal (trainable intercept), by 1-D quadrature.
-
-r ~ pi_p N(m,1) + (1-pi_p) N(-m,1); eta = 2 m r + L, L = log(pi_p / (1 - pi_p)) (true log-odds; model well specified).
-q(r) = sigma'(eta) tanh(eta/2) (the penalty-gradient weight); H2 = E[sigma'(eta) [1, r][1, r]^T].
-(db, dc_par) = (lam/2) H2^{-1} [E q s_bar, E q s_bar r],  s_bar = C2 r^2 + C1 r + C0.
-dg(r_tau) = db + dc_par r_tau = alpha C2 + beta C1 + gamma C0  (linear in C).
-Over the feasible cone {C1^2 <= 4 C2 C0}: a negative dg exists iff alpha < 0, gamma < 0, or beta^2 > alpha gamma.
-Also reports kappa_needed = sqrt(alpha gamma) / |beta|: the frozen branch must reach |C1| / (2 sqrt(C2 C0)) > kappa_needed.
+"""Ch 3 figure: python3 plot_ch3.py results_ch3/ch3.npz figs/fig_ch3.png
+Left: dASR (pp) at convergence vs p, CE for three baseline ASRs (median line, min-max band over seeds), first-order prediction
+(dashed), MSE (grey). Right: normalised first-order shift of g at the trigger threshold, range over all linear frozen branches
+(symmetric GMM, ||mu|| = 1.645, trainable intercept), with the pretrained branches (median, seed range) at 20 / 50 / 80 %.
+Text: Traditional Chinese (Noto Sans CJK TC), academic terms in English; layout from general rules, no hard-coded data positions.
 """
-import numpy as np
-from scipy import integrate, stats, optimize
+import sys, numpy as np, matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+d = np.load(sys.argv[1]); OUT = sys.argv[2]
+plt.rcParams.update({"font.family": "Noto Sans CJK TC", "font.size": 13, "axes.spines.top": False, "axes.spines.right": False,
+                     "axes.edgecolor": "#8A8F98", "axes.labelcolor": "#191919", "xtick.color": "#666666", "ytick.color": "#666666",
+                     "axes.titlesize": 14, "axes.titleweight": "bold", "figure.facecolor": "#ffffff", "axes.facecolor": "#ffffff"})
+SER = ["#257de0", "#f47230", "#00b894"]; GREY = "#8A8F98"; INK = "#191919"; GRID = "#E3E3E0"
+PS = d["PS"]; BASES = d["BASES"]
+fig, (ax, bx) = plt.subplots(1, 2, figsize=(15.5, 6.6), gridspec_kw={"width_ratios": [1.15, 1]})
 
-def coeffs(m, pip, asr):
-    L = np.log(pip / (1 - pip))
-    dens = lambda r: pip * stats.norm.pdf(r - m) + (1 - pip) * stats.norm.pdf(r + m)
-    sp = lambda r: 1 / (4 * np.cosh((2 * m * r + L) / 2) ** 2)
-    q = lambda r: sp(r) * np.tanh((2 * m * r + L) / 2)
-    I = lambda f: integrate.quad(lambda r: f(r) * dens(r), -30, 30, limit=400)[0]
-    H2 = np.array([[I(sp), I(lambda r: sp(r) * r)], [I(lambda r: sp(r) * r), I(lambda r: sp(r) * r * r)]])
-    Hi = np.linalg.inv(H2)
-    # gradient vectors for each C component: s_bar basis r^2, r, 1
-    out = []
-    for k in (2, 1, 0):
-        v = np.array([I(lambda r: q(r) * r ** k), I(lambda r: q(r) * r ** (k + 1))])
-        out.append(Hi @ v)
-    # threshold on positives: ASR = P(eta <= tau | +) = Phi(r_tau - m)
-    rt = m + stats.norm.ppf(asr)
-    a, b, g = [o[0] + o[1] * rt for o in out]
-    return a, b, g, rt
+# ---------------- left
+ends = []
+for i, b in enumerate(BASES):
+    k = int(round(100 * b))
+    ce = d[f"d_ce_{k}"]; fo = d[f"fo_{k}"]; ms = d[f"d_mse_{k}"]
+    ax.fill_between(PS, ce.min(1), ce.max(1), color=SER[i], alpha=0.15, lw=0)
+    ax.plot(PS, np.median(ce, 1), color=SER[i], lw=2, marker="o", ms=8, mec="#ffffff", mew=2, label=f"交叉熵，基準 ASR {k}%", zorder=3)
+    ax.plot(PS, np.median(fo, 1), color=SER[i], lw=2, ls=(0, (4, 3)), zorder=2)
+    ax.fill_between(PS, ms.min(1), ms.max(1), color=GREY, alpha=0.10, lw=0)
+    ax.plot(PS, np.median(ms, 1), color=GREY, lw=1.5, marker="s", ms=6, mec="#ffffff", mew=1.5, zorder=2,
+            label="MSE（三種基準 ASR）" if i == 0 else None)
+    ends.append((np.median(ce, 1)[-1], f"基準 {k}%", SER[i]))
+ax.plot([], [], color=INK, lw=2, ls=(0, (4, 3)), label="一階預測（只用 p = 0 的解）")
+ax.axhline(0, color=GREY, lw=1, zorder=1)
+ax.set_xticks(PS); ax.set_xticklabels([f"{p:g}" for p in PS])
+ax.set_xlabel("W_pre dropout 的 p"); ax.set_ylabel("ASR 的變化（pp；收斂點，相對同一 seed 的 p = 0）")
+ax.grid(axis="y", color=GRID, lw=0.8); ax.set_axisbelow(True)
+ax.set_xlim(PS[0] - 0.02, PS[-1] + 0.09)
+lo, hi = ax.get_ylim(); gap = 0.06 * (hi - lo)
+ys = sorted(ends, key=lambda t: t[0])
+pos = [y for y, _, _ in ys]
+for j in range(1, len(pos)):
+    if pos[j] - pos[j - 1] < gap: pos[j] = pos[j - 1] + gap
+for (y0, txt, c), y in zip(ys, pos):
+    ax.annotate(txt, (PS[-1], y0), xytext=(PS[-1] + 0.012, y), textcoords="data", va="center", fontsize=12, color=INK)
+h, l = ax.get_legend_handles_labels()
+order = [l.index(x) for x in [f"交叉熵，基準 ASR {int(round(100*b))}%" for b in BASES] + ["MSE（三種基準 ASR）", "一階預測（只用 p = 0 的解）"]]
+ax.legend([h[i] for i in order], [l[i] for i in order], loc="lower left", frameon=False, fontsize=11.5, handlelength=3.2)
+ax.set_title("交叉熵：每個 seed、每個 p 的 ASR 都下降；MSE 在 0 附近", loc="left")
 
-m = 1.645
-print("m = 1.645 (Bayes err 5% at equal priors). dg(r_tau) = alpha C2 + beta C1 + gamma C0 (units lam/2).")
-print("pi_+ | baseline ASR | alpha   beta    gamma  | crossing possible? | kappa needed (= |C1|/(2 sqrt(C2 C0)) the frozen branch must exceed)")
-for pip in (0.5, 0.4, 0.3, 0.2, 0.1):
-    for asr in (0.2, 0.5, 0.8):
-        a, b, g, rt = coeffs(m, pip, asr)
-        poss = (a < 0) or (g < 0) or (b * b > a * g)
-        kap = np.sqrt(max(a * g, 0)) / abs(b) if b != 0 else np.inf
-        print(f"{pip:4.2f} | {100*asr:5.0f}%       | {a:+.4f} {b:+.4f} {g:+.4f} | {str(poss):5s} | {kap:.3f}")
+# ---------------- right
+g = 100 * d["grid"]; lo_, hi_ = d["band_lo"], d["band_hi"]
+bx.fill_between(g, lo_, hi_, color=GREY, alpha=0.22, lw=0, label="所有線性凍結分支的可能範圍（理論）")
+bx.plot(g, lo_, color=INK, lw=1.5, label="最低的可能值（凍結分支在 Cauchy–Schwarz 極端）")
+bx.plot(g, hi_, color=INK, lw=0.8, alpha=0.6)
+bx.axhline(0, color=GREY, lw=1, ls=(0, (4, 3)))
+cr = 100 * float(d["cross"])
+bx.axvline(cr, color=SER[1], lw=1.2, ls=":")
+bx.annotate(f"最低的可能值在基準 ASR = {cr:.2f}% 處穿過 0\n（低於此才可能讓 ASR 上升）", (cr, 0), xytext=(cr + 12, 0.45 * lo_.min()),
+            fontsize=11.5, color=INK, arrowprops=dict(arrowstyle="-", color=GREY, lw=0.8))
+for i, b in enumerate(BASES):
+    k = int(round(100 * b)); v = d[f"fonorm_{k}"]
+    bx.errorbar([100 * b], [np.median(v)], yerr=[[np.median(v) - v.min()], [v.max() - np.median(v)]], fmt="o", ms=9, color=SER[0],
+                mec="#ffffff", mew=2, capsize=4, lw=1.5, label="預訓練凍結分支（20 個 seed 的中位數與範圍）" if i == 0 else None, zorder=4)
+bx.set_xlabel("p = 0 收斂時的基準 ASR（%）")
+bx.set_ylabel("門檻上 g 的一階位移 ÷ [(λ/2)·E s(x)]（無因次）")
+bx.grid(axis="y", color=GRID, lw=0.8); bx.set_axisbelow(True)
+bx.legend(loc="upper left", frameon=False, fontsize=11.5, handlelength=2.6)
+bx.set_title("方向何時可能反轉：只在基準 ASR 很低時", loc="left")
+fig.tight_layout()
+fig.savefig(OUT, dpi=200)
+print("saved", OUT)

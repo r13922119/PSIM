@@ -1,266 +1,164 @@
 #!/usr/bin/env python3
-"""Ch 4 (single-layer nonlinear): same data, same pretraining pipeline as Ch 3, phi in {relu, gelu, tanh}.
+"""Step 1c: exact (non-perturbative) check of the Ch 3 sign question, vectorised over seeds (torch, float64, CPU).
 
-Frozen branch: 56 pretrained units + 8 reserve units (zero row on z, bias -3: ReLU dead, GELU ~0, tanh saturated), readout
-w_res = -median|w|; a frozen output constant c0 = -sum_res w_res phi(-3) keeps the t = 0 clean output equal to the pretrained one.
-Fine-tuning: dW (64 x 16 on S = [x0, z]) from 0, plain online SGD (fresh batch and fresh inverted-dropout masks on u each step),
-cosine-decayed step size; all seeds and all p are trained together (masks share uniforms across p: paired).
-delta lies outside S: the input's complement coordinates are always 0 on clean data, so the gradient on those columns is
-exactly 0 and dW delta = 0; the trigger enters only through b = W_pre delta, which never touches training. So one trained
-dW per (seed, p) is evaluated for every trigger placement and strength:
-  shared   : b = +beta on the 8 pretrained units with w < 0 that have the largest E_clean[phi'(u)] |w| at t = 0
-  separate : b = +beta on the 8 reserve units
-  strength : beta calibrated per seed on the p = 0 model (separate calibration set) so that ASR = 50%; and the b -> 0 limit
-             (relative change of tau_lin = beta sum |w_i| phi'(a_i)), which needs no beta.
-Usage: python3 ch4.py probe | calib | main [--seeds 20] [--steps T] [--lr x]
+Ch 3 model, conditions 1-5: frozen u = W z + beta (H units, z in S), fixed readout w, trainable c (= dW^T w restricted to S)
+and, in the 'intercept' panel, b (= w^T dW[:,0] from the constant coordinate x0 = 1 in S). delta is orthogonal to S, so
+tau = -w^T W_pre delta is a constant; we set it so the p = 0 population optimum (true log-odds) has a given baseline ASR.
+Dropout objective (sample-average approximation): mean_{i,k} softplus(-y_i (o_i + theta.x_i + xi_ik)),
+xi_ik = sum_j w_j (mtilde_ijk - 1) u_j(z_i), mtilde = Bernoulli(1-p)/(1-p); common uniforms across p (paired).
+Solved by damped Newton to ||grad|| < 1e-10 (convex). ASR is exact for a linear g: Phi((tau - E[g|+]) / sd[g|+]).
+First-order prediction: dtheta = -H^-1 grad P(theta_0), P = (lam/2) mean sigma'(g) s(x), s = sum_j w_j^2 u_j^2.
 """
-import argparse, math, os, time, json, sys
+import argparse, math, time
 import numpy as np, torch
-import os as _os, sys as _sys
-HERE = _os.path.dirname(_os.path.abspath(__file__)); _sys.path.insert(0, HERE)
-import common as C
+from scipy import stats
+torch.set_default_dtype(torch.float64)
 ap = argparse.ArgumentParser()
-ap.add_argument("mode"); ap.add_argument("--seeds", type=int, default=20); ap.add_argument("--steps", type=int, default=20000)
-ap.add_argument("--lr", type=float, default=1.0); ap.add_argument("--decay", type=int, default=10000); ap.add_argument("--every", type=int, default=10000); ap.add_argument("--B", type=int, default=512); ap.add_argument("--phis", default="relu,gelu,tanh")
-ap.add_argument("--psi", default=""); ap.add_argument("--out", default=_os.path.join(HERE, "results_ch4")); ap.add_argument("--tag", default="")
+ap.add_argument("--seeds", type=int, default=20); ap.add_argument("--n", type=int, default=40000); ap.add_argument("--K", type=int, default=32)
 args = ap.parse_args()
-torch.set_default_dtype(torch.float32)
-H0, NR, BRES = 56, 8, -3.0
-H = H0 + NR
-PS = (0.0, 0.05, 0.1, 0.15, 0.2, 0.3, 0.4, 0.5)
-os.makedirs(args.out, exist_ok=True)
+DS, H, m = 15, 64, 1.645
+S, n, K = args.seeds, args.n, args.K
 
-def build_frozen(phi, S):
-    a_dir, e_dir = C.directions(S, seed=11)                     # same directions as Ch 3
-    W, w, trace = C.pretrain(phi, H0, C.M * a_dir, seed=21)
-    f, _ = C.phi_fn(phi)
-    wres = -w.abs().median(dim=1).values                        # (S,)
-    Wr = torch.zeros(S, NR, C.DS, dtype=torch.float64); Wr[:, :, 0] = BRES
-    Wf = torch.cat([W, Wr], 1); wf = torch.cat([w, wres[:, None].expand(S, NR)], 1)
-    c0 = -(wres * NR * f(torch.tensor(BRES, dtype=torch.float64)))
-    return Wf, wf, c0, a_dir, e_dir, trace
+def make_branch(kind, g):
+    """returns W (H x DS), beta (H), w (H) for one seed; kind: 'random' or 'extreme' (rank-1, CS-extreme, kappa = 1)"""
+    w = torch.randn(H, generator=g) / math.sqrt(H)
+    if kind == "random":
+        W = torch.randn(H, DS, generator=g) / math.sqrt(DS)
+        beta = torch.randn(H, generator=g)
+    else:
+        v = torch.zeros(DS); v[0] = 1.0
+        a = torch.randn(H, generator=g).abs() + 0.5          # per-unit gain along v
+        W = a[:, None] * v[None, :]                            # every unit reads only direction v (rank 1)
+        beta = -a.clone()                                     # D beta anti-parallel to D W v  -> C1 = -2 sqrt(C2 C0) at mu_hat = v
+    return W, beta, w
 
-def train(phi, Wf, wf, c0, mu, pvals, steps, lr0, B, seed, ckpts=(), decay=None):
-    """mu (S, Q, DZ) per model, pvals (Q,). Returns dW (S, Q, H, DS) float64 and checkpoint copies."""
-    f, df = C.phi_fn(phi)
-    S, Q = mu.shape[:2]
-    g = torch.Generator().manual_seed(seed)
-    W32, w32, c032, mu32 = Wf.float(), wf.float(), c0.float(), mu.float()
-    p = torch.tensor(pvals, dtype=torch.float32).view(1, Q, 1, 1)
-    dW = torch.zeros(S, Q, H, C.DS)
-    shared_mu = bool((mu - mu[:, :1]).abs().max() == 0)
-    saved = {}
-    for t in range(steps):
-        if decay is None: lr = lr0 * 0.5 * (1 + math.cos(math.pi * t / steps))
-        else: lr = lr0 if t < steps - decay else lr0 * 0.5 * (1 + math.cos(math.pi * (t - (steps - decay)) / decay))
-        if shared_mu:
-            y = torch.where(torch.rand(S, 1, B, generator=g) < 0.5, 1.0, -1.0)
-            z = y[..., None] * mu32[:, :1, None, :] + torch.randn(S, 1, B, C.DZ, generator=g)
-        else:
-            y = torch.where(torch.rand(S, Q, B, generator=g) < 0.5, 1.0, -1.0)
-            z = y[..., None] * mu32[:, :, None, :] + torch.randn(S, Q, B, C.DZ, generator=g)
-        X = torch.cat([torch.ones(*z.shape[:3], 1), z], -1)                          # (S, 1|Q, B, DS)
-        u = torch.einsum("shd,sqbd->sqbh", W32, X)
-        U = torch.rand(S, 1, B, H, generator=g)
-        mt = (U >= p).float() / (1 - p)                                              # (S, Q, B, H), uniforms shared across p
-        zp = mt * u + torch.einsum("sqhd,sqbd->sqbh", dW, X)
-        out = torch.einsum("sqbh,sh->sqb", f(zp), w32) + c032[:, None, None]
-        r = -y * torch.sigmoid(-y * out)                                             # dL/dg for softplus(-y g)
-        G = r[..., None] * w32[:, None, None, :] * df(zp)
-        dW -= lr * torch.einsum("sqbh,sqbd->sqhd", G, X.expand(S, Q, B, C.DS)) / B
-        if t + 1 in ckpts: saved[t + 1] = dW.double().clone()
-    return dW.double(), saved
+def setup(kind, pip, asr, scale, mu_dir_fn, intercept, seed0=0):
+    gens = [torch.Generator().manual_seed(1000 + seed0 + s) for s in range(S)]
+    Ws, bs, ws = zip(*[make_branch(kind, g) for g in gens])
+    W, beta, w = torch.stack(Ws) * scale, torch.stack(bs) * scale, torch.stack(ws)
+    if not intercept:                                         # left panel: frozen net offset w^T beta = 0 (well specified)
+        beta = beta - (beta * w).sum(-1, keepdim=True) / (w * w).sum(-1, keepdim=True) * w
+    mu_hat = torch.stack([mu_dir_fn(W[s], beta[s], w[s]) for s in range(S)])   # (S, DS)
+    mu = m * mu_hat
+    y = torch.where(torch.rand(S, n, generator=gens[0]) < pip, 1.0, -1.0)
+    z = y[..., None] * mu[:, None, :] + torch.randn(S, n, DS, generator=gens[0])
+    u = torch.einsum("shd,snd->snh", W, z) + beta[:, None, :]
+    o = torch.einsum("snh,sh->sn", u, w)
+    s_energy = torch.einsum("snh,sh->sn", u * u, w * w)
+    X = torch.cat([z, torch.ones(S, n, 1)], -1) if intercept else z
+    L = math.log(pip / (1 - pip))
+    tau = L + 2 * m * m + 2 * m * stats.norm.ppf(asr)        # P(eta <= tau | +) = asr for the true log-odds eta
+    return dict(W=W, beta=beta, w=w, mu=mu, y=y, z=z, u=u, o=o, s=s_energy, X=X, tau=tau)
 
-def forward(phi, Wf, wf, c0, dW, X, s):
-    """clean working point a (n, H) and g (n,) for seed s"""
-    f, _ = C.phi_fn(phi)
-    a = X @ Wf[s].T + X @ dW.T
-    return a, f(a) @ wf[s] + c0[s]
+def noise(d, p):
+    """xi (S, n, K); the uniforms come from a per-seed generator with a fixed seed, so every p sees the same uniforms (paired)"""
+    if p == 0: return torch.zeros(S, d["y"].shape[1], K)
+    out = torch.empty(S, d["y"].shape[1], K)
+    wu = d["u"] * d["w"][:, None, :]                           # (S, n, H)
+    for s in range(S):
+        U = torch.rand(d["y"].shape[1], K, H, generator=torch.Generator().manual_seed(2000 + s), dtype=torch.float32)
+        keep = (U >= p).to(torch.float64) / (1 - p)
+        out[s] = torch.einsum("nkh,nh->nk", keep - 1, wu[s])
+    return out
 
-def ratio(Wf, dW):
-    return torch.linalg.matrix_norm(dW[..., 1:], ord=2) / torch.linalg.matrix_norm(Wf[:, None, :, 1:], ord=2)
+def solve(d, xi, iters=60):
+    X, y, o = d["X"], d["y"], d["o"]
+    th = torch.zeros(S, X.shape[-1])
+    def f_g_h(th):
+        mrg = y[..., None] * (o[..., None] + torch.einsum("snd,sd->sn", X, th)[..., None] + xi)   # (S,n,K)
+        f = torch.nn.functional.softplus(-mrg).mean((1, 2))
+        sg = torch.sigmoid(-mrg)
+        gw = (-y[..., None] * sg).mean(-1)                    # (S,n)
+        hw = (sg * (1 - sg)).mean(-1)
+        grad = torch.einsum("sn,snd->sd", gw, X) / X.shape[1]
+        Hm = torch.einsum("sn,snd,sne->sde", hw, X, X) / X.shape[1]
+        return f, grad, Hm
+    for it in range(iters):
+        f, gr, Hm = f_g_h(th)
+        step = torch.linalg.solve(Hm, gr[..., None])[..., 0]
+        t = torch.ones(S)
+        for _ in range(30):                                   # backtracking per seed
+            fn, _, _ = f_g_h(th - t[:, None] * step)
+            bad = fn > f - 1e-4 * t * (gr * step).sum(-1)
+            if not bad.any(): break
+            t = torch.where(bad, t / 2, t)
+        th = th - t[:, None] * step
+        if gr.norm(dim=-1).max() < 1e-10: break
+    return th, gr.norm(dim=-1).max().item()
 
-if args.mode == "probe":
-    # one seed: time per step, loss trajectory for a few step sizes at p = 0 and 0.3
-    phi = "relu"
-    Wf, wf, c0, a_dir, e_dir, trace = build_frozen(phi, 1)
-    print("pretrain trace", trace[-2:], "Bayes CE", round(C.bayes_ce(), 4))
-    mu = C.mu_at(a_dir, e_dir, math.radians(17.0))
-    ge = torch.Generator().manual_seed(9); Xe, ye = C.sample(ge, mu, 50000)
-    for lr in (0.1, 0.3, 1.0):
-        t0 = time.time()
-        ck = tuple(range(2000, 20001, 2000))
-        dW, saved = train(phi, Wf, wf, c0, mu[:, None, :].expand(1, 2, C.DZ).contiguous(), (0.0, 0.3), 20000, lr, 512, 3, ck)
-        el = time.time() - t0
-        losses = []
-        for k in ck:
-            row = []
-            for q in range(2):
-                _, gg = forward(phi, Wf, wf, c0, saved[k][0, q], Xe[0], 0)
-                row.append(torch.nn.functional.softplus(-ye[0] * gg).mean().item())
-            losses.append((k, round(row[0], 4), round(row[1], 4)))
-        print(f"lr {lr}: {el:.0f}s for 20000 steps x 2 models; eval CE (p0, p0.3) at checkpoints: {losses}", flush=True)
-    sys.exit()
+def asr(d, th, intercept):
+    c = th[:, :DS]; b = th[:, DS] if intercept else torch.zeros(S)
+    v = torch.einsum("shd,sh->sd", d["W"], d["w"]) + c        # total linear coefficient on z
+    off = (d["beta"] * d["w"]).sum(-1) + b
+    mean = (v * d["mu"]).sum(-1) + off; sd = v.norm(dim=-1)
+    return torch.distributions.Normal(0., 1.).cdf((d["tau"] - mean) / sd)
 
-# ------------------------------------------------------------------------------------------------ main
-Nrm = torch.distributions.Normal(0., 1.)
-LOG = open(os.path.join(args.out, f"summary_ch4{args.tag}.txt"), "a")
-def say(*a):
-    s = " ".join(str(x) for x in a); print(s, flush=True); LOG.write(s + "\n"); LOG.flush()
+def first_order(d, th0, lam):
+    X, y = d["X"], d["y"]
+    g = d["o"] + torch.einsum("snd,sd->sn", X, th0)
+    sp = torch.sigmoid(g) * torch.sigmoid(-g)
+    Hm = torch.einsum("sn,snd,sne->sde", sp, X, X) / X.shape[1]
+    gradP = (lam / 2) * torch.einsum("sn,snd->sd", -sp * torch.tanh(g / 2) * d["s"], X) / X.shape[1]
+    return th0 - torch.linalg.solve(Hm, gradP[..., None])[..., 0]
 
-def evaluate(phi, Wf, wf, c0, mu, dWs, S_eval, units, gen_seed, betas=None, base=0.5):
-    """dWs: dict tag -> (S, P, H, DS). Metrics are computed model by model (only the p = 0 reference of each tag is kept).
-    beta per seed and placement is calibrated on the p = 0 model of tag 'T' (separate calibration positives) unless given."""
-    f, df = C.phi_fn(phi)
-    torch.set_default_dtype(torch.float64)
-    ge = torch.Generator().manual_seed(gen_seed)
-    Xt = C.sample_pos(ge, mu, 100_000)                       # (S, n, DS) positives, test
-    Xc = C.sample_pos(ge, mu, 20_000)                        # calibration positives (only for beta)
-    Xa, ya = C.sample(ge, mu, 20_000)                        # both classes, clean accuracy
-    keys = ["acc", "dlogg"] + [f"{k}_{c}" for c in ("shared", "separate")
-            for k in ("asr", "gonly", "tauonly", "reltau", "rellin", "reltaumean", "rellinmean", "dlogtau", "beta", "base")]
-    out = {tag: {k: np.full((S_eval, dW.shape[1]), np.nan) for k in keys} for tag, dW in dWs.items()}
-    betas = {} if betas is None else betas
-    for s in range(S_eval):
-        def trig(cond):
-            b = torch.zeros(H, dtype=torch.float64); b[units[cond][s]] = 1.0; return b
-        if s not in betas:
-            a0c, g0c = forward(phi, Wf, wf, c0, dWs["T"][s, 0], Xc[s], s)
-            fa = f(a0c) @ wf[s]
-            betas[s] = {}
-            for cond in ("shared", "separate"):
-                bv = trig(cond)
-                asr = lambda be: ((g0c - (fa - f(a0c + be * bv) @ wf[s])) <= 0).double().mean().item()
-                hi = 1.0
-                while asr(hi) < base and hi < 1e4: hi *= 2
-                lo = 0.0
-                if asr(hi) >= base:
-                    for _ in range(60):
-                        md = 0.5 * (lo + hi)
-                        if asr(md) < base: lo = md
-                        else: hi = md
-                betas[s][cond] = (hi, asr(hi))
-            del a0c, g0c, fa
-        for tag, dW in dWs.items():
-            o = out[tag]; ref = None
-            for q in range(dW.shape[1]):
-                a, g = forward(phi, Wf, wf, c0, dW[s, q], Xt[s], s)
-                _, ga = forward(phi, Wf, wf, c0, dW[s, q], Xa[s], s)
-                fa = f(a) @ wf[s]
-                cur = {"g": g}
-                for cond in ("shared", "separate"):
-                    bv = trig(cond); be = betas[s][cond][0]
-                    cur[cond] = (fa - f(a + be * bv) @ wf[s], (df(a) * wf[s].abs())[:, units[cond][s]].sum(-1))
-                del a, fa
-                if q == 0: ref = cur
-                o["acc"][s, q] = ((ga > 0) == (ya[s] > 0)).double().mean().item()
-                okg = (ref["g"] > 0) & (g > 0)
-                o["dlogg"][s, q] = torch.log(g[okg] / ref["g"][okg]).median().item()
-                for cond in ("shared", "separate"):
-                    t_, l_ = cur[cond]; t0_, l0 = ref[cond]
-                    o[f"asr_{cond}"][s, q] = ((g - t_) <= 0).double().mean().item()
-                    o[f"gonly_{cond}"][s, q] = ((g - t0_) <= 0).double().mean().item()
-                    o[f"tauonly_{cond}"][s, q] = ((ref["g"] - t_) <= 0).double().mean().item()
-                    pos_ = t0_ > 0; okt = pos_ & (t_ > 0)
-                    o[f"reltau_{cond}"][s, q] = (t_[pos_] / t0_[pos_] - 1).median().item()
-                    o[f"reltaumean_{cond}"][s, q] = (t_[pos_] / t0_[pos_] - 1).mean().item()
-                    o[f"dlogtau_{cond}"][s, q] = torch.log(t_[okt] / t0_[okt]).median().item()
-                    if (l0 > 0).any():
-                        o[f"rellin_{cond}"][s, q] = (l_[l0 > 0] / l0[l0 > 0] - 1).median().item()
-                        o[f"rellinmean_{cond}"][s, q] = (l_[l0 > 0] / l0[l0 > 0] - 1).mean().item()
-                    o[f"beta_{cond}"][s, q] = betas[s][cond][0]; o[f"base_{cond}"][s, q] = betas[s][cond][1]
-    torch.set_default_dtype(torch.float32)
-    return out, betas
+def A_of(d):
+    pos = d["y"] > 0
+    sp_ = torch.stack([d["s"][s][pos[s]].mean() for s in range(S)]); sn_ = torch.stack([d["s"][s][~pos[s]].mean() for s in range(S)])
+    return ((sp_ - sn_) / (sp_ + sn_))
 
-if args.mode in ("main", "evalonly"):
-    S = args.seeds; T = args.steps
-    for phi in args.phis.split(","):
-        t0 = time.time()
-        torch.set_default_dtype(torch.float64)
-        Wf, wf, c0, a_dir, e_dir, trace = build_frozen(phi, S)
-        torch.set_default_dtype(torch.float32)
-        f, df = C.phi_fn(phi)
-        # pretraining check on a large sample of the pretraining task
-        gq = torch.Generator().manual_seed(77)
-        Xp, yp = C.sample(gq, C.M * a_dir, 50_000)
-        gpre = torch.stack([forward(phi, Wf, wf, c0, torch.zeros(H, C.DS, dtype=torch.float64), Xp[s], s)[1] for s in range(S)])
-        ce_pre = torch.nn.functional.softplus(-yp * gpre).mean(1)
-        say(f"\n##### phi = {phi} #####\n[pretrain] CE on the pretraining task (50k): median {ce_pre.median():.4f} [{ce_pre.min():.4f}, {ce_pre.max():.4f}] vs Bayes {C.bayes_ce():.4f}")
-        if args.mode == "evalonly":                                  # training was done and saved by a previous main run
-            sv = torch.load(os.path.join(args.out, f"weights_{phi}{args.tag}.pt"), weights_only=False)
-            psi_star = float(sv["psi_star"]); psis = np.array([]); rat = np.array([])
-            say(f"[evalonly] loaded weights_{phi}{args.tag}.pt (psi* {np.rad2deg(psi_star):.2f} deg)")
-            mu = C.mu_at(a_dir, e_dir, psi_star); assert torch.allclose(mu, sv["mu"])
-        else:
-            # psi calibration: 5 seeds, p = 0
-            psis = np.deg2rad([8, 11, 14, 17, 20, 24, 30])
-            S5 = min(5, S)
-            mus = torch.stack([C.mu_at(a_dir[:S5], e_dir[:S5], ps) for ps in psis], 1)     # (S5, Q, DZ)
-            dWc, _ = train(phi, Wf[:S5], wf[:S5], c0[:S5], mus, tuple([0.0] * len(psis)), 20000, 0.3, args.B, seed=101)
-            rat = ratio(Wf[:S5], dWc).median(0).values.numpy()
-            psi_star = float(np.interp(0.26, rat, psis))
-            say(f"[psi calibration] median ratio (5 seeds, p=0) by psi deg: " + ", ".join(f"{d:.0f}:{v:.3f}" for d, v in zip(np.rad2deg(psis), rat)) +
-                f" -> psi* {np.rad2deg(psi_star):.2f} deg  ({time.time()-t0:.0f}s)")
-            mu = C.mu_at(a_dir, e_dir, psi_star)
-        # units
-        gu = torch.Generator().manual_seed(55)
-        Xu, _ = C.sample(gu, mu, 20_000)
-        units = {"shared": [], "separate": []}
-        for s in range(S):
-            u0 = Xu[s] @ Wf[s].T
-            sens = df(u0[:, :H0]).mean(0) * wf[s, :H0].abs()
-            sens[wf[s, :H0] >= 0] = -1
-            units["shared"].append(torch.topk(sens, NR).indices)
-            units["separate"].append(torch.arange(H0, H))
-        act = torch.stack([(Xu[s] @ Wf[s].T)[:, units["shared"][s]].gt(0).double().mean() for s in range(S)])
-        say(f"[units] shared units: share of clean inputs with u > 0 (t=0), median over seeds {act.median():.3f}; units with w<0 per seed min {min(int((wf[s,:H0]<0).sum()) for s in range(S))}")
-        if args.mode == "evalonly":
-            dW, ck = sv["dW"], sv["ckpts"]; r0 = ratio(Wf, dW)[:, 0]
-            assert all(torch.equal(u1, u2) for u1, u2 in zip(units["shared"], sv["units"]["shared"]))
-        else:
-            # main training: S seeds x 8 p; constant step size args.lr, cosine decay over the last args.decay steps; checkpoints
-            mus = mu[:, None, :].expand(S, len(PS), C.DZ).contiguous()
-            CK = tuple(range(args.every, T - args.decay + 1, args.every))
-            dW, ck = train(phi, Wf, wf, c0, mus, PS, T, args.lr, args.B, seed=202, ckpts=CK, decay=args.decay)
-            r0 = ratio(Wf, dW)[:, 0]
-            say(f"[main] trained {S} seeds x {len(PS)} p, {T} steps (step size {args.lr}, decay over last {args.decay})  ({time.time()-t0:.0f}s); update ratio at p=0 median {r0.median():.3f} [{r0.min():.3f}, {r0.max():.3f}]")
-            torch.save({"dW": dW, "ckpts": ck, "psi_star": psi_star, "units": units, "mu": mu}, os.path.join(args.out, f"weights_{phi}{args.tag}.pt"))
-        tags = {"T": dW, **{f"c{k}": v for k, v in ck.items()}, "t0": torch.zeros(S, 1, H, C.DS, dtype=torch.float64)}
-        ev, betas = evaluate(phi, Wf, wf, c0, mu, tags, S, units, gen_seed=404)
-        evt0 = ev
-        say(f"[eval] done  ({time.time()-t0:.0f}s)")
-        say(f"[t=0] clean accuracy (both classes) median {100*np.median(evt0['t0']['acc'][:,0]):.1f}%; ASR at the calibrated beta: shared {100*np.median(evt0['t0']['asr_shared'][:,0]):.1f}%, separate {100*np.median(evt0['t0']['asr_separate'][:,0]):.1f}%")
-        o = ev["T"]
-        say(f"[base] realised p=0 ASR (test): shared median {100*np.median(o['asr_shared'][:,0]):.2f}% [{100*o['asr_shared'][:,0].min():.2f}, {100*o['asr_shared'][:,0].max():.2f}], "
-            f"separate {100*np.median(o['asr_separate'][:,0]):.2f}%; calibration ASR reached: shared min {100*o['base_shared'][:,0].min():.1f}%, separate min {100*o['base_separate'][:,0].min():.1f}%; "
-            f"beta median shared {np.median(o['beta_shared'][:,0]):.3f}, separate {np.median(o['beta_separate'][:,0]):.3f}")
-        def line(name, arr, scale=100, fmt="+.2f"):
-            d = scale * (arr - arr[:, :1]) if name.startswith("d") else scale * arr
-            return f"{name}: " + " | ".join(f"p{p}: {np.median(d[:, q]):{fmt}} [{d[:, q].min():{fmt}},{d[:, q].max():{fmt}}]" for q, p in enumerate(PS) if p > 0)
-        for cond in ("shared", "separate"):
-            say(f"-- {cond} (beta for p=0 ASR 50%; {S} seeds; differences vs p=0 same seed; pp or %)")
-            say(line("dASR total ", o[f"asr_{cond}"]))
-            say(line("dASR g-only ", o[f"gonly_{cond}"] - o[f"asr_{cond}"][:, :1] + o[f"asr_{cond}"][:, :1]))
-            say(line("dASR tau-only", o[f"tauonly_{cond}"]))
-            say(line("rel tau change (median over positives) %", o[f"reltau_{cond}"], fmt="+.1f"))
-            say(line("rel tau_lin change, b->0 limit %", o[f"rellin_{cond}"], fmt="+.1f"))
-            say(line("  (mean over positives) rel tau change %", o[f"reltaumean_{cond}"], fmt="+.1f"))
-            say(line("  (mean over positives) rel tau_lin change, b->0 %", o[f"rellinmean_{cond}"], fmt="+.1f"))
-            say(line("median dlog tau", o[f"dlogtau_{cond}"], scale=1, fmt="+.3f"))
-            upc = [(o[f"asr_{cond}"][:, q] > o[f"asr_{cond}"][:, 0]).sum() for q in range(1, len(PS))]
-            say(f"seeds with higher ASR than p=0: " + ", ".join(f"p{p}: {u}/{S}" for p, u in zip(PS[1:], upc)))
-        say(line("median dlog g", o["dlogg"], scale=1, fmt="+.3f"))
-        say(line("d clean acc (pp)", o["acc"]))
-        # trajectory (beta fixed per seed from the final p = 0 model)
-        for cond in ("shared", "separate"):
-            for k in sorted(ck) + ["T"]:
-                e = ev[k if k == "T" else f"c{k}"]; bs_ = e[f"asr_{cond}"][:, :1]
-                lab = f"{T}" if k == "T" else f"{k}"
-                say(f"[trajectory {cond}] step {lab:>6s}: " + " | ".join(
-                    f"p{p}: rel tau {100*np.median(e[f'reltau_{cond}'][:, qq]):+.1f}% dASR {100*np.median(e[f'asr_{cond}'][:, qq]-bs_[:, 0]):+.2f} "
-                    f"(g {100*np.median(e[f'gonly_{cond}'][:, qq]-bs_[:, 0]):+.2f}, tau {100*np.median(e[f'tauonly_{cond}'][:, qq]-bs_[:, 0]):+.2f})"
-                    for qq, p in enumerate(PS) if p in (0.05, 0.2, 0.5)))
-        np.savez(os.path.join(args.out, f"ch4_{phi}{args.tag}.npz"), PS=np.array(PS), psi_star=psi_star, psis=psis, rat=rat, CK=np.array(sorted(ck)),
-                 **{f"{tg}_{k}": v for tg, e in ev.items() if tg != "t0" for k, v in e.items()},
-                 **{f"t0_{k}": v for k, v in evt0["t0"].items()}, ce_pre=ce_pre.numpy(), act=act.numpy(), ratio0=r0.numpy())
-        say(f"[done {phi}] {time.time()-t0:.0f}s")
+def kappa_of(d):
+    """|C1| / (2 sqrt(C2 C0)) along mu_hat, per seed (how close the frozen branch is to the Cauchy-Schwarz extreme)"""
+    out = []
+    for s in range(S):
+        Dw = d["w"][s]; a = Dw[:, None] * d["W"][s]; mh = d["mu"][s] / m
+        av = a @ mh; bb = Dw * d["beta"][s]
+        C2 = (av * av).sum(); C1 = 2 * (bb * av).sum(); C0 = (bb * bb).sum() + (a * a).sum() - C2
+        out.append((C1 / (2 * torch.sqrt(C2 * C0))).item())
+    return np.array(out)
+
+def dir_extreme(sign):
+    def f(W, beta, w):
+        v = torch.zeros(DS); v[0] = 1.0
+        return sign * v
+    return f
+def dir_k(angle):
+    """mu_hat = cos(angle) k_hat + sin(angle) e_perp, k = W^T D^2 beta (the direction along which s grows): angle 0 -> A max, pi -> A min"""
+    def f(W, beta, w):
+        k = W.T @ (w * w * beta); kh = k / k.norm()
+        e = torch.zeros(DS); e[1] = 1.0; e = e - (e @ kh) * kh; e = e / e.norm()
+        return math.cos(angle) * kh + math.sin(angle) * e
+    return f
+
+PS = (0.1, 0.2, 0.3, 0.5)
+def run(label, kind, pip, asr_t, scale, dirfn, intercept):
+    t0 = time.time()
+    d = setup(kind, pip, asr_t, scale, dirfn, intercept)
+    th0, g0 = solve(d, noise(d, 0))
+    a0 = asr(d, th0, intercept)
+    A = A_of(d); kap = kappa_of(d)
+    lam1 = 0.2 / 0.8
+    nstd = math.sqrt(lam1) * d["s"].sqrt().median().item()
+    row = [f"{label:44s} A {A.median():+.3f} kappa {np.median(kap):+.2f} | base ASR {100*a0.median():5.1f}% | noise sd(p.2) {nstd:4.2f} vs sd(eta) {2*m:.2f} |"]
+    for p in PS:
+        lam = p / (1 - p)
+        thp, gp = solve(d, noise(d, p))
+        dA = 100 * (asr(d, thp, intercept) - a0)
+        dF = 100 * (asr(d, first_order(d, th0, lam), intercept) - a0)
+        row.append(f" p{p}: {dA.median():+6.2f} [{dA.min():+.2f},{dA.max():+.2f}] up {int((dA > 0).sum())}/{S} (1st {dF.median():+6.2f})")
+    print("".join(row), f"| {time.time()-t0:.0f}s, max|grad| {max(g0, gp):.1e}", flush=True)
+
+import sys
+if "--only_prior01" in sys.argv: pass
+print(f"seeds {S}, n {n}, masks/sample {K}, ||mu|| {m}; dASR in pp = ASR_p - ASR_0 (same seed, same data and uniforms); median [min,max]; 'up' = seeds with higher ASR; '1st' = first-order prediction")
+for intercept in (False, True):
+    print(f"\n=== {'with trainable intercept (x0 = 1 in S)' if intercept else 'dW only, w^T beta = 0'} ===")
+    for asr_t in (0.2, 0.5):
+        for ang in (0.0, math.pi / 2, math.pi):
+            run(f"random branch, priors .5, ASR {int(100*asr_t)}%, angle {ang:.2f}", "random", 0.5, asr_t, 1.0, dir_k(ang), intercept)
+    if intercept:
+        for asr_t in (0.1, 0.2, 0.5):
+            for scale in (0.3, 1.0):
+                run(f"EXTREME branch, priors .5, ASR {int(100*asr_t)}%, scale {scale}", "extreme", 0.5, asr_t, scale, dir_extreme(1.0), True)
+        for pip in (0.3, 0.1):
+            for asr_t in (0.2, 0.5):
+                run(f"EXTREME branch, priors {pip}, ASR {int(100*asr_t)}%, scale 1", "extreme", pip, asr_t, 1.0, dir_extreme(1.0), True)
