@@ -1,0 +1,2 @@
+priors 0.1 (first-order theory: crossing possible at ASR 20% only if kappa > 0.74; extreme branch has kappa = 1)
+EXTREME branch, priors 0.1, ASR 20%, scale 1 A -0.699 kappa -1.00 | base ASR  20.1% | noise sd(p.2) 1.84 vs sd(eta) 3.29 | p0.1:  -0.03 [-0.07,+0.00] up 1/20 (1st  -0.02) p0.2:  -0.10 [-0.22,-0.02] up 0/20 (1st  -0.04) p0.3:  -0.22 [-0.43,-0.06] up 0/20 (1st  -0.06) p0.5:  -0.61 [-0.89,-0.33] up 0/20 (1st  -0.11) | 241s, max|grad| 4.3e-11

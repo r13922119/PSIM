@@ -1,0 +1,2 @@
+relu shared units | p0.0: active 50.3% , median a +0.05, mean |w| phi'(a) 0.100 | p0.05: active 49.4% , median a -0.09, mean |w| phi'(a) 0.097 | p0.2: active 38.0% , median a -1.03, mean |w| phi'(a) 0.069 | p0.5: active 18.6% , median a -2.61, mean |w| phi'(a) 0.030
+relu other  units | p0.0: active 35.1% , median a -0.54, mean |w| phi'(a) 0.032 | p0.05: active 35.8% , median a -0.53, mean |w| phi'(a) 0.032 | p0.2: active 35.5% , median a -0.56, mean |w| phi'(a) 0.027 | p0.5: active 34.3% , median a -0.70, mean |w| phi'(a) 0.020

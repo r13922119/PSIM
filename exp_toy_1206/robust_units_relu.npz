@@ -1,0 +1,2 @@
+tanh shared units | p0.0: active 28.1% , median a +0.04, mean |w| phi'(a) 0.098 | p0.05: active 20.0% , median a +0.06, mean |w| phi'(a) 0.071 | p0.2: active 16.6% , median a +0.08, mean |w| phi'(a) 0.061 | p0.5: active 14.6% , median a +0.10, mean |w| phi'(a) 0.055
+tanh other  units | p0.0: active 38.3% , median a +0.01, mean |w| phi'(a) 0.039 | p0.05: active 32.0% , median a +0.02, mean |w| phi'(a) 0.030 | p0.2: active 27.5% , median a +0.02, mean |w| phi'(a) 0.025 | p0.5: active 24.7% , median a +0.02, mean |w| phi'(a) 0.023
