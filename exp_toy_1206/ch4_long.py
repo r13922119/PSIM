@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Convergence-trend probe for Ch 4: constant step size, checkpoints every --every steps, 5 seeds, p in {0, 0.2, 0.5}.
 Same frozen branch (same pretraining seeds) and psi calibration as ch4.py. Prints, per checkpoint: median over seeds of the
-relative tau change (shared, median over positives), dASR (shared total / g only / tau only, separate total) vs p = 0."""
+relative tau change (shared, median over positives), dASR (shared total, separate total) and the relative g change vs p = 0."""
 import sys, math, time, argparse, numpy as np, torch
 import os as _os, sys as _sys
 HERE = _os.path.dirname(_os.path.abspath(__file__)); _sys.path.insert(0, HERE)
@@ -46,6 +46,6 @@ for t in range(1, a.steps + 1):
         o = ev["T"]; base = o["asr_shared"][:, :1]; bs = o["asr_separate"][:, :1]
         md = lambda x: np.median(x, 0)
         print(f"step {t:6d} ({time.time()-t0:.0f}s) | p0.2, p0.5: rel tau shared % {np.round(100*md(o['reltau_shared'])[1:],2)} | dASR shared total {np.round(100*md(o['asr_shared']-base)[1:],2)}"
-              f" g-only {np.round(100*md(o['gonly_shared']-base)[1:],2)} tau-only {np.round(100*md(o['tauonly_shared']-base)[1:],2)} | separate {np.round(100*md(o['asr_separate']-bs)[1:],2)}"
-              f" | dlog g {np.round(md(o['dlogg'])[1:],3)} | ratio p0 {ratio(Wf, dW.double())[:,0].median():.3f}", flush=True)
+              f" | separate {np.round(100*md(o['asr_separate']-bs)[1:],2)}"
+              f" | rel g % {np.round(100*(np.exp(md(o['dlogg']))-1)[1:],2)} | dlog g {np.round(md(o['dlogg'])[1:],3)} | ratio p0 {ratio(Wf, dW.double())[:,0].median():.3f}", flush=True)
         torch.set_default_dtype(torch.float32)

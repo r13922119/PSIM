@@ -23,9 +23,10 @@ ev, _ = evaluate(phi, Wf, wf, c0, mu, {"T": dW}, 20, rnd, gen_seed=404)
 o = ev["T"]; b = o["asr_shared"][:, :1]
 md = lambda x: np.median(x, 0)
 out = [f"{phi}: shared placement, 8 RANDOM units with w < 0 (p = 0 ASR median {100*np.median(b):.1f}%); medians over 20 seeds, end of training"]
-for k, lab in (("asr", "dASR total"), ("tauonly", "dASR tau only"), ("gonly", "dASR g only")):
+for k, lab in (("asr", "dASR total"),):
     out.append(f"  {lab:14s}: " + " | ".join(f"p{p}: {100*md(o[f'{k}_shared']-b)[q]:+.2f}" for q, p in enumerate(PS) if p > 0))
 out.append("  rel tau %     : " + " | ".join(f"p{p}: {100*md(o['reltau_shared'])[q]:+.1f}" for q, p in enumerate(PS) if p > 0))
+out.append("  rel g %       : " + " | ".join(f"p{p}: {100*np.median(np.exp(o['dlogg'])-1,0)[q]:+.1f}" for q, p in enumerate(PS) if p > 0))
 out.append("  seeds lower   : " + " | ".join(f"p{p}: {int((o['asr_shared'][:, q] < o['asr_shared'][:, 0]).sum())}/20" for q, p in enumerate(PS) if p > 0))
 print("\n".join(out)); open(f"{HERE}/results_ch4/robust_units_{phi}.txt", "w").write("\n".join(out) + "\n")
 np.savez(f"{HERE}/results_ch4/robust_units_{phi}.npz", **{k: v for k, v in o.items()})

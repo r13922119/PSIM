@@ -1,0 +1,5 @@
+2026-12-07: remove the "only-swap g / only-swap tau" arithmetic recombination from Chapter 4 (see README section 5, items 6-8).
+Delete from the repo:  exp_toy_1206/figs/fig_ch4_decomp.png, exp_toy_1206/figs/fig_ch4_decomp_sep.png
+Add / replace:         the files in this zip (paths are relative to psim/).
+Verify afterwards:     cd psim && sha256sum -c exp_toy_1206/SHA256SUMS
+Not changed on purpose: ch4_stdout.txt, results_ch4/summary_ch4.txt, results_ch4/*.npz (original run outputs, still contain the old keys/lines).

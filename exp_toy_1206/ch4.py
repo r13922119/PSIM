@@ -118,7 +118,7 @@ def evaluate(phi, Wf, wf, c0, mu, dWs, S_eval, units, gen_seed, betas=None, base
     Xc = C.sample_pos(ge, mu, 20_000)                        # calibration positives (only for beta)
     Xa, ya = C.sample(ge, mu, 20_000)                        # both classes, clean accuracy
     keys = ["acc", "dlogg"] + [f"{k}_{c}" for c in ("shared", "separate")
-            for k in ("asr", "gonly", "tauonly", "reltau", "rellin", "reltaumean", "rellinmean", "dlogtau", "beta", "base")]
+            for k in ("asr", "reltau", "rellin", "reltaumean", "rellinmean", "dlogtau", "beta", "base")]
     out = {tag: {k: np.full((S_eval, dW.shape[1]), np.nan) for k in keys} for tag, dW in dWs.items()}
     betas = {} if betas is None else betas
     for s in range(S_eval):
@@ -159,8 +159,6 @@ def evaluate(phi, Wf, wf, c0, mu, dWs, S_eval, units, gen_seed, betas=None, base
                 for cond in ("shared", "separate"):
                     t_, l_ = cur[cond]; t0_, l0 = ref[cond]
                     o[f"asr_{cond}"][s, q] = ((g - t_) <= 0).double().mean().item()
-                    o[f"gonly_{cond}"][s, q] = ((g - t0_) <= 0).double().mean().item()
-                    o[f"tauonly_{cond}"][s, q] = ((ref["g"] - t_) <= 0).double().mean().item()
                     pos_ = t0_ > 0; okt = pos_ & (t_ > 0)
                     o[f"reltau_{cond}"][s, q] = (t_[pos_] / t0_[pos_] - 1).median().item()
                     o[f"reltaumean_{cond}"][s, q] = (t_[pos_] / t0_[pos_] - 1).mean().item()
@@ -240,8 +238,6 @@ if args.mode in ("main", "evalonly"):
         for cond in ("shared", "separate"):
             say(f"-- {cond} (beta for p=0 ASR 50%; {S} seeds; differences vs p=0 same seed; pp or %)")
             say(line("dASR total ", o[f"asr_{cond}"]))
-            say(line("dASR g-only ", o[f"gonly_{cond}"] - o[f"asr_{cond}"][:, :1] + o[f"asr_{cond}"][:, :1]))
-            say(line("dASR tau-only", o[f"tauonly_{cond}"]))
             say(line("rel tau change (median over positives) %", o[f"reltau_{cond}"], fmt="+.1f"))
             say(line("rel tau_lin change, b->0 limit %", o[f"rellin_{cond}"], fmt="+.1f"))
             say(line("  (mean over positives) rel tau change %", o[f"reltaumean_{cond}"], fmt="+.1f"))
@@ -250,6 +246,7 @@ if args.mode in ("main", "evalonly"):
             upc = [(o[f"asr_{cond}"][:, q] > o[f"asr_{cond}"][:, 0]).sum() for q in range(1, len(PS))]
             say(f"seeds with higher ASR than p=0: " + ", ".join(f"p{p}: {u}/{S}" for p, u in zip(PS[1:], upc)))
         say(line("median dlog g", o["dlogg"], scale=1, fmt="+.3f"))
+        say(line("rel g change (exp of median log ratio, per seed) %", np.exp(o["dlogg"]) - 1, fmt="+.1f"))
         say(line("d clean acc (pp)", o["acc"]))
         # trajectory (beta fixed per seed from the final p = 0 model)
         for cond in ("shared", "separate"):
@@ -258,7 +255,7 @@ if args.mode in ("main", "evalonly"):
                 lab = f"{T}" if k == "T" else f"{k}"
                 say(f"[trajectory {cond}] step {lab:>6s}: " + " | ".join(
                     f"p{p}: rel tau {100*np.median(e[f'reltau_{cond}'][:, qq]):+.1f}% dASR {100*np.median(e[f'asr_{cond}'][:, qq]-bs_[:, 0]):+.2f} "
-                    f"(g {100*np.median(e[f'gonly_{cond}'][:, qq]-bs_[:, 0]):+.2f}, tau {100*np.median(e[f'tauonly_{cond}'][:, qq]-bs_[:, 0]):+.2f})"
+                    f"g {100*np.median(np.exp(e['dlogg'][:, qq])-1):+.1f}%"
                     for qq, p in enumerate(PS) if p in (0.05, 0.2, 0.5)))
         np.savez(os.path.join(args.out, f"ch4_{phi}{args.tag}.npz"), PS=np.array(PS), psi_star=psi_star, psis=psis, rat=rat, CK=np.array(sorted(ck)),
                  **{f"{tg}_{k}": v for tg, e in ev.items() if tg != "t0" for k, v in e.items()},
