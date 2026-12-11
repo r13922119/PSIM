@@ -20,10 +20,13 @@ RE_SUM = re.compile(r"SUMMARY \| protocol=.*")
 RE_HDR = re.compile(r"^===== (.*) =====\s*$")
 
 
-def exp_name(seed, pz_path, wtag=None, p=None, tr=False, pt=True, epochs=20, lam=10, form="coord", trmode="penalty"):
-    """variant_finetune.py's name: lora[_wk<tag>][_cl<p> | _clsvd<p>][_tr<lam>_kauto | _trproj_kauto][_pt]_lr2e-04_r8_a16_seed<s>_ep<E>_wd0.01_pz-<dir>
-    trmode "penalty" = Tr as the soft penalty (Eq. 10, --use_orthogonal_penalty); "proj" = Tr as the exact constraint (Eq. 9, --tr_proj)"""
+def exp_name(seed, pz_path, wtag=None, p=None, tr=False, pt=True, epochs=20, lam=10, form="coord", trmode="penalty", freeze="none"):
+    """variant_finetune.py's name: lora[_frz<part>][_wk<tag>][_cl<p> | _clsvd<p>][_tr<lam>_kauto | _trproj_kauto][_pt]_lr2e-04_r8_a16_seed<s>_ep<E>_wd0.01_pz-<dir>
+    trmode "penalty" = Tr as the soft penalty (Eq. 10, --use_orthogonal_penalty); "proj" = Tr as the exact constraint (Eq. 9, --tr_proj)
+    freeze "none" = both the 48 LoRA updates and the head train (no tag); "head" -> _frzhead; "lora" -> _frzlora (--freeze, 2026-12-11)"""
     tags = []
+    if freeze != "none":
+        tags.append(f"frz{freeze}")
     if wtag:
         tags.append(f"wk{wtag}")
     if p:

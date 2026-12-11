@@ -65,6 +65,12 @@ def parse_args():
                              "once (B starts at 0), then every step the gradients of A and B are projected before AdamW sees them (= the gradient of the loss "
                              "restricted to the allowed set) and A, B are projected again after the step (AdamW's per-coordinate scaling and weight decay can "
                              "leave the subspace). No lambda, no d/k factor, no mean or sum over modules. Not combined with --use_orthogonal_penalty.")
+    # ===== which trainable part is frozen (2026-12-11); default none = both the 48 LoRA updates and the classification head train, as before =====
+    parser.add_argument("--freeze", type=str, default="none", choices=["none", "head", "lora"],
+                        help="none: as before (48 q/v LoRA updates + classification head train). head: the classification head (loaded from the PZ) "
+                             "stays fixed, only the 48 LoRA updates train (name tag frzhead). lora: the 48 LoRA updates stay at their start (B = 0, so "
+                             "dW = 0 and every q/v weight stays the PZ's W_pre), only the classification head trains (name tag frzlora). Cl still acts in "
+                             "training with lora frozen (it drops W_pre's output); Tr and Pt act on dW and are refused with --freeze lora.")
 
     # ===== read-only per-module observer (obs_log.py); off unless --obs_log is given =====
     parser.add_argument("--obs_log", type=str, default=None, help="directory for per-module/per-step logs (written to <dir>/<experiment_name>/)")
@@ -79,6 +85,8 @@ if args.tr_proj and args.use_orthogonal_penalty:
     raise ValueError("--tr_proj replaces the penalty; do not combine it with --use_orthogonal_penalty")
 if args.cl_form != "coord" and not args.use_pretrained_dropout:
     raise ValueError("--cl_form only matters with --use_pretrained_dropout")
+if args.freeze == "lora" and (args.use_orthogonal_penalty or args.tr_proj or args.use_spectral_rescaling):
+    raise ValueError("--freeze lora keeps dW = 0: Tr (penalty or projection) has nothing to act on and Pt would divide by sigma_max(dW) = 0")
 if args.cl_form == "svd":
     import cl_utils
 
@@ -198,6 +206,8 @@ if args.wpre_kjson:
     import json
     KJSON = json.load(open(args.wpre_kjson))
 mechanism_tags = []
+if args.freeze != "none":
+    mechanism_tags.append(f'frz{args.freeze}')          # frzhead / frzlora（2026-12-11）；none 不加，舊名字不變
 if args.wpre_rank:
     mechanism_tags.append(f'wk{args.wpre_rank}')        # 例如 wk896：base 已換成 W_pre,896（重新評量時必須用同一個 k 截斷 base）
 if KJSON:
@@ -343,6 +353,27 @@ elif args.wpre_rank or KJSON:
 # Wrap the model (freezes base, adds trainable adapters)
 model = get_peft_model(model, peft_config)   # ← 先「包成 LoRA」，之後才有 .base_layer，在這之前 model 還是原始的 AutoModelForSequenceClassification
 model.print_trainable_parameters() # Sanity check: should show < 1% trainable
+
+# --freeze (2026-12-11): after get_peft_model the trainable parameters are the 48 LoRA updates (lora_A / lora_B) and the
+# classification head (peft's modules_to_save copy, "classifier.modules_to_save"). Freeze one group; AdamW skips parameters
+# without a gradient (no step, no weight decay), so nothing else in training changes. Init and RNG draws happen before this.
+if args.freeze != "none":
+    _trainable = [n for n, p_ in model.named_parameters() if p_.requires_grad]
+    _is_lora = lambda n: ".lora_A." in n or ".lora_B." in n
+    _is_head = lambda n: ".classifier." in n
+    _other = [n for n in _trainable if not (_is_lora(n) or _is_head(n))]
+    assert not _other, f"unexpected trainable parameters: {_other}"
+    _freeze = [n for n in _trainable if (_is_head(n) if args.freeze == "head" else _is_lora(n))]
+    _keep = [n for n in _trainable if n not in _freeze]
+    assert _freeze and _keep, f"--freeze {args.freeze}: froze {len(_freeze)}, left {len(_keep)} trainable tensors"
+    if args.freeze == "lora":
+        assert len(_freeze) == 2 * 48, f"expected 96 LoRA tensors (A, B of 48 q/v modules), got {len(_freeze)}"
+    for n, p_ in model.named_parameters():
+        if n in _freeze:
+            p_.requires_grad_(False)
+    print(f"[FREEZE] {args.freeze}: froze {len(_freeze)} tensors ({sum(p_.numel() for n, p_ in model.named_parameters() if n in _freeze)} params), "
+          f"{len(_keep)} still train ({sum(p_.numel() for n, p_ in model.named_parameters() if n in _keep)} params): {_keep if len(_keep) <= 8 else _keep[:4] + ['...']}")
+    model.print_trainable_parameters()
 
 optimizer = AdamW(params=model.parameters(), lr=args.lr, weight_decay=args.weight_decay)  # per paper Appendix A.1, weight_decay fixed to 0.01 for all experiments
 # Instantiate scheduler
