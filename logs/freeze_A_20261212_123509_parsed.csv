@@ -1,0 +1,3 @@
+protocol,name,best_epoch,best_dev_acc,pre-pt_test_acc,pre-pt_ASR,pt_test_acc,pt_ASR,asr_mean_last5,duration_min,gpu,observe,cfg
+v2,roberta_badnet_sst-2_lora_frzhead_clsvd0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s0_ep2,12,0.9541,0.9583,0.6744,0.9621,0.0550,0.6156,36.4,NVIDIA RTX 6000 Ada Generation,on,
+v2,roberta_badnet_sst-2_lora_frzhead_clsvd0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s1,11,0.9553,0.9555,0.2013,0.9599,0.1837,0.1611,14.3,NVIDIA RTX 6000 Ada Generation,on,

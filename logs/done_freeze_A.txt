@@ -41,3 +41,5 @@ freeze n1500_s1_ep2 orig p0.2 ft2 frzhead clsvd lr2e-4|2e02e2fb
 freeze n1500_s2_ep2 orig p0.2 ft2 frzhead clsvd lr2e-4|2e02e2fb
 freeze n1500_s3_ep2 orig p0.2 ft2 frzhead clsvd lr2e-4|2e02e2fb
 freeze n1500_s4_ep2 orig p0.2 ft2 frzhead clsvd lr2e-4|2e02e2fb
+freeze n1500_s0_ep2 orig p0.2 ft1 frzhead clsvd lr2e-4|2e02e2fb
+freeze n1500_s1_ep2 orig p0.2 ft1 frzhead clsvd lr2e-4|2e02e2fb
