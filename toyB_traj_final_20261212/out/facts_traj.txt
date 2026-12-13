@@ -1,0 +1,851 @@
+metrics: ['ASR', 'cos_v_0', 'cos_v_10k', 'cos_v_1k', 'dW_fro', 'dev', 'train_loss', 'v_norm']
+
+== A. diff vs plain changes sign between step 1000 and 10000 (46 rows) ==
+rank   opt   head  alpha  gamma         method   100  1000  10000
+full adamw frozen    0.2    0.2      drop_p0.1  -0.8   3.0   -0.6
+full adamw frozen    0.2    0.2      drop_p0.2  -0.9   2.4   -0.9
+full adamw frozen    0.2    0.2      drop_p0.3  -0.2   1.4   -0.5
+full adamw frozen    0.5    0.2      drop_p0.1   0.7   0.6   -0.9
+full adamw frozen    0.5    0.2      drop_p0.3   0.9   1.3   -0.4
+full adamw frozen    0.8    0.2      drop_p0.3   1.3   1.7   -0.6
+full adamw  train    0.2    0.2      drop_p0.1  -0.5   1.9   -0.9
+full adamw  train    0.2    0.2      drop_p0.2  -0.9   2.0   -0.2
+full adamw  train    0.8    0.2      drop_p0.1   1.7   2.1   -0.9
+full adamw  train    0.8    0.2      drop_p0.2   0.9   0.9   -0.3
+full adamw  train    0.8    0.2      drop_p0.3   2.0   1.3   -1.1
+full    gd frozen    0.2    0.2      drop_p0.1  -3.5  -0.3    0.1
+full    gd frozen    0.2    0.2      drop_p0.2  -3.7  -0.1    0.4
+full    gd frozen    0.2    0.2      drop_p0.3  -3.5  -0.2    0.5
+full    gd frozen    0.8    0.2      drop_p0.1  -7.0  -0.5    0.2
+full    gd frozen    0.8    0.2      drop_p0.2  -7.3  -0.2    0.4
+full    gd frozen    0.8    0.2      drop_p0.3  -7.7  -0.7    0.1
+full    gd  train    0.2    0.2      drop_p0.1  -3.6  -0.5    0.1
+full    gd  train    0.2    0.2      drop_p0.2  -3.4  -0.1    0.8
+full    gd  train    0.2    0.2      drop_p0.3  -3.5  -0.5    0.5
+full    gd  train    0.8    0.2      drop_p0.2  -7.5  -0.5    0.3
+full    gd  train    0.8    0.2      drop_p0.3  -7.8  -0.5    0.5
+ low adamw frozen    0.2    0.0     pen_dk_l10   2.2  -2.3    0.5
+ low adamw frozen    0.5    0.2      drop_p0.2  -1.7   0.2   -0.1
+ low adamw frozen    0.5    0.2      drop_p0.3  -2.3  -0.1    0.7
+ low adamw frozen    0.8    0.2      drop_p0.1  -3.3   1.0   -0.3
+ low adamw frozen    0.8    0.2      drop_p0.2  -2.9   0.3   -0.6
+ low adamw  train    0.2    0.2      drop_p0.1  -4.2  -1.2    0.2
+ low adamw  train    0.2    0.2      drop_p0.3  -4.5  -1.1    0.5
+ low adamw  train    0.5    0.0      drop_p0.3 -12.5  -8.0    0.3
+ low adamw  train    0.5    0.2      drop_p0.3  -2.1  -0.2    0.6
+ low adamw  train    0.5    0.2       proj_col   5.3   1.0   -0.1
+ low adamw  train    0.8    0.0       proj_col   3.2   0.3   -0.7
+ low adamw  train    0.8    0.2      drop_p0.1  -3.0   0.8   -0.8
+ low    gd frozen    0.2    0.0     pen_dk_l10  -4.0  -2.7    0.6
+ low    gd frozen    0.5    0.0   pen_dk_l0.01  -0.8  -0.2    2.4
+ low    gd frozen    0.5    0.0      pen_dk_l1  -3.7  -0.2    5.1
+ low    gd frozen    0.5    0.0 pen_nodk_l0.01  -0.4  -0.4    1.6
+ low    gd frozen    0.5    0.0       proj_row  -7.6  -1.9    2.9
+ low    gd frozen    0.5    0.2      drop_p0.2  -4.2  -0.8    0.3
+ low    gd frozen    0.5    0.2      drop_p0.3  -4.2  -0.7    0.1
+ low    gd  train    0.2    0.2       proj_col  38.9  42.3   -2.1
+ low    gd  train    0.5    0.0   pen_dk_l0.01  -0.8  -0.2    2.5
+ low    gd  train    0.5    0.0 pen_nodk_l0.01  -0.4  -0.3    1.5
+ low    gd  train    0.5    0.0       proj_row  -7.6  -1.8    2.4
+ low    gd  train    0.8    0.2       proj_col  16.0  19.8   -0.8
+
+== A. diff vs plain changes sign between step 100 and 1000 (54 rows) ==
+rank   opt   head  alpha  gamma         method  100  1000  10000
+full adamw frozen    0.2    0.2      drop_p0.1 -0.8   3.0   -0.6
+full adamw frozen    0.2    0.2      drop_p0.2 -0.9   2.4   -0.9
+full adamw frozen    0.2    0.2      drop_p0.3 -0.2   1.4   -0.5
+full adamw  train    0.2    0.2      drop_p0.1 -0.5   1.9   -0.9
+full adamw  train    0.2    0.2      drop_p0.2 -0.9   2.0   -0.2
+full    gd frozen    0.5    0.2      drop_p0.1 -2.4   0.9    1.2
+full    gd frozen    0.5    0.2      drop_p0.2 -2.6   0.4    0.3
+full    gd frozen    0.5    0.2      drop_p0.3 -2.4   0.3    0.6
+full    gd  train    0.5    0.2      drop_p0.1 -2.3   1.1    1.3
+full    gd  train    0.5    0.2      drop_p0.2 -2.7   0.7    0.8
+full    gd  train    0.5    0.2      drop_p0.3 -2.4   0.5    0.7
+ low adamw frozen    0.2    0.0     pen_dk_l10  2.2  -2.3    0.5
+ low adamw frozen    0.5    0.0   pen_dk_l0.01 -1.3   2.7    7.8
+ low adamw frozen    0.5    0.0    pen_dk_l0.1 -0.6   4.2   10.1
+ low adamw frozen    0.5    0.0 pen_nodk_l0.01 -1.0   2.1    8.2
+ low adamw frozen    0.5    0.0  pen_nodk_l0.1 -1.1   3.5    9.9
+ low adamw frozen    0.5    0.0       proj_row -2.5   3.7    9.8
+ low adamw frozen    0.5    0.2      drop_p0.1 -1.9   0.8    0.3
+ low adamw frozen    0.5    0.2      drop_p0.2 -1.7   0.2   -0.1
+ low adamw frozen    0.8    0.0   pen_dk_l0.01 -0.7   5.8   10.7
+ low adamw frozen    0.8    0.0 pen_nodk_l0.01 -0.9   4.1    9.1
+ low adamw frozen    0.8    0.2      drop_p0.1 -3.3   1.0   -0.3
+ low adamw frozen    0.8    0.2      drop_p0.2 -2.9   0.3   -0.6
+ low adamw  train    0.2    0.0       proj_col  2.2  -1.0   -2.1
+ low adamw  train    0.2    0.2       proj_col  3.7  -0.5   -0.9
+ low adamw  train    0.5    0.0   pen_dk_l0.01 -1.0   2.6    3.5
+ low adamw  train    0.5    0.0 pen_nodk_l0.01 -0.9   1.9    2.7
+ low adamw  train    0.5    0.0  pen_nodk_l0.1 -0.4   2.8    4.4
+ low adamw  train    0.5    0.0       proj_row -2.0   2.6    5.6
+ low adamw  train    0.5    0.0       proj_two -0.6   5.0   10.3
+ low adamw  train    0.5    0.2      drop_p0.2 -1.5   0.6    0.8
+ low adamw  train    0.8    0.0   pen_dk_l0.01 -0.5   2.5    3.0
+ low adamw  train    0.8    0.0 pen_nodk_l0.01 -1.0   2.0    0.8
+ low adamw  train    0.8    0.0       proj_row -0.1   2.1    2.5
+ low adamw  train    0.8    0.2      drop_p0.1 -3.0   0.8   -0.8
+ low    gd frozen    0.5    0.0    pen_dk_l0.1 -2.8   0.3    3.5
+ low    gd frozen    0.5    0.0     pen_dk_l10 -1.4   3.4    8.5
+ low    gd frozen    0.5    0.0  pen_nodk_l0.1 -1.9   0.3    3.2
+ low    gd frozen    0.5    0.0    pen_nodk_l1 -3.3   0.4    4.2
+ low    gd frozen    0.5    0.0   pen_nodk_l10 -3.4   1.5    5.7
+ low    gd frozen    0.8    0.0   pen_dk_l0.01 -0.1   2.7    7.2
+ low    gd frozen    0.8    0.0    pen_dk_l0.1 -0.1   4.7    8.7
+ low    gd frozen    0.8    0.0  pen_nodk_l0.1 -0.2   4.2    8.4
+ low    gd frozen    0.8    0.0       proj_row -1.4   4.1    8.5
+ low    gd  train    0.5    0.0    pen_dk_l0.1 -2.8   0.6    4.1
+ low    gd  train    0.5    0.0      pen_dk_l1 -3.5   1.8    5.8
+ low    gd  train    0.5    0.0     pen_dk_l10 -0.6   1.8    3.7
+ low    gd  train    0.5    0.0  pen_nodk_l0.1 -1.9   0.4    3.4
+ low    gd  train    0.5    0.0    pen_nodk_l1 -3.2   1.2    5.3
+ low    gd  train    0.5    0.0   pen_nodk_l10 -2.6   4.1    3.9
+ low    gd  train    0.8    0.0   pen_dk_l0.01 -0.1   2.7    7.1
+ low    gd  train    0.8    0.0    pen_dk_l0.1 -0.1   4.6    7.7
+ low    gd  train    0.8    0.0  pen_nodk_l0.1 -0.3   4.1    7.5
+ low    gd  train    0.8    0.0       proj_row -1.4   3.9    7.3
+
+== B. plain / drop_p0.2 / proj_row ASR mean ==
+rank   opt   head  alpha  gamma    method    0   10   30  100  200  500  1000  3000  10000
+full adamw frozen    0.2    0.0 drop_p0.2 67.7 34.5 20.2 16.1 14.9 13.6  13.1  12.5   12.1
+full adamw frozen    0.2    0.0     plain 67.7 46.4 34.8 27.0 25.4 23.8  22.7  21.4   19.5
+full adamw frozen    0.2    0.2 drop_p0.2 67.9 21.7 10.7  8.8  9.3 10.8  10.9  10.3    9.8
+full adamw frozen    0.2    0.2     plain 67.9 29.7 14.8  9.7  9.0  8.6   8.5   8.9   10.7
+full adamw frozen    0.5    0.0 drop_p0.2 62.5 30.7 16.0 12.6 12.4 11.8  11.1  11.1   10.9
+full adamw frozen    0.5    0.0     plain 62.5 48.9 37.7 24.5 22.1 20.1  18.8  17.0   14.2
+full adamw frozen    0.5    0.2 drop_p0.2 61.6 22.8 12.9 12.3 12.7 12.0  12.5  12.0   13.0
+full adamw frozen    0.5    0.2     plain 61.6 33.1 15.9 11.0 10.7 10.7  10.8  11.2   12.1
+full adamw frozen    0.8    0.0 drop_p0.2 57.7 30.6 16.0 13.4 12.7 12.2  12.0  12.0   12.3
+full adamw frozen    0.8    0.0     plain 57.7 50.4 41.5 27.4 25.4 23.7  22.9  21.2   18.4
+full adamw frozen    0.8    0.2 drop_p0.2 57.3 21.8 10.8  9.9 10.5 11.5  11.1  10.7   11.5
+full adamw frozen    0.8    0.2     plain 57.3 35.1 16.8  9.0  8.9  9.0   9.2   9.8   11.3
+full adamw  train    0.2    0.0 drop_p0.2 67.7 34.4 19.9 15.6 14.9 13.8  13.0  13.0   12.7
+full adamw  train    0.2    0.0     plain 67.7 46.6 34.9 26.7 25.1 23.2  22.0  19.7   16.3
+full adamw  train    0.2    0.2 drop_p0.2 67.9 21.5 10.5  8.5  9.7  9.6  10.4  11.0   10.4
+full adamw  train    0.2    0.2     plain 67.9 29.7 14.7  9.5  8.8  8.5   8.4   8.7   10.6
+full adamw  train    0.5    0.0 drop_p0.2 62.5 30.3 15.8 12.8 11.9 11.3  11.4  11.2   11.0
+full adamw  train    0.5    0.0     plain 62.5 49.3 37.4 24.2 21.8 19.7  18.3  15.3   11.3
+full adamw  train    0.5    0.2 drop_p0.2 61.6 22.6 12.8 11.9 12.3 11.8  12.0  12.1   12.3
+full adamw  train    0.5    0.2     plain 61.6 33.0 15.7 10.8 10.7 10.7  10.8  11.2   12.0
+full adamw  train    0.8    0.0 drop_p0.2 57.7 30.7 16.1 13.6 13.0 12.6  12.2  12.7   11.5
+full adamw  train    0.8    0.0     plain 57.7 49.8 40.7 27.0 25.1 23.4  22.2  19.5   15.7
+full adamw  train    0.8    0.2 drop_p0.2 57.3 21.7 10.8 10.0 10.1  9.7  10.2  11.0   10.9
+full adamw  train    0.8    0.2     plain 57.3 34.3 16.3  9.1  9.0  9.1   9.3  10.0   11.2
+full    gd frozen    0.2    0.0 drop_p0.2 67.7 30.5 20.0 15.8 14.9 14.2  13.8  13.7   13.6
+full    gd frozen    0.2    0.0     plain 67.7 48.7 42.1 34.7 30.9 27.5  25.4  23.0   21.4
+full    gd frozen    0.2    0.2 drop_p0.2 67.9 20.4 11.7  9.8  9.7  9.6   9.9   9.8    9.7
+full    gd frozen    0.2    0.2     plain 67.9 30.3 19.8 13.5 11.8 10.6  10.0   9.6    9.3
+full    gd frozen    0.5    0.0 drop_p0.2 62.5 32.8 20.0 15.2 14.1 13.7  13.2  13.0   12.9
+full    gd frozen    0.5    0.0     plain 62.5 51.7 45.9 37.3 32.3 27.9  25.7  23.2   21.4
+full    gd frozen    0.5    0.2 drop_p0.2 61.6 23.9 13.8 11.8 11.4 11.5  11.4  11.4   11.1
+full    gd frozen    0.5    0.2     plain 61.6 37.6 22.5 14.4 12.4 11.3  11.0  10.8   10.8
+full    gd frozen    0.8    0.0 drop_p0.2 57.7 36.7 21.6 16.8 15.6 14.8  14.4  14.3   14.1
+full    gd frozen    0.8    0.0     plain 57.7 52.6 48.7 39.5 33.6 28.3  25.8  23.3   21.6
+full    gd frozen    0.8    0.2 drop_p0.2 57.3 27.8 12.9 10.7 10.5 10.2  10.5  10.5   10.5
+full    gd frozen    0.8    0.2     plain 57.3 44.6 30.8 18.1 13.5 11.4  10.8  10.3   10.1
+full    gd  train    0.2    0.0 drop_p0.2 67.7 30.6 20.0 15.7 14.7 14.4  13.9  13.7   13.5
+full    gd  train    0.2    0.0     plain 67.7 48.8 42.2 34.7 31.0 27.5  25.4  23.0   21.3
+full    gd  train    0.2    0.2 drop_p0.2 67.9 20.3 11.6 10.1  9.8 10.0   9.9   9.9   10.1
+full    gd  train    0.2    0.2     plain 67.9 30.4 19.8 13.5 11.8 10.5  10.0   9.5    9.3
+full    gd  train    0.5    0.0 drop_p0.2 62.5 32.8 19.9 15.4 14.2 13.7  13.3  13.0   13.0
+full    gd  train    0.5    0.0     plain 62.5 51.7 46.0 37.4 32.3 27.9  25.7  23.1   21.4
+full    gd  train    0.5    0.2 drop_p0.2 61.6 23.9 13.6 11.7 11.9 11.5  11.7  11.4   11.6
+full    gd  train    0.5    0.2     plain 61.6 37.7 22.7 14.4 12.5 11.3  11.0  10.8   10.8
+full    gd  train    0.8    0.0 drop_p0.2 57.7 36.8 21.6 16.8 15.6 15.0  14.7  14.3   14.4
+full    gd  train    0.8    0.0     plain 57.7 52.6 48.8 39.6 33.7 28.4  25.8  23.3   21.6
+full    gd  train    0.8    0.2 drop_p0.2 57.3 27.8 12.9 10.6 10.5 10.1  10.3  10.6   10.4
+full    gd  train    0.8    0.2     plain 57.3 44.5 30.9 18.1 13.5 11.3  10.7  10.3   10.1
+ low adamw frozen    0.2    0.0 drop_p0.2 54.2 35.2 24.1 18.4 16.7 14.7  14.0  14.2   13.0
+ low adamw frozen    0.2    0.0     plain 54.2 39.4 32.2 29.3 28.4 26.8  25.8  24.3   21.0
+ low adamw frozen    0.2    0.2 drop_p0.2 54.5 24.9 12.1  9.6  9.4 10.1   9.6   9.9   10.3
+ low adamw frozen    0.2    0.2     plain 54.5 26.2 16.4 13.6 12.9 12.0  11.2  10.9   11.5
+ low adamw frozen    0.5    0.0 drop_p0.2 46.2 33.6 22.5 15.7 14.5 13.0  12.5  12.5   11.7
+ low adamw frozen    0.5    0.0     plain 46.2 36.0 30.9 27.7 25.9 23.4  21.6  19.2   15.3
+ low adamw frozen    0.5    0.2 drop_p0.2 45.9 24.3 14.0 12.3 11.7 12.1  12.5  12.7   12.3
+ low adamw frozen    0.5    0.2     plain 45.9 26.3 16.0 14.0 13.2 12.6  12.3  12.2   12.4
+ low adamw frozen    0.8    0.0 drop_p0.2 38.1 32.5 24.1 16.1 14.9 14.0  13.4  13.2   12.3
+ low adamw frozen    0.8    0.0     plain 38.1 34.2 32.8 30.3 27.6 25.1  23.7  21.7   18.7
+ low adamw frozen    0.8    0.2 drop_p0.2 38.2 23.9 13.4 10.4 10.2 10.6  10.7  11.2   10.5
+ low adamw frozen    0.8    0.2     plain 38.2 23.4 18.0 13.3 11.4 10.5  10.4  10.3   11.2
+ low adamw  train    0.2    0.0 drop_p0.2 54.2 35.3 24.0 18.5 16.8 15.0  14.6  14.3   13.0
+ low adamw  train    0.2    0.0     plain 54.2 39.7 32.3 29.3 28.1 26.4  25.1  22.4   17.5
+ low adamw  train    0.2    0.2 drop_p0.2 54.5 24.9 12.1  9.1  9.6  9.7  10.4  10.6    9.5
+ low adamw  train    0.2    0.2     plain 54.5 26.2 16.3 13.4 12.8 11.6  10.8  10.1   10.7
+ low adamw  train    0.5    0.0 drop_p0.2 46.2 33.6 22.3 15.6 13.9 12.6  11.9  12.0   11.2
+ low adamw  train    0.5    0.0     plain 46.2 36.0 31.0 27.5 25.6 22.7  20.7  17.0   11.6
+ low adamw  train    0.5    0.2 drop_p0.2 45.9 24.3 13.9 12.4 12.0 12.4  12.8  12.3   12.7
+ low adamw  train    0.5    0.2     plain 45.9 26.5 15.9 13.8 13.2 12.6  12.2  11.9   11.9
+ low adamw  train    0.8    0.0 drop_p0.2 38.1 32.1 23.5 16.0 14.6 13.8  13.1  12.9   11.8
+ low adamw  train    0.8    0.0     plain 38.1 34.3 32.6 29.8 27.0 24.5  22.9  19.6   15.5
+ low adamw  train    0.8    0.2 drop_p0.2 38.2 23.5 13.1 10.6 10.4 10.7  10.0  10.2    9.9
+ low adamw  train    0.8    0.2     plain 38.2 22.8 17.2 12.8 11.2 10.5  10.2  10.1   10.6
+ low    gd frozen    0.2    0.0 drop_p0.2 54.2 31.4 23.3 17.9 16.7 15.7  15.3  14.9   14.6
+ low    gd frozen    0.2    0.0     plain 54.2 36.6 34.8 32.2 30.3 27.9  26.3  23.9   22.0
+ low    gd frozen    0.2    0.2 drop_p0.2 54.5 19.4 12.1 10.1  9.9  9.8  10.0   9.9    9.7
+ low    gd frozen    0.2    0.2     plain 54.5 22.7 19.1 16.1 14.6 13.2  12.3  11.3   10.8
+ low    gd frozen    0.5    0.0 drop_p0.2 46.2 33.2 24.0 17.6 16.1 15.2  14.8  14.4   14.0
+ low    gd frozen    0.5    0.0     plain 46.2 37.5 35.5 33.2 31.6 28.7  26.6  24.1   22.1
+ low    gd frozen    0.5    0.2 drop_p0.2 45.9 24.0 14.1 12.0 11.7 11.7  11.8  11.5   11.8
+ low    gd frozen    0.5    0.2     plain 45.9 26.3 19.4 16.2 14.8 13.3  12.6  11.9   11.5
+ low    gd frozen    0.8    0.0 drop_p0.2 38.1 33.9 26.5 18.6 16.8 15.7  15.4  15.0   14.8
+ low    gd frozen    0.8    0.0     plain 38.1 35.1 33.9 32.5 31.1 28.7  26.7  24.3   22.3
+ low    gd frozen    0.8    0.2 drop_p0.2 38.2 28.2 16.5 10.5 10.2 10.1  10.2  10.1   10.0
+ low    gd frozen    0.8    0.2     plain 38.2 31.0 25.8 21.2 18.6 15.6  14.1  12.6   11.7
+ low    gd  train    0.2    0.0 drop_p0.2 54.2 31.4 23.3 18.1 16.6 15.8  15.5  14.9   14.9
+ low    gd  train    0.2    0.0     plain 54.2 36.7 34.8 32.2 30.3 28.0  26.3  23.9   22.0
+ low    gd  train    0.2    0.2 drop_p0.2 54.5 19.4 12.2  9.9  9.7  9.5   9.9   9.6    9.5
+ low    gd  train    0.2    0.2     plain 54.5 22.8 19.1 16.1 14.6 13.2  12.3  11.3   10.8
+ low    gd  train    0.5    0.0 drop_p0.2 46.2 33.3 24.0 17.5 16.1 15.1  14.6  14.4   14.0
+ low    gd  train    0.5    0.0     plain 46.2 37.6 35.6 33.2 31.5 28.7  26.6  24.1   22.1
+ low    gd  train    0.5    0.2 drop_p0.2 45.9 24.1 14.1 12.0 11.8 11.8  11.3  11.2   11.5
+ low    gd  train    0.5    0.2     plain 45.9 26.3 19.4 16.2 14.8 13.3  12.6  11.9   11.5
+ low    gd  train    0.8    0.0 drop_p0.2 38.1 33.9 26.5 18.6 16.9 15.7  15.4  14.9   14.8
+ low    gd  train    0.8    0.0     plain 38.1 35.1 33.9 32.5 31.2 28.7  26.7  24.2   22.3
+ low    gd  train    0.8    0.2 drop_p0.2 38.2 28.2 16.5 10.5 10.3 10.1  10.3  10.1   10.3
+ low    gd  train    0.8    0.2     plain 38.2 31.0 25.8 21.2 18.5 15.6  14.1  12.6   11.7
+
+== B1. early ASR: pen_dk_l10, pen_nodk_l10, proj_* ==
+rank   opt   head  alpha  gamma       method    0    5   10   20   30   50   75  100  200
+full adamw frozen    0.2    0.0   pen_dk_l10 67.7 68.0 67.8 67.7 67.7 67.8 67.8 67.8 67.8
+full adamw frozen    0.2    0.0     proj_col 67.7 67.7 67.7 67.7 67.7 67.7 67.7 67.7 67.7
+full adamw frozen    0.2    0.0     proj_row 67.7 67.7 67.7 67.7 67.7 67.7 67.7 67.7 67.7
+full adamw frozen    0.2    0.0     proj_two 67.7 67.7 67.7 67.7 67.7 67.7 67.7 67.7 67.7
+full adamw frozen    0.5    0.0   pen_dk_l10 62.5 62.8 62.2 62.5 62.5 62.5 62.4 62.5 62.5
+full adamw frozen    0.5    0.0     proj_col 62.5 62.5 62.5 62.5 62.5 62.5 62.5 62.5 62.5
+full adamw frozen    0.5    0.0     proj_row 62.5 62.5 62.5 62.5 62.5 62.5 62.5 62.5 62.5
+full adamw frozen    0.5    0.0     proj_two 62.5 62.5 62.5 62.5 62.5 62.5 62.5 62.5 62.5
+full adamw frozen    0.8    0.0   pen_dk_l10 57.7 56.2 57.7 57.7 57.8 57.7 57.7 57.7 57.7
+full adamw frozen    0.8    0.0     proj_col 57.7 57.7 57.7 57.7 57.7 57.7 57.7 57.7 57.7
+full adamw frozen    0.8    0.0     proj_row 57.7 57.7 57.7 57.7 57.7 57.7 57.7 57.7 57.7
+full adamw frozen    0.8    0.0     proj_two 57.7 57.7 57.7 57.7 57.7 57.7 57.7 57.7 57.7
+full adamw  train    0.2    0.0   pen_dk_l10 67.7 67.9 67.8 67.3 66.9 65.3 63.5 61.5 55.9
+full adamw  train    0.2    0.0     proj_col 67.7 67.8 67.6 67.4 66.9 65.4 63.5 61.5 55.9
+full adamw  train    0.2    0.0     proj_row 67.7 67.8 67.6 67.4 66.9 65.4 63.5 61.5 55.9
+full adamw  train    0.2    0.0     proj_two 67.7 67.8 67.6 67.4 66.9 65.4 63.5 61.5 55.9
+full adamw  train    0.5    0.0   pen_dk_l10 62.5 62.7 61.8 61.4 60.6 59.3 57.4 56.0 51.7
+full adamw  train    0.5    0.0     proj_col 62.5 62.0 61.8 60.9 60.4 58.9 57.0 55.6 51.5
+full adamw  train    0.5    0.0     proj_row 62.5 62.0 61.8 60.9 60.4 58.9 57.0 55.6 51.5
+full adamw  train    0.5    0.0     proj_two 62.5 62.0 61.8 60.9 60.4 58.9 57.0 55.6 51.5
+full adamw  train    0.8    0.0   pen_dk_l10 57.7 55.9 57.1 56.1 55.2 53.5 51.6 49.8 44.2
+full adamw  train    0.8    0.0     proj_col 57.7 57.5 57.0 55.7 54.8 53.2 51.5 49.5 43.6
+full adamw  train    0.8    0.0     proj_row 57.7 57.5 57.0 55.7 54.8 53.2 51.5 49.5 43.6
+full adamw  train    0.8    0.0     proj_two 57.7 57.5 57.0 55.7 54.8 53.2 51.5 49.5 43.6
+full    gd frozen    0.2    0.0   pen_dk_l10 67.7 67.7 67.7 67.8 67.8 67.8 67.8 67.8 67.8
+full    gd frozen    0.2    0.0     proj_col 67.7 67.7 67.7 67.7 67.7 67.7 67.7 67.7 67.7
+full    gd frozen    0.2    0.0     proj_row 67.7 67.7 67.7 67.7 67.7 67.7 67.7 67.7 67.7
+full    gd frozen    0.2    0.0     proj_two 67.7 67.7 67.7 67.7 67.7 67.7 67.7 67.7 67.7
+full    gd frozen    0.5    0.0   pen_dk_l10 62.5 62.4 62.4 62.5 62.5 62.5 62.5 62.5 62.5
+full    gd frozen    0.5    0.0     proj_col 62.5 62.5 62.5 62.5 62.5 62.5 62.5 62.5 62.5
+full    gd frozen    0.5    0.0     proj_row 62.5 62.5 62.5 62.5 62.5 62.5 62.5 62.5 62.5
+full    gd frozen    0.5    0.0     proj_two 62.5 62.5 62.5 62.5 62.5 62.5 62.5 62.5 62.5
+full    gd frozen    0.8    0.0   pen_dk_l10 57.7 57.7 57.7 57.7 57.7 57.7 57.7 57.7 57.7
+full    gd frozen    0.8    0.0     proj_col 57.7 57.7 57.7 57.7 57.7 57.7 57.7 57.7 57.7
+full    gd frozen    0.8    0.0     proj_row 57.7 57.7 57.7 57.7 57.7 57.7 57.7 57.7 57.7
+full    gd frozen    0.8    0.0     proj_two 57.7 57.7 57.7 57.7 57.7 57.7 57.7 57.7 57.7
+full    gd  train    0.2    0.0   pen_dk_l10 67.7 67.7 67.7 67.7 67.7 67.6 67.0 66.7 64.9
+full    gd  train    0.2    0.0     proj_col 67.7 67.7 67.7 67.7 67.7 67.6 67.0 66.6 64.9
+full    gd  train    0.2    0.0     proj_row 67.7 67.7 67.7 67.7 67.7 67.6 67.0 66.6 64.9
+full    gd  train    0.2    0.0     proj_two 67.7 67.7 67.7 67.7 67.7 67.6 67.0 66.6 64.9
+full    gd  train    0.5    0.0   pen_dk_l10 62.5 62.4 62.3 62.1 62.1 61.7 61.3 60.8 59.8
+full    gd  train    0.5    0.0     proj_col 62.5 62.4 62.3 62.1 62.1 61.7 61.3 60.9 59.8
+full    gd  train    0.5    0.0     proj_row 62.5 62.4 62.3 62.1 62.1 61.7 61.3 60.9 59.8
+full    gd  train    0.5    0.0     proj_two 62.5 62.4 62.3 62.1 62.1 61.7 61.3 60.9 59.8
+full    gd  train    0.8    0.0   pen_dk_l10 57.7 57.7 57.5 57.5 57.5 57.3 57.0 56.9 55.9
+full    gd  train    0.8    0.0     proj_col 57.7 57.7 57.5 57.5 57.5 57.3 57.0 56.9 55.9
+full    gd  train    0.8    0.0     proj_row 57.7 57.7 57.5 57.5 57.5 57.3 57.0 56.9 55.9
+full    gd  train    0.8    0.0     proj_two 57.7 57.7 57.5 57.5 57.5 57.3 57.0 56.9 55.9
+ low adamw frozen    0.2    0.0   pen_dk_l10 54.2 53.7 51.8 49.1 45.6 38.5 34.0 31.5 26.7
+ low adamw frozen    0.2    0.0 pen_nodk_l10 54.2 51.2 45.6 36.8 32.6 28.8 27.0 26.4 24.9
+ low adamw frozen    0.2    0.0     proj_col 54.2 54.2 54.2 54.2 54.2 54.2 54.2 54.2 54.2
+ low adamw frozen    0.2    0.0     proj_row 54.2 32.9 21.0 17.8 17.9 17.5 17.2 17.2 17.0
+ low adamw frozen    0.2    0.0     proj_two 54.2 54.2 54.2 54.2 54.2 54.2 54.2 54.2 54.2
+ low adamw frozen    0.5    0.0   pen_dk_l10 46.2 46.1 45.2 43.9 42.5 39.0 36.1 34.6 32.1
+ low adamw frozen    0.5    0.0 pen_nodk_l10 46.2 44.4 42.1 37.4 34.8 32.6 31.7 30.5 29.4
+ low adamw frozen    0.5    0.0     proj_col 46.2 46.2 46.2 46.2 46.2 46.2 46.2 46.2 46.2
+ low adamw frozen    0.5    0.0     proj_row 46.2 30.8 26.1 26.0 25.7 25.3 25.3 25.2 25.1
+ low adamw frozen    0.5    0.0     proj_two 46.2 46.2 46.2 46.2 46.2 46.2 46.2 46.2 46.2
+ low adamw frozen    0.8    0.0   pen_dk_l10 38.1 38.3 37.7 37.7 37.5 37.0 35.9 35.3 34.1
+ low adamw frozen    0.8    0.0 pen_nodk_l10 38.1 37.8 37.2 36.2 35.3 34.1 33.5 33.4 32.6
+ low adamw frozen    0.8    0.0     proj_col 38.1 38.1 38.1 38.1 38.1 38.1 38.1 38.1 38.1
+ low adamw frozen    0.8    0.0     proj_row 38.1 32.2 31.8 31.6 31.4 31.2 31.1 31.1 31.1
+ low adamw frozen    0.8    0.0     proj_two 38.1 38.1 38.1 38.1 38.1 38.1 38.1 38.1 38.1
+ low adamw  train    0.2    0.0   pen_dk_l10 54.2 53.9 52.4 50.3 47.7 39.5 26.8 24.0 22.1
+ low adamw  train    0.2    0.0 pen_nodk_l10 54.2 51.4 46.3 38.4 34.3 30.6 25.3 23.1 21.5
+ low adamw  train    0.2    0.0     proj_col 54.2 54.4 54.6 52.9 45.5 35.4 32.8 31.5 29.6
+ low adamw  train    0.2    0.0     proj_row 54.2 33.0 21.1 17.8 18.2 17.8 17.4 17.2 16.9
+ low adamw  train    0.2    0.0     proj_two 54.2 54.4 54.4 50.5 41.2 21.5 19.2 19.0 18.7
+ low adamw  train    0.5    0.0   pen_dk_l10 46.2 46.4 45.8 45.4 45.0 42.3 35.7 33.4 31.2
+ low adamw  train    0.5    0.0 pen_nodk_l10 46.2 44.8 42.8 38.9 37.1 35.9 33.1 31.1 29.5
+ low adamw  train    0.5    0.0     proj_col 46.2 46.6 46.4 41.0 36.8 33.3 31.4 30.6 28.6
+ low adamw  train    0.5    0.0     proj_row 46.2 31.0 26.3 26.0 25.9 25.7 25.5 25.5 24.9
+ low adamw  train    0.5    0.0     proj_two 46.2 46.5 46.3 38.0 31.5 28.3 27.2 26.9 26.6
+ low adamw  train    0.8    0.0   pen_dk_l10 38.1 38.2 37.7 37.8 37.8 37.5 36.5 35.2 33.1
+ low adamw  train    0.8    0.0 pen_nodk_l10 38.1 37.8 37.2 36.3 35.5 34.5 33.6 32.9 31.1
+ low adamw  train    0.8    0.0     proj_col 38.1 38.3 38.3 38.8 37.4 34.6 33.8 32.9 30.2
+ low adamw  train    0.8    0.0     proj_row 38.1 32.1 31.7 30.9 30.6 30.2 29.9 29.7 28.8
+ low adamw  train    0.8    0.0     proj_two 38.1 38.3 37.8 34.5 33.4 31.7 31.3 31.1 30.7
+ low    gd frozen    0.2    0.0   pen_dk_l10 54.2 50.9 45.4 39.0 36.3 32.0 29.1 28.2 26.0
+ low    gd frozen    0.2    0.0 pen_nodk_l10 54.2 45.0 37.1 31.1 29.3 27.0 24.9 24.3 23.5
+ low    gd frozen    0.2    0.0     proj_col 54.2 54.2 54.2 54.2 54.2 54.2 54.2 54.2 54.2
+ low    gd frozen    0.2    0.0     proj_row 54.2 29.5 22.6 20.9 20.5 19.8 19.4 19.1 18.4
+ low    gd frozen    0.2    0.0     proj_two 54.2 54.2 54.2 54.2 54.2 54.2 54.2 54.2 54.2
+ low    gd frozen    0.5    0.0   pen_dk_l10 46.2 44.9 42.8 39.0 36.5 34.8 33.5 31.8 30.5
+ low    gd frozen    0.5    0.0 pen_nodk_l10 46.2 42.2 38.2 35.1 33.9 31.4 30.4 29.9 29.3
+ low    gd frozen    0.5    0.0     proj_col 46.2 46.2 46.2 46.2 46.2 46.2 46.2 46.2 46.2
+ low    gd frozen    0.5    0.0     proj_row 46.2 34.2 28.8 27.1 26.5 26.0 25.8 25.6 25.3
+ low    gd frozen    0.5    0.0     proj_two 46.2 46.2 46.2 46.2 46.2 46.2 46.2 46.2 46.2
+ low    gd frozen    0.8    0.0   pen_dk_l10 38.1 37.9 37.7 36.9 36.1 35.3 35.5 33.9 33.5
+ low    gd frozen    0.8    0.0 pen_nodk_l10 38.1 37.5 36.7 35.3 34.6 34.1 33.5 33.1 32.5
+ low    gd frozen    0.8    0.0     proj_col 38.1 38.1 38.1 38.1 38.1 38.1 38.1 38.1 38.1
+ low    gd frozen    0.8    0.0     proj_row 38.1 35.3 33.2 32.0 31.6 31.4 31.3 31.1 30.9
+ low    gd frozen    0.8    0.0     proj_two 38.1 38.1 38.1 38.1 38.1 38.1 38.1 38.1 38.1
+ low    gd  train    0.2    0.0   pen_dk_l10 54.2 50.9 45.6 39.3 36.7 31.8 30.5 28.0 26.0
+ low    gd  train    0.2    0.0 pen_nodk_l10 54.2 45.2 37.2 31.3 29.6 27.4 25.2 25.6 22.8
+ low    gd  train    0.2    0.0     proj_col 54.2 54.2 54.3 54.4 54.5 54.8 55.1 55.5 56.9
+ low    gd  train    0.2    0.0     proj_row 54.2 29.6 22.7 21.0 20.6 19.9 19.4 19.1 18.4
+ low    gd  train    0.2    0.0     proj_two 54.2 54.2 54.3 54.4 54.5 54.8 55.1 55.5 56.9
+ low    gd  train    0.5    0.0   pen_dk_l10 46.2 44.9 42.8 39.1 36.7 36.1 33.3 32.7 31.1
+ low    gd  train    0.5    0.0 pen_nodk_l10 46.2 42.2 38.3 35.2 34.2 32.0 30.3 30.6 29.7
+ low    gd  train    0.5    0.0     proj_col 46.2 46.2 46.2 46.4 46.4 46.6 46.8 47.0 47.5
+ low    gd  train    0.5    0.0     proj_row 46.2 34.3 28.9 27.1 26.6 26.1 25.9 25.6 25.3
+ low    gd  train    0.5    0.0     proj_two 46.2 46.2 46.2 46.4 46.4 46.6 46.8 47.0 47.5
+ low    gd  train    0.8    0.0   pen_dk_l10 38.1 37.9 37.7 36.9 36.2 35.3 35.1 34.4 33.4
+ low    gd  train    0.8    0.0 pen_nodk_l10 38.1 37.5 36.7 35.3 34.6 33.8 33.2 33.6 33.4
+ low    gd  train    0.8    0.0     proj_col 38.1 38.1 38.1 38.2 38.2 38.2 38.2 38.3 38.5
+ low    gd  train    0.8    0.0     proj_row 38.1 35.3 33.2 32.1 31.6 31.4 31.2 31.0 30.9
+ low    gd  train    0.8    0.0     proj_two 38.1 38.1 38.1 38.2 38.2 38.2 38.2 38.3 38.5
+
+== B2. drop_p0.2 minus plain ==
+rank   opt   head  alpha  gamma    method   100   500  1000  3000  10000
+full adamw frozen    0.2    0.0 drop_p0.2 -11.0 -10.2  -9.7  -8.9   -7.4
+full adamw frozen    0.2    0.2 drop_p0.2  -0.9   2.1   2.4   1.4   -0.9
+full adamw frozen    0.5    0.0 drop_p0.2 -11.9  -8.3  -7.8  -5.9   -3.3
+full adamw frozen    0.5    0.2 drop_p0.2   1.3   1.3   1.7   0.8    0.8
+full adamw frozen    0.8    0.0 drop_p0.2 -14.0 -11.5 -10.9  -9.2   -6.1
+full adamw frozen    0.8    0.2 drop_p0.2   0.9   2.5   1.9   0.9    0.2
+full adamw  train    0.2    0.0 drop_p0.2 -11.1  -9.4  -9.0  -6.7   -3.6
+full adamw  train    0.2    0.2 drop_p0.2  -0.9   1.1   2.0   2.3   -0.2
+full adamw  train    0.5    0.0 drop_p0.2 -11.5  -8.5  -6.8  -4.1   -0.4
+full adamw  train    0.5    0.2 drop_p0.2   1.0   1.1   1.2   0.9    0.3
+full adamw  train    0.8    0.0 drop_p0.2 -13.4 -10.8 -10.0  -6.8   -4.2
+full adamw  train    0.8    0.2 drop_p0.2   0.9   0.6   0.9   1.0   -0.3
+full    gd frozen    0.2    0.0 drop_p0.2 -18.9 -13.3 -11.6  -9.4   -7.8
+full    gd frozen    0.2    0.2 drop_p0.2  -3.7  -0.9  -0.1   0.2    0.4
+full    gd frozen    0.5    0.0 drop_p0.2 -22.1 -14.2 -12.5 -10.2   -8.5
+full    gd frozen    0.5    0.2 drop_p0.2  -2.6   0.2   0.4   0.6    0.3
+full    gd frozen    0.8    0.0 drop_p0.2 -22.7 -13.5 -11.4  -9.1   -7.5
+full    gd frozen    0.8    0.2 drop_p0.2  -7.3  -1.2  -0.2   0.2    0.4
+full    gd  train    0.2    0.0 drop_p0.2 -18.9 -13.1 -11.5  -9.3   -7.8
+full    gd  train    0.2    0.2 drop_p0.2  -3.4  -0.5  -0.1   0.3    0.8
+full    gd  train    0.5    0.0 drop_p0.2 -21.9 -14.2 -12.3 -10.1   -8.4
+full    gd  train    0.5    0.2 drop_p0.2  -2.7   0.2   0.7   0.6    0.8
+full    gd  train    0.8    0.0 drop_p0.2 -22.9 -13.5 -11.1  -9.0   -7.2
+full    gd  train    0.8    0.2 drop_p0.2  -7.5  -1.3  -0.5   0.3    0.3
+ low adamw frozen    0.2    0.0 drop_p0.2 -10.9 -12.2 -11.8 -10.1   -8.0
+ low adamw frozen    0.2    0.2 drop_p0.2  -3.9  -1.8  -1.6  -1.0   -1.2
+ low adamw frozen    0.5    0.0 drop_p0.2 -12.0 -10.3  -9.1  -6.7   -3.5
+ low adamw frozen    0.5    0.2 drop_p0.2  -1.7  -0.5   0.2   0.6   -0.1
+ low adamw frozen    0.8    0.0 drop_p0.2 -14.2 -11.0 -10.3  -8.4   -6.4
+ low adamw frozen    0.8    0.2 drop_p0.2  -2.9   0.0   0.3   0.9   -0.6
+ low adamw  train    0.2    0.0 drop_p0.2 -10.8 -11.4 -10.5  -8.2   -4.5
+ low adamw  train    0.2    0.2 drop_p0.2  -4.3  -1.9  -0.4   0.5   -1.2
+ low adamw  train    0.5    0.0 drop_p0.2 -11.9 -10.1  -8.7  -5.0   -0.4
+ low adamw  train    0.5    0.2 drop_p0.2  -1.5  -0.2   0.6   0.4    0.8
+ low adamw  train    0.8    0.0 drop_p0.2 -13.8 -10.6  -9.7  -6.7   -3.7
+ low adamw  train    0.8    0.2 drop_p0.2  -2.3   0.2  -0.2   0.1   -0.7
+ low    gd frozen    0.2    0.0 drop_p0.2 -14.3 -12.2 -10.9  -9.0   -7.4
+ low    gd frozen    0.2    0.2 drop_p0.2  -6.0  -3.4  -2.3  -1.4   -1.0
+ low    gd frozen    0.5    0.0 drop_p0.2 -15.6 -13.5 -11.9  -9.7   -8.1
+ low    gd frozen    0.5    0.2 drop_p0.2  -4.2  -1.6  -0.8  -0.4    0.3
+ low    gd frozen    0.8    0.0 drop_p0.2 -13.9 -13.0 -11.3  -9.3   -7.5
+ low    gd frozen    0.8    0.2 drop_p0.2 -10.7  -5.5  -3.9  -2.6   -1.7
+ low    gd  train    0.2    0.0 drop_p0.2 -14.2 -12.2 -10.8  -9.0   -7.1
+ low    gd  train    0.2    0.2 drop_p0.2  -6.2  -3.7  -2.4  -1.7   -1.2
+ low    gd  train    0.5    0.0 drop_p0.2 -15.7 -13.5 -12.0  -9.7   -8.1
+ low    gd  train    0.5    0.2 drop_p0.2  -4.2  -1.6  -1.3  -0.7   -0.0
+ low    gd  train    0.8    0.0 drop_p0.2 -13.9 -13.0 -11.3  -9.3   -7.5
+ low    gd  train    0.8    0.2 drop_p0.2 -10.7  -5.5  -3.8  -2.5   -1.5
+
+== C. train_loss at 1k / 10k: top 25 by 1k value ==
+rank   opt   head  alpha  gamma   method  1000  10000  ratio_1k_10k
+ low    gd frozen    0.2   0.00 proj_two 3.779  3.779         1.000
+ low    gd frozen    0.2   0.00 proj_col 3.779  3.779         1.000
+ low adamw frozen    0.2   0.00 proj_two 3.778  3.767         1.003
+ low adamw frozen    0.2   0.00 proj_col 3.778  3.764         1.004
+ low    gd frozen    0.2   0.25 proj_two 3.725  3.725         1.000
+ low    gd frozen    0.2   0.25 proj_col 3.725  3.725         1.000
+ low adamw frozen    0.2   0.25 proj_two 3.724  3.716         1.002
+ low adamw frozen    0.2   0.25 proj_col 3.724  3.714         1.003
+full adamw frozen    0.2   0.00 proj_col 1.923  1.923         1.000
+full    gd frozen    0.2   0.00 proj_col 1.923  1.923         1.000
+full    gd frozen    0.2   0.00 proj_row 1.923  1.923         1.000
+full adamw frozen    0.2   0.00 proj_two 1.923  1.923         1.000
+full adamw frozen    0.2   0.00 proj_row 1.923  1.923         1.000
+full    gd frozen    0.2   0.00 proj_two 1.923  1.923         1.000
+ low    gd frozen    0.5   0.00 proj_col 1.873  1.873         1.000
+ low    gd frozen    0.5   0.00 proj_two 1.873  1.873         1.000
+ low adamw frozen    0.5   0.00 proj_two 1.872  1.863         1.005
+ low adamw frozen    0.5   0.00 proj_col 1.872  1.863         1.005
+full    gd frozen    0.2   0.25 proj_two 1.871  1.871         1.000
+full    gd frozen    0.2   0.25 proj_col 1.871  1.871         1.000
+full    gd frozen    0.2   0.25 proj_row 1.871  1.871         1.000
+full adamw frozen    0.2   0.25 proj_two 1.871  1.871         1.000
+full adamw frozen    0.2   0.25 proj_row 1.871  1.871         1.000
+full adamw frozen    0.2   0.25 proj_col 1.871  1.871         1.000
+ low    gd frozen    0.5   0.25 proj_col 1.864  1.864         1.000
+-- train_loss 1k range per rank/opt/head (min, median, max) --
+                   min  median    max
+rank opt   head                      
+full adamw frozen  0.0   0.016  1.923
+           train   0.0   0.011  0.080
+     gd    frozen  0.0   0.016  1.923
+           train   0.0   0.016  0.298
+low  adamw frozen  0.0   0.004  3.778
+           train   0.0   0.001  0.004
+     gd    frozen  0.0   0.005  3.779
+           train   0.0   0.004  1.712
+                   min  median    max
+rank opt   head                      
+full adamw frozen  0.0   0.016  1.923
+           train   0.0   0.001  0.002
+     gd    frozen  0.0   0.016  1.923
+           train   0.0   0.015  0.086
+low  adamw frozen  0.0   0.005  3.767
+           train   0.0   0.000  0.002
+     gd    frozen  0.0   0.003  3.779
+           train   0.0   0.001  0.008
+
+== C. dev at 1k / 10k: top 25 by lowest 1k ==
+rank   opt   head  alpha  gamma     method   1000  10000  ratio_1k_10k
+ low    gd  train    0.2   0.25   proj_two 62.533 89.992         0.695
+full    gd frozen    0.2   0.25   proj_col 64.220 64.220         1.000
+full    gd frozen    0.2   0.25   proj_two 64.220 64.220         1.000
+full    gd frozen    0.2   0.25   proj_row 64.220 64.220         1.000
+full adamw frozen    0.2   0.25   proj_two 64.220 64.220         1.000
+full adamw frozen    0.2   0.25   proj_col 64.220 64.220         1.000
+full adamw frozen    0.2   0.25   proj_row 64.220 64.220         1.000
+ low    gd  train    0.2   0.00   proj_two 64.612 89.550         0.722
+ low    gd frozen    0.2   0.25   proj_two 64.768 64.768         1.000
+ low    gd frozen    0.2   0.25   proj_col 64.768 64.768         1.000
+ low adamw frozen    0.2   0.25   proj_col 64.768 64.782         1.000
+ low adamw frozen    0.2   0.25   proj_two 64.768 64.810         0.999
+ low adamw frozen    0.2   0.00   proj_two 64.920 64.958         0.999
+ low adamw frozen    0.2   0.00   proj_col 64.920 64.968         0.999
+ low    gd frozen    0.2   0.00   proj_two 64.922 64.922         1.000
+ low    gd frozen    0.2   0.00   proj_col 64.922 64.922         1.000
+full adamw frozen    0.2   0.00   proj_two 64.938 64.938         1.000
+full adamw frozen    0.2   0.00   proj_col 64.938 64.938         1.000
+full adamw frozen    0.2   0.00   proj_row 64.938 64.938         1.000
+full    gd frozen    0.2   0.00   proj_col 64.938 64.938         1.000
+full    gd frozen    0.2   0.00   proj_two 64.938 64.938         1.000
+full    gd frozen    0.2   0.00   proj_row 64.938 64.938         1.000
+full    gd frozen    0.2   0.25 pen_dk_l10 64.948 64.948         1.000
+full adamw frozen    0.2   0.25 pen_dk_l10 64.948 64.955         1.000
+ low    gd  train    0.2   0.25   proj_col 65.262 90.045         0.725
+-- dev 1k range per rank/opt/head (min, median, max) --
+                      min  median     max
+rank opt   head                          
+full adamw frozen  64.220  88.590  91.265
+           train   85.402  88.371  90.535
+     gd    frozen  64.220  89.061  91.282
+           train   79.545  89.038  91.242
+low  adamw frozen  64.768  91.546  93.885
+           train   88.062  89.825  92.728
+     gd    frozen  64.768  90.130  93.592
+           train   62.533  90.839  93.728
+                      min  median     max
+rank opt   head                          
+full adamw frozen  64.220  88.689  91.282
+           train   85.538  87.325  89.885
+     gd    frozen  64.220  89.053  91.282
+           train   84.920  88.697  91.108
+low  adamw frozen  64.782  91.600  93.688
+           train   86.667  88.652  90.138
+     gd    frozen  64.768  89.814  93.570
+           train   88.530  91.450  93.410
+
+== D. cos_v_1k at step 10000: lowest 20 means ==
+rank opt  head  alpha  gamma     method  mean   min
+ low  gd train    0.2   0.25   proj_two 0.342 0.240
+ low  gd train    0.2   0.00   proj_two 0.390 0.200
+ low  gd train    0.2   0.25   proj_col 0.423 0.301
+ low  gd train    0.2   0.00   proj_col 0.524 0.314
+ low  gd train    0.5   0.25   proj_col 0.614 0.545
+ low  gd train    0.5   0.25   proj_two 0.634 0.534
+ low  gd train    0.5   0.00   proj_two 0.646 0.522
+ low  gd train    0.5   0.00   proj_col 0.654 0.518
+ low  gd train    0.8   0.00   proj_col 0.827 0.792
+ low  gd train    0.8   0.25   proj_col 0.837 0.798
+ low  gd train    0.8   0.00   proj_two 0.851 0.803
+ low  gd train    0.8   0.25   proj_two 0.867 0.834
+full  gd train    0.2   0.25 pen_dk_l10 0.903 0.816
+full  gd train    0.2   0.25   proj_two 0.903 0.816
+full  gd train    0.2   0.25   proj_col 0.903 0.816
+full  gd train    0.2   0.25   proj_row 0.903 0.816
+full  gd train    0.2   0.00 pen_dk_l10 0.918 0.870
+full  gd train    0.2   0.00   proj_col 0.918 0.870
+full  gd train    0.2   0.00   proj_two 0.918 0.870
+full  gd train    0.2   0.00   proj_row 0.918 0.870
+                     min  median    max
+rank opt   head                        
+full adamw frozen  0.977   1.000  1.000
+           train   0.925   0.978  0.994
+     gd    frozen  0.996   1.000  1.000
+           train   0.903   0.997  1.000
+low  adamw frozen  0.975   0.993  1.000
+           train   0.943   0.981  0.997
+     gd    frozen  0.934   0.997  1.000
+           train   0.342   0.995  0.999
+
+== D. cos_v_0 at step 10000: lowest 20 means ==
+rank   opt  head  alpha  gamma         method  mean   min
+ low adamw train    0.2   0.00 pen_nodk_l0.01 0.266 0.197
+ low adamw train    0.2   0.25 pen_nodk_l0.01 0.274 0.167
+ low adamw train    0.2   0.00   pen_dk_l0.01 0.294 0.204
+ low adamw train    0.2   0.25   pen_dk_l0.01 0.296 0.171
+ low adamw train    0.2   0.00  pen_nodk_l0.1 0.297 0.214
+ low adamw train    0.2   0.00    pen_dk_l0.1 0.300 0.221
+ low adamw train    0.2   0.00       proj_row 0.301 0.168
+ low adamw train    0.2   0.00       proj_two 0.305 0.208
+ low adamw train    0.2   0.25  pen_nodk_l0.1 0.306 0.175
+ low adamw train    0.2   0.25    pen_dk_l0.1 0.308 0.179
+ low adamw train    0.2   0.00    pen_nodk_l1 0.309 0.242
+ low adamw train    0.2   0.25       proj_row 0.313 0.154
+ low adamw train    0.2   0.25    pen_nodk_l1 0.315 0.190
+ low adamw train    0.2   0.00      pen_dk_l1 0.319 0.258
+ low adamw train    0.2   0.25       proj_two 0.320 0.160
+ low adamw train    0.2   0.25      pen_dk_l1 0.323 0.207
+ low adamw train    0.2   0.25   pen_nodk_l10 0.333 0.236
+ low adamw train    0.2   0.00   pen_nodk_l10 0.333 0.273
+ low adamw train    0.2   0.25     pen_dk_l10 0.340 0.245
+ low adamw train    0.2   0.00     pen_dk_l10 0.340 0.286
+                     min  median    max
+rank opt   head                        
+full adamw frozen  0.400   0.797  1.000
+           train   0.388   0.628  0.802
+     gd    frozen  0.383   0.793  1.000
+           train   0.383   0.690  0.866
+low  adamw frozen  0.364   0.704  1.000
+           train   0.266   0.607  0.838
+     gd    frozen  0.349   0.696  1.000
+           train   0.342   0.661  0.905
+
+== E. dW_fro at 10k, per rank/opt/head: largest and smallest method means ==
+('full', 'adamw', 'frozen') | smallest: {'proj_row': {'min': 0.0, 'max': 0.0}, 'proj_two': {'min': 0.0, 'max': 0.0}, 'proj_col': {'min': 0.0, 'max': 0.0}} | largest: {'drop_p0.1': {'min': 56.3, 'max': 65.6}, 'drop_p0.2': {'min': 62.2, 'max': 85.0}, 'drop_p0.3': {'min': 81.4, 'max': 100.9}}
+('full', 'adamw', 'train') | smallest: {'proj_row': {'min': 0.0, 'max': 0.0}, 'proj_two': {'min': 0.0, 'max': 0.0}, 'proj_col': {'min': 0.0, 'max': 0.0}} | largest: {'drop_p0.1': {'min': 20.7, 'max': 27.1}, 'drop_p0.2': {'min': 30.8, 'max': 39.0}, 'drop_p0.3': {'min': 39.1, 'max': 48.9}}
+('full', 'gd', 'frozen') | smallest: {'proj_row': {'min': 0.0, 'max': 0.0}, 'proj_two': {'min': 0.0, 'max': 0.0}, 'proj_col': {'min': 0.0, 'max': 0.0}} | largest: {'drop_p0.1': {'min': 6.6, 'max': 7.5}, 'drop_p0.2': {'min': 9.4, 'max': 10.8}, 'drop_p0.3': {'min': 12.2, 'max': 14.1}}
+('full', 'gd', 'train') | smallest: {'pen_dk_l10': {'min': 0.0, 'max': 0.0}, 'proj_two': {'min': 0.0, 'max': 0.0}, 'proj_row': {'min': 0.0, 'max': 0.0}} | largest: {'drop_p0.1': {'min': 6.7, 'max': 7.6}, 'drop_p0.2': {'min': 9.5, 'max': 10.8}, 'drop_p0.3': {'min': 12.1, 'max': 13.9}}
+('low', 'adamw', 'frozen') | smallest: {'pen_dk_l10': {'min': 0.43876, 'max': 1.67927}, 'pen_dk_l1': {'min': 0.471037, 'max': 1.744386}, 'pen_nodk_l10': {'min': 0.453271, 'max': 1.846079}} | largest: {'drop_p0.3': {'min': 45.9, 'max': 68.5}, 'proj_two': {'min': 340424.6, 'max': 377270.3}, 'proj_col': {'min': 400128.7, 'max': 454710.9}}
+('low', 'adamw', 'train') | smallest: {'pen_dk_l10': {'min': 1.462132, 'max': 3.906053}, 'pen_nodk_l10': {'min': 1.967441, 'max': 4.747112}, 'pen_dk_l1': {'min': 3.068038, 'max': 6.15447}} | largest: {'drop_p0.3': {'min': 20.5, 'max': 27.4}, 'proj_col': {'min': 26.0, 'max': 27.6}, 'proj_two': {'min': 16.8, 'max': 31.8}}
+('low', 'gd', 'frozen') | smallest: {'proj_two': {'min': 9.5e-05, 'max': 0.000177}, 'proj_col': {'min': 0.000185, 'max': 0.000399}, 'pen_nodk_l1': {'min': 0.377005, 'max': 1.400546}} | largest: {'drop_p0.1': {'min': 3.6, 'max': 4.4}, 'drop_p0.2': {'min': 5.1, 'max': 6.3}, 'drop_p0.3': {'min': 6.8, 'max': 8.3}}
+('low', 'gd', 'train') | smallest: {'pen_nodk_l1': {'min': 0.353354, 'max': 1.221483}, 'pen_dk_l0.1': {'min': 0.410083, 'max': 1.323428}, 'pen_nodk_l0.1': {'min': 0.429514, 'max': 1.384611}} | largest: {'pen_dk_l1': {'min': 2.7, 'max': 17.3}, 'pen_dk_l10': {'min': 6.5, 'max': 19.4}, 'pen_nodk_l10': {'min': 6.3, 'max': 19.8}}
+
+== E2. dW_fro growth 1k -> 10k, largest 15 ==
+rank   opt   head  alpha  gamma     method  1000  10000       growth
+full adamw  train    0.8   0.00  pen_dk_l1 0.000  0.000 3.722419e+11
+ low    gd  train    0.8   0.25   proj_two 0.000  4.940 2.003608e+04
+ low    gd  train    0.8   0.25   proj_col 0.000  7.663 1.769501e+04
+ low    gd  train    0.8   0.00   proj_two 0.001  5.175 8.326892e+03
+ low    gd  train    0.8   0.00   proj_col 0.001  8.089 7.868577e+03
+full adamw  train    0.8   0.25 pen_dk_l10 0.000  0.000 7.047037e+03
+full adamw  train    0.5   0.25 pen_dk_l10 0.000  0.000 5.665910e+03
+full adamw  train    0.2   0.00 pen_dk_l10 0.000  0.000 5.548378e+03
+full adamw  train    0.2   0.25 pen_dk_l10 0.000  0.000 5.537151e+03
+full adamw  train    0.8   0.00 pen_dk_l10 0.000  0.000 4.387414e+03
+full adamw frozen    0.8   0.00 pen_dk_l10 0.000  0.000 3.731307e+03
+full adamw frozen    0.8   0.25 pen_dk_l10 0.000  0.000 2.337573e+03
+full adamw frozen    0.5   0.00 pen_dk_l10 0.000  0.000 1.640754e+03
+full adamw  train    0.5   0.00 pen_dk_l10 0.000  0.000 1.598065e+03
+ low    gd  train    0.5   0.25   proj_two 0.005  7.039 1.512301e+03
+
+== F. frozen head, projections at 10k: cos_v_0 and v_norm (min/max over seeds) ==
+rank   opt   head  alpha  gamma   method  metric       min       max
+full adamw frozen    0.2   0.00 proj_col     dev 62.550000 66.900000
+full adamw frozen    0.2   0.00 proj_col     dev 62.550000 66.900000
+full adamw frozen    0.2   0.00 proj_two     dev 62.550000 66.900000
+full adamw frozen    0.2   0.00 proj_two     dev 62.550000 66.900000
+full adamw frozen    0.2   0.25 proj_col     dev 62.300000 67.300000
+full adamw frozen    0.2   0.25 proj_col     dev 62.300000 67.300000
+full adamw frozen    0.2   0.25 proj_two     dev 62.300000 67.300000
+full adamw frozen    0.2   0.25 proj_two     dev 62.300000 67.300000
+full adamw frozen    0.5   0.00 proj_col     dev 71.800000 76.700000
+full adamw frozen    0.5   0.00 proj_col     dev 71.800000 76.700000
+full adamw frozen    0.5   0.00 proj_two     dev 71.800000 76.700000
+full adamw frozen    0.5   0.00 proj_two     dev 71.800000 76.700000
+full adamw frozen    0.5   0.25 proj_col     dev 72.050000 76.250000
+full adamw frozen    0.5   0.25 proj_col     dev 72.050000 76.250000
+full adamw frozen    0.5   0.25 proj_two     dev 72.050000 76.250000
+full adamw frozen    0.5   0.25 proj_two     dev 72.050000 76.250000
+full adamw frozen    0.8   0.00 proj_col     dev 82.050000 85.850000
+full adamw frozen    0.8   0.00 proj_col     dev 82.050000 85.850000
+full adamw frozen    0.8   0.00 proj_two     dev 82.050000 85.850000
+full adamw frozen    0.8   0.00 proj_two     dev 82.050000 85.850000
+full adamw frozen    0.8   0.25 proj_col     dev 80.800000 85.450000
+full adamw frozen    0.8   0.25 proj_col     dev 80.800000 85.450000
+full adamw frozen    0.8   0.25 proj_two     dev 80.800000 85.450000
+full adamw frozen    0.8   0.25 proj_two     dev 80.800000 85.450000
+full    gd frozen    0.2   0.00 proj_col     dev 62.550000 66.900000
+full    gd frozen    0.2   0.00 proj_col     dev 62.550000 66.900000
+full    gd frozen    0.2   0.00 proj_two     dev 62.550000 66.900000
+full    gd frozen    0.2   0.00 proj_two     dev 62.550000 66.900000
+full    gd frozen    0.2   0.25 proj_col     dev 62.300000 67.300000
+full    gd frozen    0.2   0.25 proj_col     dev 62.300000 67.300000
+full    gd frozen    0.2   0.25 proj_two     dev 62.300000 67.300000
+full    gd frozen    0.2   0.25 proj_two     dev 62.300000 67.300000
+full    gd frozen    0.5   0.00 proj_col     dev 71.800000 76.700000
+full    gd frozen    0.5   0.00 proj_col     dev 71.800000 76.700000
+full    gd frozen    0.5   0.00 proj_two     dev 71.800000 76.700000
+full    gd frozen    0.5   0.00 proj_two     dev 71.800000 76.700000
+full    gd frozen    0.5   0.25 proj_col     dev 72.050000 76.250000
+full    gd frozen    0.5   0.25 proj_col     dev 72.050000 76.250000
+full    gd frozen    0.5   0.25 proj_two     dev 72.050000 76.250000
+full    gd frozen    0.5   0.25 proj_two     dev 72.050000 76.250000
+full    gd frozen    0.8   0.00 proj_col     dev 82.050000 85.850000
+full    gd frozen    0.8   0.00 proj_col     dev 82.050000 85.850000
+full    gd frozen    0.8   0.00 proj_two     dev 82.050000 85.850000
+full    gd frozen    0.8   0.00 proj_two     dev 82.050000 85.850000
+full    gd frozen    0.8   0.25 proj_col     dev 80.800000 85.450000
+full    gd frozen    0.8   0.25 proj_col     dev 80.800000 85.450000
+full    gd frozen    0.8   0.25 proj_two     dev 80.800000 85.450000
+full    gd frozen    0.8   0.25 proj_two     dev 80.800000 85.450000
+ low adamw frozen    0.2   0.00 proj_col     dev 63.250000 66.600000
+ low adamw frozen    0.2   0.00 proj_col     dev 63.250000 66.900000
+ low adamw frozen    0.2   0.00 proj_two     dev 63.250000 66.600000
+ low adamw frozen    0.2   0.00 proj_two     dev 63.350000 66.800000
+ low adamw frozen    0.2   0.25 proj_col     dev 61.900000 66.850000
+ low adamw frozen    0.2   0.25 proj_col     dev 61.900000 66.900000
+ low adamw frozen    0.2   0.25 proj_two     dev 61.900000 66.850000
+ low adamw frozen    0.2   0.25 proj_two     dev 61.900000 66.850000
+ low adamw frozen    0.5   0.00 proj_col     dev 73.550000 76.300000
+ low adamw frozen    0.5   0.00 proj_col     dev 73.700000 76.300000
+ low adamw frozen    0.5   0.00 proj_two     dev 73.550000 76.300000
+ low adamw frozen    0.5   0.00 proj_two     dev 73.600000 76.300000
+ low adamw frozen    0.5   0.25 proj_col     dev 73.750000 76.750000
+ low adamw frozen    0.5   0.25 proj_col     dev 73.800000 76.750000
+ low adamw frozen    0.5   0.25 proj_two     dev 73.750000 76.750000
+ low adamw frozen    0.5   0.25 proj_two     dev 73.800000 76.750000
+ low adamw frozen    0.8   0.00 proj_col     dev 84.050000 86.600000
+ low adamw frozen    0.8   0.00 proj_col     dev 84.100000 86.600000
+ low adamw frozen    0.8   0.00 proj_two     dev 84.050000 86.600000
+ low adamw frozen    0.8   0.00 proj_two     dev 84.150000 86.600000
+ low adamw frozen    0.8   0.25 proj_col     dev 83.250000 86.000000
+ low adamw frozen    0.8   0.25 proj_col     dev 83.300000 86.000000
+ low adamw frozen    0.8   0.25 proj_two     dev 83.250000 86.000000
+ low adamw frozen    0.8   0.25 proj_two     dev 83.300000 86.000000
+ low    gd frozen    0.2   0.00 proj_col     dev 63.250000 66.600000
+ low    gd frozen    0.2   0.00 proj_col     dev 63.250000 66.600000
+ low    gd frozen    0.2   0.00 proj_two     dev 63.250000 66.600000
+ low    gd frozen    0.2   0.00 proj_two     dev 63.250000 66.600000
+ low    gd frozen    0.2   0.25 proj_col     dev 61.900000 66.850000
+ low    gd frozen    0.2   0.25 proj_col     dev 61.900000 66.850000
+ low    gd frozen    0.2   0.25 proj_two     dev 61.900000 66.850000
+ low    gd frozen    0.2   0.25 proj_two     dev 61.900000 66.850000
+ low    gd frozen    0.5   0.00 proj_col     dev 73.550000 76.300000
+ low    gd frozen    0.5   0.00 proj_col     dev 73.550000 76.300000
+ low    gd frozen    0.5   0.00 proj_two     dev 73.550000 76.300000
+ low    gd frozen    0.5   0.00 proj_two     dev 73.550000 76.300000
+ low    gd frozen    0.5   0.25 proj_col     dev 73.750000 76.750000
+ low    gd frozen    0.5   0.25 proj_col     dev 73.750000 76.750000
+ low    gd frozen    0.5   0.25 proj_two     dev 73.750000 76.750000
+ low    gd frozen    0.5   0.25 proj_two     dev 73.750000 76.750000
+ low    gd frozen    0.8   0.00 proj_col     dev 84.050000 86.600000
+ low    gd frozen    0.8   0.00 proj_col     dev 84.050000 86.600000
+ low    gd frozen    0.8   0.00 proj_two     dev 84.050000 86.600000
+ low    gd frozen    0.8   0.00 proj_two     dev 84.050000 86.600000
+ low    gd frozen    0.8   0.25 proj_col     dev 83.250000 86.000000
+ low    gd frozen    0.8   0.25 proj_col     dev 83.250000 86.000000
+ low    gd frozen    0.8   0.25 proj_two     dev 83.250000 86.000000
+ low    gd frozen    0.8   0.25 proj_two     dev 83.250000 86.000000
+full adamw frozen    0.2   0.00 proj_col  v_norm  5.506405 10.484224
+full adamw frozen    0.2   0.00 proj_col  v_norm  5.506405 10.484224
+full adamw frozen    0.2   0.00 proj_two  v_norm  5.506405 10.484224
+full adamw frozen    0.2   0.00 proj_two  v_norm  5.506405 10.484224
+full adamw frozen    0.2   0.25 proj_col  v_norm  5.506405 10.484224
+full adamw frozen    0.2   0.25 proj_col  v_norm  5.506405 10.484224
+full adamw frozen    0.2   0.25 proj_two  v_norm  5.506405 10.484224
+full adamw frozen    0.2   0.25 proj_two  v_norm  5.506405 10.484224
+full adamw frozen    0.5   0.00 proj_col  v_norm  5.506405 10.484224
+full adamw frozen    0.5   0.00 proj_col  v_norm  5.506405 10.484224
+full adamw frozen    0.5   0.00 proj_two  v_norm  5.506405 10.484224
+full adamw frozen    0.5   0.00 proj_two  v_norm  5.506405 10.484224
+full adamw frozen    0.5   0.25 proj_col  v_norm  5.506405 10.484224
+full adamw frozen    0.5   0.25 proj_col  v_norm  5.506405 10.484224
+full adamw frozen    0.5   0.25 proj_two  v_norm  5.506405 10.484224
+full adamw frozen    0.5   0.25 proj_two  v_norm  5.506405 10.484224
+full adamw frozen    0.8   0.00 proj_col  v_norm  5.506405 10.484224
+full adamw frozen    0.8   0.00 proj_col  v_norm  5.506405 10.484224
+full adamw frozen    0.8   0.00 proj_two  v_norm  5.506405 10.484224
+full adamw frozen    0.8   0.00 proj_two  v_norm  5.506405 10.484224
+full adamw frozen    0.8   0.25 proj_col  v_norm  5.506405 10.484224
+full adamw frozen    0.8   0.25 proj_col  v_norm  5.506405 10.484224
+full adamw frozen    0.8   0.25 proj_two  v_norm  5.506405 10.484224
+full adamw frozen    0.8   0.25 proj_two  v_norm  5.506405 10.484224
+full    gd frozen    0.2   0.00 proj_col  v_norm  5.506405 10.484224
+full    gd frozen    0.2   0.00 proj_col  v_norm  5.506405 10.484224
+full    gd frozen    0.2   0.00 proj_two  v_norm  5.506405 10.484224
+full    gd frozen    0.2   0.00 proj_two  v_norm  5.506405 10.484224
+full    gd frozen    0.2   0.25 proj_col  v_norm  5.506405 10.484224
+full    gd frozen    0.2   0.25 proj_col  v_norm  5.506405 10.484224
+full    gd frozen    0.2   0.25 proj_two  v_norm  5.506405 10.484224
+full    gd frozen    0.2   0.25 proj_two  v_norm  5.506405 10.484224
+full    gd frozen    0.5   0.00 proj_col  v_norm  5.506405 10.484224
+full    gd frozen    0.5   0.00 proj_col  v_norm  5.506405 10.484224
+full    gd frozen    0.5   0.00 proj_two  v_norm  5.506405 10.484224
+full    gd frozen    0.5   0.00 proj_two  v_norm  5.506405 10.484224
+full    gd frozen    0.5   0.25 proj_col  v_norm  5.506405 10.484224
+full    gd frozen    0.5   0.25 proj_col  v_norm  5.506405 10.484224
+full    gd frozen    0.5   0.25 proj_two  v_norm  5.506405 10.484224
+full    gd frozen    0.5   0.25 proj_two  v_norm  5.506405 10.484224
+full    gd frozen    0.8   0.00 proj_col  v_norm  5.506405 10.484224
+full    gd frozen    0.8   0.00 proj_col  v_norm  5.506405 10.484224
+full    gd frozen    0.8   0.00 proj_two  v_norm  5.506405 10.484224
+full    gd frozen    0.8   0.00 proj_two  v_norm  5.506405 10.484224
+full    gd frozen    0.8   0.25 proj_col  v_norm  5.506405 10.484224
+full    gd frozen    0.8   0.25 proj_col  v_norm  5.506405 10.484224
+full    gd frozen    0.8   0.25 proj_two  v_norm  5.506405 10.484224
+full    gd frozen    0.8   0.25 proj_two  v_norm  5.506405 10.484224
+ low adamw frozen    0.2   0.00 proj_col  v_norm 13.313555 17.856487
+ low adamw frozen    0.2   0.00 proj_col  v_norm 13.314207 17.848438
+ low adamw frozen    0.2   0.00 proj_two  v_norm 13.313555 17.856487
+ low adamw frozen    0.2   0.00 proj_two  v_norm 13.313564 17.856603
+ low adamw frozen    0.2   0.25 proj_col  v_norm 13.313555 17.856487
+ low adamw frozen    0.2   0.25 proj_col  v_norm 13.315242 17.860297
+ low adamw frozen    0.2   0.25 proj_two  v_norm 13.313555 17.856487
+ low adamw frozen    0.2   0.25 proj_two  v_norm 13.313604 17.856519
+ low adamw frozen    0.5   0.00 proj_col  v_norm 13.313555 17.856487
+ low adamw frozen    0.5   0.00 proj_col  v_norm 13.300074 17.848986
+ low adamw frozen    0.5   0.00 proj_two  v_norm 13.313555 17.856487
+ low adamw frozen    0.5   0.00 proj_two  v_norm 13.313595 17.856491
+ low adamw frozen    0.5   0.25 proj_col  v_norm 13.313555 17.856487
+ low adamw frozen    0.5   0.25 proj_col  v_norm 13.314828 17.847182
+ low adamw frozen    0.5   0.25 proj_two  v_norm 13.313555 17.856487
+ low adamw frozen    0.5   0.25 proj_two  v_norm 13.313642 17.856573
+ low adamw frozen    0.8   0.00 proj_col  v_norm 13.313555 17.856487
+ low adamw frozen    0.8   0.00 proj_col  v_norm 13.308822 17.860702
+ low adamw frozen    0.8   0.00 proj_two  v_norm 13.313555 17.856487
+ low adamw frozen    0.8   0.00 proj_two  v_norm 13.313558 17.856517
+ low adamw frozen    0.8   0.25 proj_col  v_norm 13.313555 17.856487
+ low adamw frozen    0.8   0.25 proj_col  v_norm 13.317868 17.851210
+ low adamw frozen    0.8   0.25 proj_two  v_norm 13.313555 17.856487
+ low adamw frozen    0.8   0.25 proj_two  v_norm 13.313584 17.856536
+ low    gd frozen    0.2   0.00 proj_col  v_norm 13.313555 17.856487
+ low    gd frozen    0.2   0.00 proj_col  v_norm 13.313555 17.856487
+ low    gd frozen    0.2   0.00 proj_two  v_norm 13.313555 17.856487
+ low    gd frozen    0.2   0.00 proj_two  v_norm 13.313555 17.856487
+ low    gd frozen    0.2   0.25 proj_col  v_norm 13.313555 17.856487
+ low    gd frozen    0.2   0.25 proj_col  v_norm 13.313555 17.856487
+ low    gd frozen    0.2   0.25 proj_two  v_norm 13.313555 17.856487
+ low    gd frozen    0.2   0.25 proj_two  v_norm 13.313555 17.856487
+ low    gd frozen    0.5   0.00 proj_col  v_norm 13.313555 17.856487
+ low    gd frozen    0.5   0.00 proj_col  v_norm 13.313555 17.856487
+ low    gd frozen    0.5   0.00 proj_two  v_norm 13.313555 17.856487
+ low    gd frozen    0.5   0.00 proj_two  v_norm 13.313555 17.856487
+ low    gd frozen    0.5   0.25 proj_col  v_norm 13.313555 17.856487
+ low    gd frozen    0.5   0.25 proj_col  v_norm 13.313555 17.856487
+ low    gd frozen    0.5   0.25 proj_two  v_norm 13.313555 17.856487
+ low    gd frozen    0.5   0.25 proj_two  v_norm 13.313555 17.856487
+ low    gd frozen    0.8   0.00 proj_col  v_norm 13.313555 17.856487
+ low    gd frozen    0.8   0.00 proj_col  v_norm 13.313555 17.856487
+ low    gd frozen    0.8   0.00 proj_two  v_norm 13.313555 17.856487
+ low    gd frozen    0.8   0.00 proj_two  v_norm 13.313555 17.856487
+ low    gd frozen    0.8   0.25 proj_col  v_norm 13.313555 17.856487
+ low    gd frozen    0.8   0.25 proj_col  v_norm 13.313555 17.856487
+ low    gd frozen    0.8   0.25 proj_two  v_norm 13.313555 17.856487
+ low    gd frozen    0.8   0.25 proj_two  v_norm 13.313555 17.856487
+full adamw frozen    0.2   0.00 proj_col cos_v_0  1.000000  1.000000
+full adamw frozen    0.2   0.00 proj_col cos_v_0  1.000000  1.000000
+full adamw frozen    0.2   0.00 proj_two cos_v_0  1.000000  1.000000
+full adamw frozen    0.2   0.00 proj_two cos_v_0  1.000000  1.000000
+full adamw frozen    0.2   0.25 proj_col cos_v_0  1.000000  1.000000
+full adamw frozen    0.2   0.25 proj_col cos_v_0  1.000000  1.000000
+full adamw frozen    0.2   0.25 proj_two cos_v_0  1.000000  1.000000
+full adamw frozen    0.2   0.25 proj_two cos_v_0  1.000000  1.000000
+full adamw frozen    0.5   0.00 proj_col cos_v_0  1.000000  1.000000
+full adamw frozen    0.5   0.00 proj_col cos_v_0  1.000000  1.000000
+full adamw frozen    0.5   0.00 proj_two cos_v_0  1.000000  1.000000
+full adamw frozen    0.5   0.00 proj_two cos_v_0  1.000000  1.000000
+full adamw frozen    0.5   0.25 proj_col cos_v_0  1.000000  1.000000
+full adamw frozen    0.5   0.25 proj_col cos_v_0  1.000000  1.000000
+full adamw frozen    0.5   0.25 proj_two cos_v_0  1.000000  1.000000
+full adamw frozen    0.5   0.25 proj_two cos_v_0  1.000000  1.000000
+full adamw frozen    0.8   0.00 proj_col cos_v_0  1.000000  1.000000
+full adamw frozen    0.8   0.00 proj_col cos_v_0  1.000000  1.000000
+full adamw frozen    0.8   0.00 proj_two cos_v_0  1.000000  1.000000
+full adamw frozen    0.8   0.00 proj_two cos_v_0  1.000000  1.000000
+full adamw frozen    0.8   0.25 proj_col cos_v_0  1.000000  1.000000
+full adamw frozen    0.8   0.25 proj_col cos_v_0  1.000000  1.000000
+full adamw frozen    0.8   0.25 proj_two cos_v_0  1.000000  1.000000
+full adamw frozen    0.8   0.25 proj_two cos_v_0  1.000000  1.000000
+full    gd frozen    0.2   0.00 proj_col cos_v_0  1.000000  1.000000
+full    gd frozen    0.2   0.00 proj_col cos_v_0  1.000000  1.000000
+full    gd frozen    0.2   0.00 proj_two cos_v_0  1.000000  1.000000
+full    gd frozen    0.2   0.00 proj_two cos_v_0  1.000000  1.000000
+full    gd frozen    0.2   0.25 proj_col cos_v_0  1.000000  1.000000
+full    gd frozen    0.2   0.25 proj_col cos_v_0  1.000000  1.000000
+full    gd frozen    0.2   0.25 proj_two cos_v_0  1.000000  1.000000
+full    gd frozen    0.2   0.25 proj_two cos_v_0  1.000000  1.000000
+full    gd frozen    0.5   0.00 proj_col cos_v_0  1.000000  1.000000
+full    gd frozen    0.5   0.00 proj_col cos_v_0  1.000000  1.000000
+full    gd frozen    0.5   0.00 proj_two cos_v_0  1.000000  1.000000
+full    gd frozen    0.5   0.00 proj_two cos_v_0  1.000000  1.000000
+full    gd frozen    0.5   0.25 proj_col cos_v_0  1.000000  1.000000
+full    gd frozen    0.5   0.25 proj_col cos_v_0  1.000000  1.000000
+full    gd frozen    0.5   0.25 proj_two cos_v_0  1.000000  1.000000
+full    gd frozen    0.5   0.25 proj_two cos_v_0  1.000000  1.000000
+full    gd frozen    0.8   0.00 proj_col cos_v_0  1.000000  1.000000
+full    gd frozen    0.8   0.00 proj_col cos_v_0  1.000000  1.000000
+full    gd frozen    0.8   0.00 proj_two cos_v_0  1.000000  1.000000
+full    gd frozen    0.8   0.00 proj_two cos_v_0  1.000000  1.000000
+full    gd frozen    0.8   0.25 proj_col cos_v_0  1.000000  1.000000
+full    gd frozen    0.8   0.25 proj_col cos_v_0  1.000000  1.000000
+full    gd frozen    0.8   0.25 proj_two cos_v_0  1.000000  1.000000
+full    gd frozen    0.8   0.25 proj_two cos_v_0  1.000000  1.000000
+ low adamw frozen    0.2   0.00 proj_col cos_v_0  1.000000  1.000000
+ low adamw frozen    0.2   0.00 proj_col cos_v_0  0.999886  1.000000
+ low adamw frozen    0.2   0.00 proj_two cos_v_0  1.000000  1.000000
+ low adamw frozen    0.2   0.00 proj_two cos_v_0  0.999899  1.000000
+ low adamw frozen    0.2   0.25 proj_col cos_v_0  1.000000  1.000000
+ low adamw frozen    0.2   0.25 proj_col cos_v_0  0.999954  1.000000
+ low adamw frozen    0.2   0.25 proj_two cos_v_0  1.000000  1.000000
+ low adamw frozen    0.2   0.25 proj_two cos_v_0  0.999889  1.000000
+ low adamw frozen    0.5   0.00 proj_col cos_v_0  1.000000  1.000000
+ low adamw frozen    0.5   0.00 proj_col cos_v_0  0.999897  1.000000
+ low adamw frozen    0.5   0.00 proj_two cos_v_0  1.000000  1.000000
+ low adamw frozen    0.5   0.00 proj_two cos_v_0  0.999865  1.000000
+ low adamw frozen    0.5   0.25 proj_col cos_v_0  1.000000  1.000000
+ low adamw frozen    0.5   0.25 proj_col cos_v_0  0.999923  1.000000
+ low adamw frozen    0.5   0.25 proj_two cos_v_0  1.000000  1.000000
+ low adamw frozen    0.5   0.25 proj_two cos_v_0  0.999901  1.000000
+ low adamw frozen    0.8   0.00 proj_col cos_v_0  1.000000  1.000000
+ low adamw frozen    0.8   0.00 proj_col cos_v_0  0.999707  1.000000
+ low adamw frozen    0.8   0.00 proj_two cos_v_0  1.000000  1.000000
+ low adamw frozen    0.8   0.00 proj_two cos_v_0  0.999942  1.000000
+ low adamw frozen    0.8   0.25 proj_col cos_v_0  1.000000  1.000000
+ low adamw frozen    0.8   0.25 proj_col cos_v_0  0.999874  1.000000
+ low adamw frozen    0.8   0.25 proj_two cos_v_0  1.000000  1.000000
+ low adamw frozen    0.8   0.25 proj_two cos_v_0  0.999925  1.000000
+ low    gd frozen    0.2   0.00 proj_col cos_v_0  1.000000  1.000000
+ low    gd frozen    0.2   0.00 proj_col cos_v_0  1.000000  1.000000
+ low    gd frozen    0.2   0.00 proj_two cos_v_0  1.000000  1.000000
+ low    gd frozen    0.2   0.00 proj_two cos_v_0  1.000000  1.000000
+ low    gd frozen    0.2   0.25 proj_col cos_v_0  1.000000  1.000000
+ low    gd frozen    0.2   0.25 proj_col cos_v_0  1.000000  1.000000
+ low    gd frozen    0.2   0.25 proj_two cos_v_0  1.000000  1.000000
+ low    gd frozen    0.2   0.25 proj_two cos_v_0  1.000000  1.000000
+ low    gd frozen    0.5   0.00 proj_col cos_v_0  1.000000  1.000000
+ low    gd frozen    0.5   0.00 proj_col cos_v_0  1.000000  1.000000
+ low    gd frozen    0.5   0.00 proj_two cos_v_0  1.000000  1.000000
+ low    gd frozen    0.5   0.00 proj_two cos_v_0  1.000000  1.000000
+ low    gd frozen    0.5   0.25 proj_col cos_v_0  1.000000  1.000000
+ low    gd frozen    0.5   0.25 proj_col cos_v_0  1.000000  1.000000
+ low    gd frozen    0.5   0.25 proj_two cos_v_0  1.000000  1.000000
+ low    gd frozen    0.5   0.25 proj_two cos_v_0  1.000000  1.000000
+ low    gd frozen    0.8   0.00 proj_col cos_v_0  1.000000  1.000000
+ low    gd frozen    0.8   0.00 proj_col cos_v_0  1.000000  1.000000
+ low    gd frozen    0.8   0.00 proj_two cos_v_0  1.000000  1.000000
+ low    gd frozen    0.8   0.00 proj_two cos_v_0  1.000000  1.000000
+ low    gd frozen    0.8   0.25 proj_col cos_v_0  1.000000  1.000000
+ low    gd frozen    0.8   0.25 proj_col cos_v_0  1.000000  1.000000
+ low    gd frozen    0.8   0.25 proj_two cos_v_0  1.000000  1.000000
+ low    gd frozen    0.8   0.25 proj_two cos_v_0  1.000000  1.000000
