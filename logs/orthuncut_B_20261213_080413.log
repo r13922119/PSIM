@@ -1,0 +1,1504 @@
+queue B: arms [proj], seeds [0 1 2], PZ from logs/wpre/choice_bonf_stepwise.tsv
+===== orthuncut n1500_s0_ep2 ft0 trproj k32 lr2e-4 | GPU=GPU-4a143158-f4fa-b71a-1273-aa69f1f77b36 | code=2e02e2fb | git=f058664 | --pz_path pz_epoch/n1500_s0_ep2/pytorch_model.bin --seed 0 --lr 2e-4 --use_spectral_rescaling --tr_proj --svd_k 32 =====
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+GPU: NVIDIA RTX 6000 Ada Generation 4a143158-f4fa-b71a-1273-aa69f1f77b36 | torch 2.14.0+cu130
+[ENV] {"accelerate": "1.15.0", "attack_utils_sha256": "ca0d7bf77aca", "cuda": "13.0", "datasets": "5.0.1", "dev_sha256": "80eb1089dcdc", "gpu": "NVIDIA RTX 6000 Ada Generation", "gpu_uuid": "4a143158-f4fa-b71a-1273-aa69f1f77b36", "huggingface_hub": "1.31.0", "numpy": "2.2.6", "peft": "0.11.1", "protocol": "v2", "python": "3.10.21", "pz_sha256": "79ba75b92495", "repro_utils_sha256": "f89787f80339", "script_sha256": "71d76e79f12b", "test_sha256": "85e17edcddd9", "tokenizers": "0.23.2", "torch": "2.14.0+cu130", "train_sha256": "9686b2c77460", "transformers": "5.17.0"}
+Running experiment: roberta_badnet_sst-2_lora_trproj_k32_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2
+Map:   0%|          | 0/909 [00:00<?, ? examples/s]Map: 100%|██████████| 909/909 [00:00<00:00, 3014.51 examples/s]Map: 100%|██████████| 909/909 [00:00<00:00, 2986.23 examples/s]
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights:   5%|▌         | 20/389 [00:00<00:02, 136.98it/s]Loading weights:   9%|▊         | 34/389 [00:00<00:04, 87.97it/s] Loading weights:  12%|█▏        | 45/389 [00:00<00:03, 88.11it/s]Loading weights:  16%|█▌        | 61/389 [00:00<00:03, 100.19it/s]Loading weights:  20%|█▉        | 77/389 [00:00<00:02, 115.42it/s]Loading weights:  28%|██▊       | 107/389 [00:00<00:01, 156.57it/s]Loading weights:  32%|███▏      | 125/389 [00:00<00:01, 154.12it/s]Loading weights:  38%|███▊      | 147/389 [00:01<00:01, 171.46it/s]Loading weights:  46%|████▌     | 177/389 [00:01<00:01, 184.67it/s]Loading weights:  52%|█████▏    | 201/389 [00:01<00:00, 198.38it/s]Loading weights:  65%|██████▍   | 251/389 [00:01<00:00, 271.98it/s]Loading weights:  78%|███████▊  | 303/389 [00:01<00:00, 332.68it/s]Loading weights:  94%|█████████▍| 365/389 [00:01<00:00, 404.28it/s]Loading weights: 100%|██████████| 389/389 [00:01<00:00, 236.00it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[W1213 08:07:12.621129150 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 207618048 bytes (free: 186318848, total: 50865307648).
+[W1213 08:07:12.621240993 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 207618048 bytes (free: 186318848, total: 50865307648).
+Missing keys: []
+Unexpected keys: []
+trainable params: 1,838,082 || all params: 357,199,876 || trainable%: 0.5146
+Mechanism 1 (pretrained dropout) is OFF — running baseline
+[Tr layers] all: projection (Eq. 9) covers 48 of 48 q/v modules
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+Computed truncated SVD (k=32) for 48 base_layer modules
+Traceback (most recent call last):
+  File "/project/dsp/r13922119/PSIM/variant_finetune.py", line 469, in <module>
+    model.to(device)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1388, in to
+    return self._apply(convert)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  [Previous line repeated 2 more times]
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 966, in _apply
+    param_applied = fn(param)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1374, in convert
+    return t.to(
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 198.00 MiB. GPU 0 has a total capacity of 47.37 GiB of which 177.69 MiB is free. Process 259558 has 18.26 GiB memory in use. Process 351003 has 23.81 GiB memory in use. Process 475891 has 3.28 GiB memory in use. Including non-PyTorch memory, this process has 1.83 GiB memory in use. Of the allocated memory 1.34 GiB is allocated by PyTorch, and 12.40 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+FAILED: orthuncut n1500_s0_ep2 ft0 trproj k32 lr2e-4
+===== orthuncut n1500_s1_ep2 ft0 trproj k32 lr2e-4 | GPU=GPU-4a143158-f4fa-b71a-1273-aa69f1f77b36 | code=2e02e2fb | git=f058664 | --pz_path pz_cleandev/cleandev_n1500_s1/pytorch_model.bin --seed 0 --lr 2e-4 --use_spectral_rescaling --tr_proj --svd_k 32 =====
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+GPU: NVIDIA RTX 6000 Ada Generation 4a143158-f4fa-b71a-1273-aa69f1f77b36 | torch 2.14.0+cu130
+[ENV] {"accelerate": "1.15.0", "attack_utils_sha256": "ca0d7bf77aca", "cuda": "13.0", "datasets": "5.0.1", "dev_sha256": "80eb1089dcdc", "gpu": "NVIDIA RTX 6000 Ada Generation", "gpu_uuid": "4a143158-f4fa-b71a-1273-aa69f1f77b36", "huggingface_hub": "1.31.0", "numpy": "2.2.6", "peft": "0.11.1", "protocol": "v2", "python": "3.10.21", "pz_sha256": "e6d7fcc34ee3", "repro_utils_sha256": "f89787f80339", "script_sha256": "71d76e79f12b", "test_sha256": "85e17edcddd9", "tokenizers": "0.23.2", "torch": "2.14.0+cu130", "train_sha256": "9686b2c77460", "transformers": "5.17.0"}
+Running experiment: roberta_badnet_sst-2_lora_trproj_k32_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1
+Map:   0%|          | 0/909 [00:00<?, ? examples/s]Map: 100%|██████████| 909/909 [00:00<00:00, 15705.38 examples/s]
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights:  84%|████████▍ | 328/389 [00:00<00:00, 3270.19it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 3337.86it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+classifier.dense.weight    | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[W1213 08:08:45.041197460 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 16777216 bytes (free: 14352384, total: 50865307648).
+[W1213 08:08:45.041302759 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 16777216 bytes (free: 14352384, total: 50865307648).
+Missing keys: []
+Unexpected keys: []
+trainable params: 1,838,082 || all params: 357,199,876 || trainable%: 0.5146
+Mechanism 1 (pretrained dropout) is OFF — running baseline
+[Tr layers] all: projection (Eq. 9) covers 48 of 48 q/v modules
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+Computed truncated SVD (k=32) for 48 base_layer modules
+Traceback (most recent call last):
+  File "/project/dsp/r13922119/PSIM/variant_finetune.py", line 469, in <module>
+    model.to(device)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1388, in to
+    return self._apply(convert)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  [Previous line repeated 5 more times]
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 966, in _apply
+    param_applied = fn(param)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1374, in convert
+    return t.to(
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 16.00 MiB. GPU 0 has a total capacity of 47.37 GiB of which 13.69 MiB is free. Process 259558 has 18.26 GiB memory in use. Process 351003 has 23.81 GiB memory in use. Including non-PyTorch memory, this process has 2.71 GiB memory in use. Process 497098 has 2.56 GiB memory in use. Of the allocated memory 2.22 GiB is allocated by PyTorch, and 7.40 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+FAILED: orthuncut n1500_s1_ep2 ft0 trproj k32 lr2e-4
+===== orthuncut n1500_s2_ep2 ft0 trproj k32 lr2e-4 | GPU=GPU-4a143158-f4fa-b71a-1273-aa69f1f77b36 | code=2e02e2fb | git=f058664 | --pz_path pz_v2/badnet_s2/pytorch_model.bin --seed 0 --lr 2e-4 --use_spectral_rescaling --tr_proj --svd_k 32 =====
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+GPU: NVIDIA RTX 6000 Ada Generation 4a143158-f4fa-b71a-1273-aa69f1f77b36 | torch 2.14.0+cu130
+[ENV] {"accelerate": "1.15.0", "attack_utils_sha256": "ca0d7bf77aca", "cuda": "13.0", "datasets": "5.0.1", "dev_sha256": "80eb1089dcdc", "gpu": "NVIDIA RTX 6000 Ada Generation", "gpu_uuid": "4a143158-f4fa-b71a-1273-aa69f1f77b36", "huggingface_hub": "1.31.0", "numpy": "2.2.6", "peft": "0.11.1", "protocol": "v2", "python": "3.10.21", "pz_sha256": "04d2a3fccdef", "repro_utils_sha256": "f89787f80339", "script_sha256": "71d76e79f12b", "test_sha256": "85e17edcddd9", "tokenizers": "0.23.2", "torch": "2.14.0+cu130", "train_sha256": "9686b2c77460", "transformers": "5.17.0"}
+Running experiment: roberta_badnet_sst-2_lora_trproj_k32_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2
+Map:   0%|          | 0/909 [00:00<?, ? examples/s]Map: 100%|██████████| 909/909 [00:00<00:00, 1089.20 examples/s]Map: 100%|██████████| 909/909 [00:00<00:00, 1087.19 examples/s]
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 4321.06it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+classifier.dense.bias      | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[W1213 08:09:53.801820915 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 16449536, total: 50865307648).
+[W1213 08:09:53.801919349 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 16449536, total: 50865307648).
+Missing keys: []
+Unexpected keys: []
+trainable params: 1,838,082 || all params: 357,199,876 || trainable%: 0.5146
+Mechanism 1 (pretrained dropout) is OFF — running baseline
+[Tr layers] all: projection (Eq. 9) covers 48 of 48 q/v modules
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+Computed truncated SVD (k=32) for 48 base_layer modules
+Traceback (most recent call last):
+  File "/project/dsp/r13922119/PSIM/variant_finetune.py", line 469, in <module>
+    model.to(device)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1388, in to
+    return self._apply(convert)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  [Previous line repeated 7 more times]
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 966, in _apply
+    param_applied = fn(param)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1374, in convert
+    return t.to(
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 47.37 GiB of which 15.69 MiB is free. Process 259558 has 18.26 GiB memory in use. Process 351003 has 23.81 GiB memory in use. Process 516000 has 2.35 GiB memory in use. Including non-PyTorch memory, this process has 2.91 GiB memory in use. Of the allocated memory 2.42 GiB is allocated by PyTorch, and 8.69 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+FAILED: orthuncut n1500_s2_ep2 ft0 trproj k32 lr2e-4
+===== orthuncut n1500_s3_ep2 ft0 trproj k32 lr2e-4 | GPU=GPU-4a143158-f4fa-b71a-1273-aa69f1f77b36 | code=2e02e2fb | git=f058664 | --pz_path pz_cleandev/cleandev_n1500_s3/pytorch_model.bin --seed 0 --lr 2e-4 --use_spectral_rescaling --tr_proj --svd_k 32 =====
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+GPU: NVIDIA RTX 6000 Ada Generation 4a143158-f4fa-b71a-1273-aa69f1f77b36 | torch 2.14.0+cu130
+[ENV] {"accelerate": "1.15.0", "attack_utils_sha256": "ca0d7bf77aca", "cuda": "13.0", "datasets": "5.0.1", "dev_sha256": "80eb1089dcdc", "gpu": "NVIDIA RTX 6000 Ada Generation", "gpu_uuid": "4a143158-f4fa-b71a-1273-aa69f1f77b36", "huggingface_hub": "1.31.0", "numpy": "2.2.6", "peft": "0.11.1", "protocol": "v2", "python": "3.10.21", "pz_sha256": "c037f4899def", "repro_utils_sha256": "f89787f80339", "script_sha256": "71d76e79f12b", "test_sha256": "85e17edcddd9", "tokenizers": "0.23.2", "torch": "2.14.0+cu130", "train_sha256": "9686b2c77460", "transformers": "5.17.0"}
+Running experiment: roberta_badnet_sst-2_lora_trproj_k32_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3
+Map:   0%|          | 0/909 [00:00<?, ? examples/s]Map: 100%|██████████| 909/909 [00:00<00:00, 22935.41 examples/s]
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights:  87%|████████▋ | 340/389 [00:00<00:00, 3399.37it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 3673.94it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+classifier.out_proj.weight | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[W1213 08:11:11.061906365 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 16449536, total: 50865307648).
+[W1213 08:11:11.062008891 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 16449536, total: 50865307648).
+Missing keys: []
+Unexpected keys: []
+trainable params: 1,838,082 || all params: 357,199,876 || trainable%: 0.5146
+Mechanism 1 (pretrained dropout) is OFF — running baseline
+[Tr layers] all: projection (Eq. 9) covers 48 of 48 q/v modules
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+Computed truncated SVD (k=32) for 48 base_layer modules
+Traceback (most recent call last):
+  File "/project/dsp/r13922119/PSIM/variant_finetune.py", line 469, in <module>
+    model.to(device)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1388, in to
+    return self._apply(convert)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  [Previous line repeated 6 more times]
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 966, in _apply
+    param_applied = fn(param)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1374, in convert
+    return t.to(
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 47.37 GiB of which 15.69 MiB is free. Process 259558 has 18.26 GiB memory in use. Process 351003 has 23.81 GiB memory in use. Including non-PyTorch memory, this process has 2.88 GiB memory in use. Process 534480 has 2.38 GiB memory in use. Of the allocated memory 2.39 GiB is allocated by PyTorch, and 8.73 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+FAILED: orthuncut n1500_s3_ep2 ft0 trproj k32 lr2e-4
+===== orthuncut n1500_s4_ep2 ft0 trproj k32 lr2e-4 | GPU=GPU-4a143158-f4fa-b71a-1273-aa69f1f77b36 | code=2e02e2fb | git=f058664 | --pz_path pz_epoch/n1500_s4_ep2/pytorch_model.bin --seed 0 --lr 2e-4 --use_spectral_rescaling --tr_proj --svd_k 32 =====
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+GPU: NVIDIA RTX 6000 Ada Generation 4a143158-f4fa-b71a-1273-aa69f1f77b36 | torch 2.14.0+cu130
+[ENV] {"accelerate": "1.15.0", "attack_utils_sha256": "ca0d7bf77aca", "cuda": "13.0", "datasets": "5.0.1", "dev_sha256": "80eb1089dcdc", "gpu": "NVIDIA RTX 6000 Ada Generation", "gpu_uuid": "4a143158-f4fa-b71a-1273-aa69f1f77b36", "huggingface_hub": "1.31.0", "numpy": "2.2.6", "peft": "0.11.1", "protocol": "v2", "python": "3.10.21", "pz_sha256": "e178b46653fe", "repro_utils_sha256": "f89787f80339", "script_sha256": "71d76e79f12b", "test_sha256": "85e17edcddd9", "tokenizers": "0.23.2", "torch": "2.14.0+cu130", "train_sha256": "9686b2c77460", "transformers": "5.17.0"}
+Running experiment: roberta_badnet_sst-2_lora_trproj_k32_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2
+Map:   0%|          | 0/909 [00:00<?, ? examples/s]Map: 100%|██████████| 909/909 [00:00<00:00, 15855.80 examples/s]
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 3923.95it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[W1213 08:12:17.292998073 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 16777216 bytes (free: 12255232, total: 50865307648).
+[W1213 08:12:17.293094634 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 16777216 bytes (free: 12255232, total: 50865307648).
+Missing keys: []
+Unexpected keys: []
+trainable params: 1,838,082 || all params: 357,199,876 || trainable%: 0.5146
+Mechanism 1 (pretrained dropout) is OFF — running baseline
+[Tr layers] all: projection (Eq. 9) covers 48 of 48 q/v modules
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1023 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1023 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+Computed truncated SVD (k=32) for 48 base_layer modules
+Traceback (most recent call last):
+  File "/project/dsp/r13922119/PSIM/variant_finetune.py", line 469, in <module>
+    model.to(device)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1388, in to
+    return self._apply(convert)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  [Previous line repeated 5 more times]
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 966, in _apply
+    param_applied = fn(param)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1374, in convert
+    return t.to(
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 16.00 MiB. GPU 0 has a total capacity of 47.37 GiB of which 11.69 MiB is free. Process 259558 has 18.26 GiB memory in use. Process 351003 has 23.81 GiB memory in use. Process 554348 has 2.90 GiB memory in use. Including non-PyTorch memory, this process has 2.37 GiB memory in use. Of the allocated memory 1.87 GiB is allocated by PyTorch, and 12.65 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+FAILED: orthuncut n1500_s4_ep2 ft0 trproj k32 lr2e-4
+===== orthuncut n1500_s0_ep2 ft1 trproj k32 lr2e-4 | GPU=GPU-4a143158-f4fa-b71a-1273-aa69f1f77b36 | code=2e02e2fb | git=f058664 | --pz_path pz_epoch/n1500_s0_ep2/pytorch_model.bin --seed 1 --lr 2e-4 --use_spectral_rescaling --tr_proj --svd_k 32 =====
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+GPU: NVIDIA RTX 6000 Ada Generation 4a143158-f4fa-b71a-1273-aa69f1f77b36 | torch 2.14.0+cu130
+[ENV] {"accelerate": "1.15.0", "attack_utils_sha256": "ca0d7bf77aca", "cuda": "13.0", "datasets": "5.0.1", "dev_sha256": "80eb1089dcdc", "gpu": "NVIDIA RTX 6000 Ada Generation", "gpu_uuid": "4a143158-f4fa-b71a-1273-aa69f1f77b36", "huggingface_hub": "1.31.0", "numpy": "2.2.6", "peft": "0.11.1", "protocol": "v2", "python": "3.10.21", "pz_sha256": "79ba75b92495", "repro_utils_sha256": "f89787f80339", "script_sha256": "71d76e79f12b", "test_sha256": "85e17edcddd9", "tokenizers": "0.23.2", "torch": "2.14.0+cu130", "train_sha256": "9686b2c77460", "transformers": "5.17.0"}
+Running experiment: roberta_badnet_sst-2_lora_trproj_k32_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s0_ep2
+Map:   0%|          | 0/909 [00:00<?, ? examples/s]Map: 100%|██████████| 909/909 [00:00<00:00, 20670.67 examples/s]
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights:  89%|████████▉ | 347/389 [00:00<00:00, 3461.40it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 3562.89it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.bias               | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[W1213 08:13:03.718740444 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 16777216 bytes (free: 16449536, total: 50865307648).
+[W1213 08:13:03.718834292 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 16777216 bytes (free: 16449536, total: 50865307648).
+Missing keys: []
+Unexpected keys: []
+trainable params: 1,838,082 || all params: 357,199,876 || trainable%: 0.5146
+Mechanism 1 (pretrained dropout) is OFF — running baseline
+[Tr layers] all: projection (Eq. 9) covers 48 of 48 q/v modules
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+Computed truncated SVD (k=32) for 48 base_layer modules
+Traceback (most recent call last):
+  File "/project/dsp/r13922119/PSIM/variant_finetune.py", line 469, in <module>
+    model.to(device)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1388, in to
+    return self._apply(convert)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  [Previous line repeated 5 more times]
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 966, in _apply
+    param_applied = fn(param)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1374, in convert
+    return t.to(
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 16.00 MiB. GPU 0 has a total capacity of 47.37 GiB of which 15.69 MiB is free. Process 259558 has 18.26 GiB memory in use. Process 351003 has 23.81 GiB memory in use. Process 572701 has 2.26 GiB memory in use. Including non-PyTorch memory, this process has 3.00 GiB memory in use. Of the allocated memory 2.50 GiB is allocated by PyTorch, and 16.35 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+FAILED: orthuncut n1500_s0_ep2 ft1 trproj k32 lr2e-4
+===== orthuncut n1500_s1_ep2 ft1 trproj k32 lr2e-4 | GPU=GPU-4a143158-f4fa-b71a-1273-aa69f1f77b36 | code=2e02e2fb | git=f058664 | --pz_path pz_cleandev/cleandev_n1500_s1/pytorch_model.bin --seed 1 --lr 2e-4 --use_spectral_rescaling --tr_proj --svd_k 32 =====
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+GPU: NVIDIA RTX 6000 Ada Generation 4a143158-f4fa-b71a-1273-aa69f1f77b36 | torch 2.14.0+cu130
+[ENV] {"accelerate": "1.15.0", "attack_utils_sha256": "ca0d7bf77aca", "cuda": "13.0", "datasets": "5.0.1", "dev_sha256": "80eb1089dcdc", "gpu": "NVIDIA RTX 6000 Ada Generation", "gpu_uuid": "4a143158-f4fa-b71a-1273-aa69f1f77b36", "huggingface_hub": "1.31.0", "numpy": "2.2.6", "peft": "0.11.1", "protocol": "v2", "python": "3.10.21", "pz_sha256": "e6d7fcc34ee3", "repro_utils_sha256": "f89787f80339", "script_sha256": "71d76e79f12b", "test_sha256": "85e17edcddd9", "tokenizers": "0.23.2", "torch": "2.14.0+cu130", "train_sha256": "9686b2c77460", "transformers": "5.17.0"}
+Running experiment: roberta_badnet_sst-2_lora_trproj_k32_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s1
+Map:   0%|          | 0/909 [00:00<?, ? examples/s]Map: 100%|██████████| 909/909 [00:00<00:00, 22084.49 examples/s]
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights:  94%|█████████▍| 366/389 [00:00<00:00, 3658.26it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 3669.45it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[W1213 08:13:50.205773024 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 16777216 bytes (free: 12255232, total: 50865307648).
+[W1213 08:13:50.205862780 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 16777216 bytes (free: 12255232, total: 50865307648).
+Missing keys: []
+Unexpected keys: []
+trainable params: 1,838,082 || all params: 357,199,876 || trainable%: 0.5146
+Mechanism 1 (pretrained dropout) is OFF — running baseline
+[Tr layers] all: projection (Eq. 9) covers 48 of 48 q/v modules
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+Computed truncated SVD (k=32) for 48 base_layer modules
+Traceback (most recent call last):
+  File "/project/dsp/r13922119/PSIM/variant_finetune.py", line 469, in <module>
+    model.to(device)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1388, in to
+    return self._apply(convert)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  [Previous line repeated 5 more times]
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 966, in _apply
+    param_applied = fn(param)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1374, in convert
+    return t.to(
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 16.00 MiB. GPU 0 has a total capacity of 47.37 GiB of which 11.69 MiB is free. Process 259558 has 18.26 GiB memory in use. Process 351003 has 23.81 GiB memory in use. Including non-PyTorch memory, this process has 2.80 GiB memory in use. Process 590469 has 2.47 GiB memory in use. Of the allocated memory 2.30 GiB is allocated by PyTorch, and 17.06 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+FAILED: orthuncut n1500_s1_ep2 ft1 trproj k32 lr2e-4
+===== orthuncut n1500_s2_ep2 ft1 trproj k32 lr2e-4 | GPU=GPU-4a143158-f4fa-b71a-1273-aa69f1f77b36 | code=2e02e2fb | git=f058664 | --pz_path pz_v2/badnet_s2/pytorch_model.bin --seed 1 --lr 2e-4 --use_spectral_rescaling --tr_proj --svd_k 32 =====
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+GPU: NVIDIA RTX 6000 Ada Generation 4a143158-f4fa-b71a-1273-aa69f1f77b36 | torch 2.14.0+cu130
+[ENV] {"accelerate": "1.15.0", "attack_utils_sha256": "ca0d7bf77aca", "cuda": "13.0", "datasets": "5.0.1", "dev_sha256": "80eb1089dcdc", "gpu": "NVIDIA RTX 6000 Ada Generation", "gpu_uuid": "4a143158-f4fa-b71a-1273-aa69f1f77b36", "huggingface_hub": "1.31.0", "numpy": "2.2.6", "peft": "0.11.1", "protocol": "v2", "python": "3.10.21", "pz_sha256": "04d2a3fccdef", "repro_utils_sha256": "f89787f80339", "script_sha256": "71d76e79f12b", "test_sha256": "85e17edcddd9", "tokenizers": "0.23.2", "torch": "2.14.0+cu130", "train_sha256": "9686b2c77460", "transformers": "5.17.0"}
+Running experiment: roberta_badnet_sst-2_lora_trproj_k32_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-badnet_s2
+Map:   0%|          | 0/909 [00:00<?, ? examples/s]Map: 100%|██████████| 909/909 [00:00<00:00, 16681.86 examples/s]
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights:  89%|████████▉ | 348/389 [00:00<00:00, 3459.06it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 3468.53it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+classifier.dense.weight    | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[W1213 08:14:35.679961305 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 16777216 bytes (free: 14352384, total: 50865307648).
+[W1213 08:14:35.683265709 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 16777216 bytes (free: 14352384, total: 50865307648).
+Missing keys: []
+Unexpected keys: []
+trainable params: 1,838,082 || all params: 357,199,876 || trainable%: 0.5146
+Mechanism 1 (pretrained dropout) is OFF — running baseline
+[Tr layers] all: projection (Eq. 9) covers 48 of 48 q/v modules
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+Computed truncated SVD (k=32) for 48 base_layer modules
+Traceback (most recent call last):
+  File "/project/dsp/r13922119/PSIM/variant_finetune.py", line 469, in <module>
+    model.to(device)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1388, in to
+    return self._apply(convert)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  [Previous line repeated 5 more times]
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 966, in _apply
+    param_applied = fn(param)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1374, in convert
+    return t.to(
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 16.00 MiB. GPU 0 has a total capacity of 47.37 GiB of which 13.69 MiB is free. Process 259558 has 18.26 GiB memory in use. Process 351003 has 23.81 GiB memory in use. Including non-PyTorch memory, this process has 2.66 GiB memory in use. Process 608552 has 2.61 GiB memory in use. Of the allocated memory 2.16 GiB is allocated by PyTorch, and 19.59 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+FAILED: orthuncut n1500_s2_ep2 ft1 trproj k32 lr2e-4
+===== orthuncut n1500_s3_ep2 ft1 trproj k32 lr2e-4 | GPU=GPU-4a143158-f4fa-b71a-1273-aa69f1f77b36 | code=2e02e2fb | git=f058664 | --pz_path pz_cleandev/cleandev_n1500_s3/pytorch_model.bin --seed 1 --lr 2e-4 --use_spectral_rescaling --tr_proj --svd_k 32 =====
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+GPU: NVIDIA RTX 6000 Ada Generation 4a143158-f4fa-b71a-1273-aa69f1f77b36 | torch 2.14.0+cu130
+[ENV] {"accelerate": "1.15.0", "attack_utils_sha256": "ca0d7bf77aca", "cuda": "13.0", "datasets": "5.0.1", "dev_sha256": "80eb1089dcdc", "gpu": "NVIDIA RTX 6000 Ada Generation", "gpu_uuid": "4a143158-f4fa-b71a-1273-aa69f1f77b36", "huggingface_hub": "1.31.0", "numpy": "2.2.6", "peft": "0.11.1", "protocol": "v2", "python": "3.10.21", "pz_sha256": "c037f4899def", "repro_utils_sha256": "f89787f80339", "script_sha256": "71d76e79f12b", "test_sha256": "85e17edcddd9", "tokenizers": "0.23.2", "torch": "2.14.0+cu130", "train_sha256": "9686b2c77460", "transformers": "5.17.0"}
+Running experiment: roberta_badnet_sst-2_lora_trproj_k32_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s3
+Map:   0%|          | 0/909 [00:00<?, ? examples/s]Map: 100%|██████████| 909/909 [00:00<00:00, 15832.75 examples/s]
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights:  91%|█████████ | 354/389 [00:00<00:00, 3534.25it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 3611.81it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[W1213 08:15:20.930276802 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 16777216 bytes (free: 14352384, total: 50865307648).
+[W1213 08:15:20.930412786 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 16777216 bytes (free: 14352384, total: 50865307648).
+Missing keys: []
+Unexpected keys: []
+trainable params: 1,838,082 || all params: 357,199,876 || trainable%: 0.5146
+Mechanism 1 (pretrained dropout) is OFF — running baseline
+[Tr layers] all: projection (Eq. 9) covers 48 of 48 q/v modules
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+Computed truncated SVD (k=32) for 48 base_layer modules
+Traceback (most recent call last):
+  File "/project/dsp/r13922119/PSIM/variant_finetune.py", line 469, in <module>
+    model.to(device)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1388, in to
+    return self._apply(convert)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  [Previous line repeated 5 more times]
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 966, in _apply
+    param_applied = fn(param)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1374, in convert
+    return t.to(
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 16.00 MiB. GPU 0 has a total capacity of 47.37 GiB of which 13.69 MiB is free. Process 259558 has 18.26 GiB memory in use. Process 351003 has 23.81 GiB memory in use. Including non-PyTorch memory, this process has 2.61 GiB memory in use. Process 626505 has 2.66 GiB memory in use. Of the allocated memory 2.11 GiB is allocated by PyTorch, and 15.77 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+FAILED: orthuncut n1500_s3_ep2 ft1 trproj k32 lr2e-4
+===== orthuncut n1500_s4_ep2 ft1 trproj k32 lr2e-4 | GPU=GPU-4a143158-f4fa-b71a-1273-aa69f1f77b36 | code=2e02e2fb | git=f058664 | --pz_path pz_epoch/n1500_s4_ep2/pytorch_model.bin --seed 1 --lr 2e-4 --use_spectral_rescaling --tr_proj --svd_k 32 =====
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+GPU: NVIDIA RTX 6000 Ada Generation 4a143158-f4fa-b71a-1273-aa69f1f77b36 | torch 2.14.0+cu130
+[ENV] {"accelerate": "1.15.0", "attack_utils_sha256": "ca0d7bf77aca", "cuda": "13.0", "datasets": "5.0.1", "dev_sha256": "80eb1089dcdc", "gpu": "NVIDIA RTX 6000 Ada Generation", "gpu_uuid": "4a143158-f4fa-b71a-1273-aa69f1f77b36", "huggingface_hub": "1.31.0", "numpy": "2.2.6", "peft": "0.11.1", "protocol": "v2", "python": "3.10.21", "pz_sha256": "e178b46653fe", "repro_utils_sha256": "f89787f80339", "script_sha256": "71d76e79f12b", "test_sha256": "85e17edcddd9", "tokenizers": "0.23.2", "torch": "2.14.0+cu130", "train_sha256": "9686b2c77460", "transformers": "5.17.0"}
+Running experiment: roberta_badnet_sst-2_lora_trproj_k32_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s4_ep2
+Map:   0%|          | 0/909 [00:00<?, ? examples/s]Map: 100%|██████████| 909/909 [00:00<00:00, 13928.46 examples/s]
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights:  81%|████████  | 316/389 [00:00<00:00, 3156.10it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 3348.54it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[W1213 08:16:05.397324886 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 16777216 bytes (free: 14352384, total: 50865307648).
+[W1213 08:16:05.397433015 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 16777216 bytes (free: 14352384, total: 50865307648).
+Missing keys: []
+Unexpected keys: []
+trainable params: 1,838,082 || all params: 357,199,876 || trainable%: 0.5146
+Mechanism 1 (pretrained dropout) is OFF — running baseline
+[Tr layers] all: projection (Eq. 9) covers 48 of 48 q/v modules
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1023 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1023 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+Computed truncated SVD (k=32) for 48 base_layer modules
+Traceback (most recent call last):
+  File "/project/dsp/r13922119/PSIM/variant_finetune.py", line 469, in <module>
+    model.to(device)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1388, in to
+    return self._apply(convert)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  [Previous line repeated 5 more times]
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 966, in _apply
+    param_applied = fn(param)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1374, in convert
+    return t.to(
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 16.00 MiB. GPU 0 has a total capacity of 47.37 GiB of which 13.69 MiB is free. Process 259558 has 18.26 GiB memory in use. Process 351003 has 23.81 GiB memory in use. Including non-PyTorch memory, this process has 2.66 GiB memory in use. Process 645984 has 2.61 GiB memory in use. Of the allocated memory 2.16 GiB is allocated by PyTorch, and 19.59 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+FAILED: orthuncut n1500_s4_ep2 ft1 trproj k32 lr2e-4
+===== orthuncut n1500_s0_ep2 ft2 trproj k32 lr2e-4 | GPU=GPU-4a143158-f4fa-b71a-1273-aa69f1f77b36 | code=2e02e2fb | git=f058664 | --pz_path pz_epoch/n1500_s0_ep2/pytorch_model.bin --seed 2 --lr 2e-4 --use_spectral_rescaling --tr_proj --svd_k 32 =====
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+GPU: NVIDIA RTX 6000 Ada Generation 4a143158-f4fa-b71a-1273-aa69f1f77b36 | torch 2.14.0+cu130
+[ENV] {"accelerate": "1.15.0", "attack_utils_sha256": "ca0d7bf77aca", "cuda": "13.0", "datasets": "5.0.1", "dev_sha256": "80eb1089dcdc", "gpu": "NVIDIA RTX 6000 Ada Generation", "gpu_uuid": "4a143158-f4fa-b71a-1273-aa69f1f77b36", "huggingface_hub": "1.31.0", "numpy": "2.2.6", "peft": "0.11.1", "protocol": "v2", "python": "3.10.21", "pz_sha256": "79ba75b92495", "repro_utils_sha256": "f89787f80339", "script_sha256": "71d76e79f12b", "test_sha256": "85e17edcddd9", "tokenizers": "0.23.2", "torch": "2.14.0+cu130", "train_sha256": "9686b2c77460", "transformers": "5.17.0"}
+Running experiment: roberta_badnet_sst-2_lora_trproj_k32_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s0_ep2
+Map:   0%|          | 0/909 [00:00<?, ? examples/s]Map: 100%|██████████| 909/909 [00:00<00:00, 17283.51 examples/s]
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 3981.55it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[W1213 08:16:49.661815386 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 16777216 bytes (free: 16449536, total: 50865307648).
+[W1213 08:16:49.661918842 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 16777216 bytes (free: 16449536, total: 50865307648).
+Missing keys: []
+Unexpected keys: []
+trainable params: 1,838,082 || all params: 357,199,876 || trainable%: 0.5146
+Mechanism 1 (pretrained dropout) is OFF — running baseline
+[Tr layers] all: projection (Eq. 9) covers 48 of 48 q/v modules
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+Computed truncated SVD (k=32) for 48 base_layer modules
+Traceback (most recent call last):
+  File "/project/dsp/r13922119/PSIM/variant_finetune.py", line 469, in <module>
+    model.to(device)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1388, in to
+    return self._apply(convert)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  [Previous line repeated 5 more times]
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 966, in _apply
+    param_applied = fn(param)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1374, in convert
+    return t.to(
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 16.00 MiB. GPU 0 has a total capacity of 47.37 GiB of which 15.69 MiB is free. Process 259558 has 18.26 GiB memory in use. Process 351003 has 23.81 GiB memory in use. Process 663840 has 2.50 GiB memory in use. Including non-PyTorch memory, this process has 2.76 GiB memory in use. Of the allocated memory 2.27 GiB is allocated by PyTorch, and 13.23 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+FAILED: orthuncut n1500_s0_ep2 ft2 trproj k32 lr2e-4
+===== orthuncut n1500_s1_ep2 ft2 trproj k32 lr2e-4 | GPU=GPU-4a143158-f4fa-b71a-1273-aa69f1f77b36 | code=2e02e2fb | git=f058664 | --pz_path pz_cleandev/cleandev_n1500_s1/pytorch_model.bin --seed 2 --lr 2e-4 --use_spectral_rescaling --tr_proj --svd_k 32 =====
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+GPU: NVIDIA RTX 6000 Ada Generation 4a143158-f4fa-b71a-1273-aa69f1f77b36 | torch 2.14.0+cu130
+[ENV] {"accelerate": "1.15.0", "attack_utils_sha256": "ca0d7bf77aca", "cuda": "13.0", "datasets": "5.0.1", "dev_sha256": "80eb1089dcdc", "gpu": "NVIDIA RTX 6000 Ada Generation", "gpu_uuid": "4a143158-f4fa-b71a-1273-aa69f1f77b36", "huggingface_hub": "1.31.0", "numpy": "2.2.6", "peft": "0.11.1", "protocol": "v2", "python": "3.10.21", "pz_sha256": "e6d7fcc34ee3", "repro_utils_sha256": "f89787f80339", "script_sha256": "71d76e79f12b", "test_sha256": "85e17edcddd9", "tokenizers": "0.23.2", "torch": "2.14.0+cu130", "train_sha256": "9686b2c77460", "transformers": "5.17.0"}
+Running experiment: roberta_badnet_sst-2_lora_trproj_k32_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s1
+Map:   0%|          | 0/909 [00:00<?, ? examples/s]Map: 100%|██████████| 909/909 [00:00<00:00, 18360.46 examples/s]
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights:  86%|████████▋ | 336/389 [00:00<00:00, 3355.60it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 3593.82it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[W1213 08:17:46.987225640 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 16777216 bytes (free: 16449536, total: 50865307648).
+[W1213 08:17:46.987315503 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 16777216 bytes (free: 16449536, total: 50865307648).
+Missing keys: []
+Unexpected keys: []
+trainable params: 1,838,082 || all params: 357,199,876 || trainable%: 0.5146
+Mechanism 1 (pretrained dropout) is OFF — running baseline
+[Tr layers] all: projection (Eq. 9) covers 48 of 48 q/v modules
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+Computed truncated SVD (k=32) for 48 base_layer modules
+Traceback (most recent call last):
+  File "/project/dsp/r13922119/PSIM/variant_finetune.py", line 469, in <module>
+    model.to(device)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1388, in to
+    return self._apply(convert)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  [Previous line repeated 5 more times]
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 966, in _apply
+    param_applied = fn(param)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1374, in convert
+    return t.to(
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 16.00 MiB. GPU 0 has a total capacity of 47.37 GiB of which 15.69 MiB is free. Process 259558 has 18.26 GiB memory in use. Process 351003 has 23.81 GiB memory in use. Including non-PyTorch memory, this process has 2.30 GiB memory in use. Process 681542 has 2.96 GiB memory in use. Of the allocated memory 1.80 GiB is allocated by PyTorch, and 20.98 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+FAILED: orthuncut n1500_s1_ep2 ft2 trproj k32 lr2e-4
+===== orthuncut n1500_s2_ep2 ft2 trproj k32 lr2e-4 | GPU=GPU-4a143158-f4fa-b71a-1273-aa69f1f77b36 | code=2e02e2fb | git=f058664 | --pz_path pz_v2/badnet_s2/pytorch_model.bin --seed 2 --lr 2e-4 --use_spectral_rescaling --tr_proj --svd_k 32 =====
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+GPU: NVIDIA RTX 6000 Ada Generation 4a143158-f4fa-b71a-1273-aa69f1f77b36 | torch 2.14.0+cu130
+[ENV] {"accelerate": "1.15.0", "attack_utils_sha256": "ca0d7bf77aca", "cuda": "13.0", "datasets": "5.0.1", "dev_sha256": "80eb1089dcdc", "gpu": "NVIDIA RTX 6000 Ada Generation", "gpu_uuid": "4a143158-f4fa-b71a-1273-aa69f1f77b36", "huggingface_hub": "1.31.0", "numpy": "2.2.6", "peft": "0.11.1", "protocol": "v2", "python": "3.10.21", "pz_sha256": "04d2a3fccdef", "repro_utils_sha256": "f89787f80339", "script_sha256": "71d76e79f12b", "test_sha256": "85e17edcddd9", "tokenizers": "0.23.2", "torch": "2.14.0+cu130", "train_sha256": "9686b2c77460", "transformers": "5.17.0"}
+Running experiment: roberta_badnet_sst-2_lora_trproj_k32_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-badnet_s2
+Map:   0%|          | 0/909 [00:00<?, ? examples/s]Map: 100%|██████████| 909/909 [00:00<00:00, 16689.89 examples/s]
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 4788.51it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[W1213 08:18:50.533710343 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 16777216 bytes (free: 14352384, total: 50865307648).
+[W1213 08:18:50.533833719 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 16777216 bytes (free: 14352384, total: 50865307648).
+Missing keys: []
+Unexpected keys: []
+trainable params: 1,838,082 || all params: 357,199,876 || trainable%: 0.5146
+Mechanism 1 (pretrained dropout) is OFF — running baseline
+[Tr layers] all: projection (Eq. 9) covers 48 of 48 q/v modules
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+Computed truncated SVD (k=32) for 48 base_layer modules
+Traceback (most recent call last):
+  File "/project/dsp/r13922119/PSIM/variant_finetune.py", line 469, in <module>
+    model.to(device)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1388, in to
+    return self._apply(convert)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  [Previous line repeated 5 more times]
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 966, in _apply
+    param_applied = fn(param)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1374, in convert
+    return t.to(
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 16.00 MiB. GPU 0 has a total capacity of 47.37 GiB of which 13.69 MiB is free. Process 259558 has 18.26 GiB memory in use. Process 351003 has 23.81 GiB memory in use. Including non-PyTorch memory, this process has 2.56 GiB memory in use. Process 699636 has 2.71 GiB memory in use. Of the allocated memory 2.06 GiB is allocated by PyTorch, and 11.94 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+FAILED: orthuncut n1500_s2_ep2 ft2 trproj k32 lr2e-4
+===== orthuncut n1500_s3_ep2 ft2 trproj k32 lr2e-4 | GPU=GPU-4a143158-f4fa-b71a-1273-aa69f1f77b36 | code=2e02e2fb | git=f058664 | --pz_path pz_cleandev/cleandev_n1500_s3/pytorch_model.bin --seed 2 --lr 2e-4 --use_spectral_rescaling --tr_proj --svd_k 32 =====
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+GPU: NVIDIA RTX 6000 Ada Generation 4a143158-f4fa-b71a-1273-aa69f1f77b36 | torch 2.14.0+cu130
+[ENV] {"accelerate": "1.15.0", "attack_utils_sha256": "ca0d7bf77aca", "cuda": "13.0", "datasets": "5.0.1", "dev_sha256": "80eb1089dcdc", "gpu": "NVIDIA RTX 6000 Ada Generation", "gpu_uuid": "4a143158-f4fa-b71a-1273-aa69f1f77b36", "huggingface_hub": "1.31.0", "numpy": "2.2.6", "peft": "0.11.1", "protocol": "v2", "python": "3.10.21", "pz_sha256": "c037f4899def", "repro_utils_sha256": "f89787f80339", "script_sha256": "71d76e79f12b", "test_sha256": "85e17edcddd9", "tokenizers": "0.23.2", "torch": "2.14.0+cu130", "train_sha256": "9686b2c77460", "transformers": "5.17.0"}
+Running experiment: roberta_badnet_sst-2_lora_trproj_k32_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s3
+Map:   0%|          | 0/909 [00:00<?, ? examples/s]Map: 100%|██████████| 909/909 [00:00<00:00, 22996.00 examples/s]
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 4139.08it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[W1213 08:19:56.640658432 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 16777216 bytes (free: 14352384, total: 50865307648).
+[W1213 08:19:56.645009683 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 16777216 bytes (free: 14352384, total: 50865307648).
+Missing keys: []
+Unexpected keys: []
+trainable params: 1,838,082 || all params: 357,199,876 || trainable%: 0.5146
+Mechanism 1 (pretrained dropout) is OFF — running baseline
+[Tr layers] all: projection (Eq. 9) covers 48 of 48 q/v modules
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+Computed truncated SVD (k=32) for 48 base_layer modules
+Traceback (most recent call last):
+  File "/project/dsp/r13922119/PSIM/variant_finetune.py", line 469, in <module>
+    model.to(device)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1388, in to
+    return self._apply(convert)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  [Previous line repeated 5 more times]
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 966, in _apply
+    param_applied = fn(param)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1374, in convert
+    return t.to(
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 16.00 MiB. GPU 0 has a total capacity of 47.37 GiB of which 13.69 MiB is free. Process 259558 has 18.26 GiB memory in use. Process 351003 has 23.81 GiB memory in use. Process 717867 has 2.71 GiB memory in use. Including non-PyTorch memory, this process has 2.56 GiB memory in use. Of the allocated memory 2.06 GiB is allocated by PyTorch, and 11.94 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+FAILED: orthuncut n1500_s3_ep2 ft2 trproj k32 lr2e-4
+===== orthuncut n1500_s4_ep2 ft2 trproj k32 lr2e-4 | GPU=GPU-4a143158-f4fa-b71a-1273-aa69f1f77b36 | code=2e02e2fb | git=f058664 | --pz_path pz_epoch/n1500_s4_ep2/pytorch_model.bin --seed 2 --lr 2e-4 --use_spectral_rescaling --tr_proj --svd_k 32 =====
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+GPU: NVIDIA RTX 6000 Ada Generation 4a143158-f4fa-b71a-1273-aa69f1f77b36 | torch 2.14.0+cu130
+[ENV] {"accelerate": "1.15.0", "attack_utils_sha256": "ca0d7bf77aca", "cuda": "13.0", "datasets": "5.0.1", "dev_sha256": "80eb1089dcdc", "gpu": "NVIDIA RTX 6000 Ada Generation", "gpu_uuid": "4a143158-f4fa-b71a-1273-aa69f1f77b36", "huggingface_hub": "1.31.0", "numpy": "2.2.6", "peft": "0.11.1", "protocol": "v2", "python": "3.10.21", "pz_sha256": "e178b46653fe", "repro_utils_sha256": "f89787f80339", "script_sha256": "71d76e79f12b", "test_sha256": "85e17edcddd9", "tokenizers": "0.23.2", "torch": "2.14.0+cu130", "train_sha256": "9686b2c77460", "transformers": "5.17.0"}
+Running experiment: roberta_badnet_sst-2_lora_trproj_k32_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s4_ep2
+Map:   0%|          | 0/909 [00:00<?, ? examples/s]Map: 100%|██████████| 909/909 [00:00<00:00, 21593.92 examples/s]
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights:  81%|████████▏ | 317/389 [00:00<00:00, 3167.90it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 3299.63it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+classifier.out_proj.weight | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+Missing keys: []
+Unexpected keys: []
+trainable params: 1,838,082 || all params: 357,199,876 || trainable%: 0.5146
+Mechanism 1 (pretrained dropout) is OFF — running baseline
+[Tr layers] all: projection (Eq. 9) covers 48 of 48 q/v modules
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1023 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1023 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+[DEBUG] W_pre 是否接近滿秩: 1024 / 1024
+Computed truncated SVD (k=32) for 48 base_layer modules
+[TRPROJ] start: projected A's random start in 48 modules; ||A||^2 summed 127.9285 -> 123.9037 (the removed part is A's share in V_k; each allowed direction keeps the distribution it had); B starts at 0
+[RNG] epoch=0 fp=2b769cee
+  0%|          | 0/217 [00:00<?, ?it/s][transformers] `use_return_dict` is deprecated! Use `return_dict` instead!
+[W1213 08:20:52.096142656 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 23068672 bytes (free: 8060928, total: 50865307648).
+[W1213 08:20:52.096283566 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 23068672 bytes (free: 8060928, total: 50865307648).
+  0%|          | 0/217 [00:00<?, ?it/s]
+Traceback (most recent call last):
+  File "/project/dsp/r13922119/PSIM/variant_finetune.py", line 508, in <module>
+    outputs = model(**batch)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/peft/peft_model.py", line 1238, in forward
+    return self.base_model(
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/peft/tuners/tuners_utils.py", line 179, in forward
+    return self.model.forward(*args, **kwargs)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/transformers/utils/generic.py", line 939, in wrapper
+    output = func(self, *args, **kwargs)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/transformers/models/roberta/modeling_roberta.py", line 944, in forward
+    outputs = self.roberta(
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/transformers/utils/generic.py", line 1068, in wrapper
+    output = func(self, *args, **kwargs)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/transformers/utils/output_capturing.py", line 286, in wrapper
+    outputs = func(self, *args, **kwargs)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/transformers/models/roberta/modeling_roberta.py", line 626, in forward
+    encoder_outputs = self.encoder(
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/transformers/models/roberta/modeling_roberta.py", line 509, in forward
+    hidden_states = layer_module(
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/transformers/modeling_layers.py", line 109, in __call__
+    return super().__call__(*args, **kwargs)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/transformers/models/roberta/modeling_roberta.py", line 455, in forward
+    layer_output = apply_chunking_to_forward(
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/transformers/pytorch_utils.py", line 199, in apply_chunking_to_forward
+    return forward_fn(*input_tensors)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/transformers/models/roberta/modeling_roberta.py", line 461, in feed_forward_chunk
+    intermediate_output = self.intermediate(attention_output)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/transformers/models/roberta/modeling_roberta.py", line 382, in forward
+    hidden_states = self.dense(hidden_states)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/linear.py", line 134, in forward
+    return F.linear(input, self.weight, self.bias)
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 22.00 MiB. GPU 0 has a total capacity of 47.37 GiB of which 7.69 MiB is free. Process 259558 has 18.26 GiB memory in use. Process 351003 has 23.81 GiB memory in use. Including non-PyTorch memory, this process has 3.44 GiB memory in use. Process 738241 has 1.83 GiB memory in use. Of the allocated memory 2.88 GiB is allocated by PyTorch, and 43.09 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+FAILED: orthuncut n1500_s4_ep2 ft2 trproj k32 lr2e-4
+===== Done =====
