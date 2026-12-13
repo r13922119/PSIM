@@ -35,6 +35,11 @@ def parse_args():
     parser.add_argument("--cl_form", type=str, default="coord", choices=["coord", "svd"],
                         help="Cl form (cl_utils.py): coord = dropout on every output coordinate of W_pre x + b (RoRA main text, default, unchanged); "
                              "svd = dropout on the components of W_pre x along W_pre's own left singular directions (the k kept ones for a W_pre,K)")
+    # ===== penalty form (2026-12-13); default ours = the Eq. 10 interpretation used so far, names unchanged =====
+    parser.add_argument("--tr_form", type=str, default="ours", choices=["ours", "official"],
+                        help="ours: squared Frobenius, x (side dim)/k, averaged over modules. official: the form of the official RoRA code "
+                             "(lhchau/rora-why-lora-fails 19df483, rora/method.py orthogonality_penalty): plain (not squared) Frobenius norms "
+                             "||A V_k||_F and ||U_k^T B||_F, averaged over the 2L adapted matrices, divided by sqrt(k). Name tag trofficial<lam>_k<k>.")
     parser.add_argument("--tr_lambda", type=float, default=10)      # 機制 2 的懲罰強度（只有 args.use_orthogonal_penalty=True 時才有意義）（grid: {1,5,10,15,20}）
     parser.add_argument("--svd_k", type=int, default=32)            # 機制 2 的 Eq.10 的截斷秩，借用 Figure 2 caption 的數字（你自己的實作選擇，論文未明確指定給這個式子）
     parser.add_argument("--tr_layers", type=str, default="all", choices=["all", "top3"],
@@ -81,6 +86,8 @@ def parse_args():
 
 args = parse_args()
 
+if args.tr_form != "ours" and not args.use_orthogonal_penalty:
+    raise ValueError("--tr_form only matters with --use_orthogonal_penalty")
 if args.tr_proj and args.use_orthogonal_penalty:
     raise ValueError("--tr_proj replaces the penalty; do not combine it with --use_orthogonal_penalty")
 if args.cl_form != "coord" and not args.use_pretrained_dropout:
@@ -217,7 +224,7 @@ if WMETA:
 if args.use_pretrained_dropout:
     mechanism_tags.append(('clsvd' if args.cl_form == 'svd' else 'cl') + f'{args.cl_dropout_p}')      # 例如 cl0.1（逐座標，名字和以前一樣）、clsvd0.1（SVD 方向）
 if args.use_orthogonal_penalty:
-    mechanism_tags.append(f'tr{args.tr_lambda:g}_k' + ('auto' if args.svd_k_auto else f'{args.svd_k}')
+    mechanism_tags.append(('trofficial' if args.tr_form == 'official' else 'tr') + f'{args.tr_lambda:g}_k' + ('auto' if args.svd_k_auto else f'{args.svd_k}')
                           + ('_top3' if args.tr_layers == 'top3' else ''))   # 例如 tr10_k32、tr10_kauto、tr10_k8_top3
 if args.tr_proj:
     mechanism_tags.append('trproj_k' + ('auto' if args.svd_k_auto else f'{args.svd_k}')
@@ -524,10 +531,20 @@ for epoch in range(num_epochs):
                     B = module.lora_B["default"].weight   # shape: (d, r)，對應論文的 B ∈ R^{d×r}
                     U, V = U_dict[name], V_dict[name]
                     # torch.norm(..., p='fro')**2 is very dangerous: there will be NaN when computing gradient. do not trust AI's sloppy advice.
-                    omega_B = (U.T @ B).pow(2).sum() * (U.shape[0] / U.shape[1])   # out_features / k
-                    omega_A = (A @ V).pow(2).sum() * (V.shape[0] / V.shape[1])   # in_features  / k
-                    penalty += omega_A + omega_B
-                    num_penalized_layers += 1
+                    if args.tr_form == "official":
+                        # official RoRA code: plain Frobenius norms, each / sqrt(k), mean over the 2L matrices (num_penalized_layers counts matrices here).
+                        # torch.linalg.matrix_norm, as the official code: its gradient at 0 is 0 (B = 0 at step 0); a hand-written sqrt gives NaN there.
+                        penalty += (torch.linalg.matrix_norm(A @ V) + torch.linalg.matrix_norm(U.T @ B)) / V.shape[1] ** 0.5
+                        num_penalized_layers += 2
+                        if log_now:
+                            with torch.no_grad():
+                                omega_A = (A @ V).pow(2).sum() * (V.shape[0] / V.shape[1])   # for the debug ratios only (same quantity as ours)
+                                omega_B = (U.T @ B).pow(2).sum() * (U.shape[0] / U.shape[1])
+                    else:
+                        omega_B = (U.T @ B).pow(2).sum() * (U.shape[0] / U.shape[1])   # out_features / k
+                        omega_A = (A @ V).pow(2).sum() * (V.shape[0] / V.shape[1])   # in_features  / k
+                        penalty += omega_A + omega_B
+                        num_penalized_layers += 1
 
                     if log_now:
                         ratio_A_dbg.append((omega_A / A.norm().pow(2)).item())
