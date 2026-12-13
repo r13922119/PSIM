@@ -33,15 +33,33 @@ pick_gpu_ada() {   # UUID of the Ada card to use. CMLab rule: at most 50 GB of G
     | sort -n | head -1 | cut -d' ' -f2
 }
 
+# 2026-12-13: a run that dies of CUDA out-of-memory (another user filled the card) waits RETRY_WAIT seconds and is started again
+# from scratch, as many times as needed; the card is re-picked each time. Any other failure is FAILED as before.
+# To stop a waiting queue: touch logs/STOP_<NAME> (checked before every run and every retry).
+RETRY_WAIT="${RETRY_WAIT:-300}"
+stop_requested() { [ -f "logs/STOP_${NAME}" ] && { echo "STOP file logs/STOP_${NAME} found, stopping" | tee -a "$LOGFILE"; return 0; }; return 1; }
 run() {            # run <script.py> <title> <args...>
   local script="$1" title="$2"; shift 2
   local key="$title|$CODE_HASH"
   if grep -qxF "$key" "$DONE"; then echo "skip (done): $title" | tee -a "$LOGFILE"; return 0; fi
-  local g; g=$(pick_gpu_ada); [ -n "$g" ] || { echo "no '$EXPECTED_GPU' on this machine" | tee -a "$LOGFILE"; return 1; }
-  export CUDA_VISIBLE_DEVICES="$g"
-  echo "===== $title | GPU=$g | code=$CODE_HASH | git=$GIT | $* =====" | tee -a "$LOGFILE"
-  python "$script" "$@" 2>&1 | tee -a "$LOGFILE"
-  if [ "${PIPESTATUS[0]}" -eq 0 ]; then echo "$key" >> "$DONE"; else echo "FAILED: $title" | tee -a "$LOGFILE"; fi
+  local attempt=0 g st tmp; tmp=$(mktemp)
+  while true; do
+    stop_requested && { rm -f "$tmp"; exit 0; }
+    attempt=$((attempt + 1))
+    g=$(pick_gpu_ada); [ -n "$g" ] || { echo "no '$EXPECTED_GPU' on this machine" | tee -a "$LOGFILE"; rm -f "$tmp"; return 1; }
+    export CUDA_VISIBLE_DEVICES="$g"
+    echo "===== $title | GPU=$g | code=$CODE_HASH | git=$GIT | attempt=$attempt | $* =====" | tee -a "$LOGFILE"
+    : > "$tmp"
+    python "$script" "$@" 2>&1 | tee -a "$LOGFILE" "$tmp"
+    st=${PIPESTATUS[0]}
+    if [ "$st" -eq 0 ]; then echo "$key" >> "$DONE"; rm -f "$tmp"; return 0; fi
+    if grep -qE "OutOfMemoryError|CUDA out of memory" "$tmp"; then
+      echo "OOM: $title (attempt $attempt); waiting ${RETRY_WAIT}s, then starting this run again" | tee -a "$LOGFILE"
+      sleep "$RETRY_WAIT"
+      continue
+    fi
+    echo "FAILED: $title" | tee -a "$LOGFILE"; rm -f "$tmp"; return 0
+  done
 }
 
 finish() {
