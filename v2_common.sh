@@ -35,6 +35,7 @@ pick_gpu_ada() {   # UUID of the Ada card to use. CMLab rule: at most 50 GB of G
 
 # 2026-12-13: a run that dies of CUDA out-of-memory (another user filled the card) waits RETRY_WAIT seconds and is started again
 # from scratch, as many times as needed; the card is re-picked each time. Any other failure is FAILED as before.
+# 2026-12-14: also matches "CUDA error: out of memory" (torch.AcceleratorError), which the 12/13 orthuncut_B runs died of.
 # To stop a waiting queue: touch logs/STOP_<NAME> (checked before every run and every retry).
 RETRY_WAIT="${RETRY_WAIT:-300}"
 stop_requested() { [ -f "logs/STOP_${NAME}" ] && { echo "STOP file logs/STOP_${NAME} found, stopping" | tee -a "$LOGFILE"; return 0; }; return 1; }
@@ -53,7 +54,7 @@ run() {            # run <script.py> <title> <args...>
     python "$script" "$@" 2>&1 | tee -a "$LOGFILE" "$tmp"
     st=${PIPESTATUS[0]}
     if [ "$st" -eq 0 ]; then echo "$key" >> "$DONE"; rm -f "$tmp"; return 0; fi
-    if grep -qE "OutOfMemoryError|CUDA out of memory" "$tmp"; then
+    if grep -qE "OutOfMemoryError|CUDA out of memory|CUDA error: out of memory" "$tmp"; then
       echo "OOM: $title (attempt $attempt); waiting ${RETRY_WAIT}s, then starting this run again" | tee -a "$LOGFILE"
       sleep "$RETRY_WAIT"
       continue
