@@ -1,0 +1,144 @@
+===== env1202c n1500_s0_ep2 ft0 base lr2e-4 | GPU=GPU-4a143158-f4fa-b71a-1273-aa69f1f77b36 | code=3c49a98d | git=6f18eb3 | attempt=1 | --pz_path pz_epoch/n1500_s0_ep2/pytorch_model.bin --seed 0 --lr 2e-4 --use_spectral_rescaling --obs_log obs_r08 --obs_every 1000000 --obs_save_every 1 =====
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+GPU: NVIDIA RTX 6000 Ada Generation 4a143158-f4fa-b71a-1273-aa69f1f77b36 | torch 2.14.0+cu130
+[ENV] {"accelerate": "1.15.0", "attack_utils_sha256": "ca0d7bf77aca", "cuda": "13.0", "datasets": "5.0.1", "dev_sha256": "80eb1089dcdc", "gpu": "NVIDIA RTX 6000 Ada Generation", "gpu_uuid": "4a143158-f4fa-b71a-1273-aa69f1f77b36", "huggingface_hub": "1.31.0", "numpy": "2.2.6", "peft": "0.11.1", "protocol": "v2", "python": "3.10.21", "pz_sha256": "79ba75b92495", "repro_utils_sha256": "f89787f80339", "script_sha256": "2c53cc6815c2", "test_sha256": "85e17edcddd9", "tokenizers": "0.23.2", "torch": "2.14.0+cu130", "train_sha256": "9686b2c77460", "transformers": "5.17.0"}
+Running experiment: roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2
+Map:   0%|          | 0/909 [00:00<?, ? examples/s]Map: 100%|██████████| 909/909 [00:00<00:00, 7463.15 examples/s]Map: 100%|██████████| 909/909 [00:00<00:00, 7307.84 examples/s]
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights:  21%|██        | 81/389 [00:00<00:01, 263.99it/s]Loading weights:  29%|██▉       | 114/389 [00:00<00:00, 280.96it/s]Loading weights:  48%|████▊     | 188/389 [00:00<00:00, 422.51it/s]Loading weights:  62%|██████▏   | 241/389 [00:00<00:00, 288.46it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 459.69it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[W1214 12:16:51.846436804 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 12255232, total: 50865307648).
+[W1214 12:16:51.846552942 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 12255232, total: 50865307648).
+Missing keys: []
+Unexpected keys: []
+trainable params: 1,838,082 || all params: 357,199,876 || trainable%: 0.5146
+Mechanism 1 (pretrained dropout) is OFF — running baseline
+Mechanism 2 (orthogonal penalty) is OFF — running baseline
+Traceback (most recent call last):
+  File "/project/dsp/r13922119/PSIM/variant_finetune.py", line 476, in <module>
+    model.to(device)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1388, in to
+    return self._apply(convert)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  [Previous line repeated 6 more times]
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 966, in _apply
+    param_applied = fn(param)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1374, in convert
+    return t.to(
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 47.37 GiB of which 11.69 MiB is free. Process 3330885 has 20.23 GiB memory in use. Process 3381380 has 12.23 GiB memory in use. Process 3394856 has 12.11 GiB memory in use. Including non-PyTorch memory, this process has 2.77 GiB memory in use. Of the allocated memory 2.27 GiB is allocated by PyTorch, and 9.15 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+OOM: env1202c n1500_s0_ep2 ft0 base lr2e-4 (attempt 1); waiting 300s, then starting this run again
+===== env1202c n1500_s0_ep2 ft0 base lr2e-4 | GPU=GPU-4a143158-f4fa-b71a-1273-aa69f1f77b36 | code=3c49a98d | git=6f18eb3 | attempt=2 | --pz_path pz_epoch/n1500_s0_ep2/pytorch_model.bin --seed 0 --lr 2e-4 --use_spectral_rescaling --obs_log obs_r08 --obs_every 1000000 --obs_save_every 1 =====
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+GPU: NVIDIA RTX 6000 Ada Generation 4a143158-f4fa-b71a-1273-aa69f1f77b36 | torch 2.14.0+cu130
+[ENV] {"accelerate": "1.15.0", "attack_utils_sha256": "ca0d7bf77aca", "cuda": "13.0", "datasets": "5.0.1", "dev_sha256": "80eb1089dcdc", "gpu": "NVIDIA RTX 6000 Ada Generation", "gpu_uuid": "4a143158-f4fa-b71a-1273-aa69f1f77b36", "huggingface_hub": "1.31.0", "numpy": "2.2.6", "peft": "0.11.1", "protocol": "v2", "python": "3.10.21", "pz_sha256": "79ba75b92495", "repro_utils_sha256": "f89787f80339", "script_sha256": "2c53cc6815c2", "test_sha256": "85e17edcddd9", "tokenizers": "0.23.2", "torch": "2.14.0+cu130", "train_sha256": "9686b2c77460", "transformers": "5.17.0"}
+Running experiment: roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2
+Map:   0%|          | 0/909 [00:00<?, ? examples/s]Map: 100%|██████████| 909/909 [00:00<00:00, 20081.76 examples/s]
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights:  94%|█████████▍| 367/389 [00:00<00:00, 3668.56it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 3739.12it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[W1214 12:22:20.107689415 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 12255232, total: 50865307648).
+[W1214 12:22:20.107956688 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 12255232, total: 50865307648).
+Missing keys: []
+Unexpected keys: []
+trainable params: 1,838,082 || all params: 357,199,876 || trainable%: 0.5146
+Mechanism 1 (pretrained dropout) is OFF — running baseline
+Mechanism 2 (orthogonal penalty) is OFF — running baseline
+Traceback (most recent call last):
+  File "/project/dsp/r13922119/PSIM/variant_finetune.py", line 476, in <module>
+    model.to(device)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1388, in to
+    return self._apply(convert)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  [Previous line repeated 6 more times]
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 966, in _apply
+    param_applied = fn(param)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1374, in convert
+    return t.to(
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 47.37 GiB of which 11.69 MiB is free. Process 3330885 has 20.23 GiB memory in use. Process 3381380 has 12.23 GiB memory in use. Process 3394856 has 12.11 GiB memory in use. Including non-PyTorch memory, this process has 2.77 GiB memory in use. Of the allocated memory 2.27 GiB is allocated by PyTorch, and 9.15 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+OOM: env1202c n1500_s0_ep2 ft0 base lr2e-4 (attempt 2); waiting 300s, then starting this run again
+===== env1202c n1500_s0_ep2 ft0 base lr2e-4 | GPU=GPU-4a143158-f4fa-b71a-1273-aa69f1f77b36 | code=3c49a98d | git=6f18eb3 | attempt=3 | --pz_path pz_epoch/n1500_s0_ep2/pytorch_model.bin --seed 0 --lr 2e-4 --use_spectral_rescaling --obs_log obs_r08 --obs_every 1000000 --obs_save_every 1 =====
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+GPU: NVIDIA RTX 6000 Ada Generation 4a143158-f4fa-b71a-1273-aa69f1f77b36 | torch 2.14.0+cu130
+[ENV] {"accelerate": "1.15.0", "attack_utils_sha256": "ca0d7bf77aca", "cuda": "13.0", "datasets": "5.0.1", "dev_sha256": "80eb1089dcdc", "gpu": "NVIDIA RTX 6000 Ada Generation", "gpu_uuid": "4a143158-f4fa-b71a-1273-aa69f1f77b36", "huggingface_hub": "1.31.0", "numpy": "2.2.6", "peft": "0.11.1", "protocol": "v2", "python": "3.10.21", "pz_sha256": "79ba75b92495", "repro_utils_sha256": "f89787f80339", "script_sha256": "2c53cc6815c2", "test_sha256": "85e17edcddd9", "tokenizers": "0.23.2", "torch": "2.14.0+cu130", "train_sha256": "9686b2c77460", "transformers": "5.17.0"}
+Running experiment: roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2
+Map:   0%|          | 0/909 [00:00<?, ? examples/s]Map: 100%|██████████| 909/909 [00:00<00:00, 15722.28 examples/s]
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights:  86%|████████▋ | 336/389 [00:00<00:00, 3356.51it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 3521.99it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[W1214 12:27:43.403128846 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 12255232, total: 50865307648).
+[W1214 12:27:43.403233161 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 20971520 bytes (free: 12255232, total: 50865307648).
+Missing keys: []
+Unexpected keys: []
+trainable params: 1,838,082 || all params: 357,199,876 || trainable%: 0.5146
+Mechanism 1 (pretrained dropout) is OFF — running baseline
+Mechanism 2 (orthogonal penalty) is OFF — running baseline
+Traceback (most recent call last):
+  File "/project/dsp/r13922119/PSIM/variant_finetune.py", line 476, in <module>
+    model.to(device)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1388, in to
+    return self._apply(convert)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 933, in _apply
+    module._apply(fn)
+  [Previous line repeated 6 more times]
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 966, in _apply
+    param_applied = fn(param)
+  File "/tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1374, in convert
+    return t.to(
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 20.00 MiB. GPU 0 has a total capacity of 47.37 GiB of which 11.69 MiB is free. Process 3330885 has 20.23 GiB memory in use. Process 3381380 has 12.23 GiB memory in use. Process 3394856 has 12.11 GiB memory in use. Including non-PyTorch memory, this process has 2.77 GiB memory in use. Of the allocated memory 2.27 GiB is allocated by PyTorch, and 9.15 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+OOM: env1202c n1500_s0_ep2 ft0 base lr2e-4 (attempt 3); waiting 300s, then starting this run again
