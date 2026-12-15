@@ -1,0 +1,7 @@
+skip (done): env1202c n1500_s0_ep2 ft0 base lr2e-4
+skip (done): env1202c n1500_s4_ep2 ft0 base lr2e-4
+skip (done): env1202c n1500_s0_ep2 ft1 base lr2e-4
+skip (done): env1202c n1500_s4_ep2 ft1 base lr2e-4
+skip (done): env1202c n1500_s0_ep2 ft2 base lr2e-4
+skip (done): env1202c n1500_s4_ep2 ft2 base lr2e-4
+===== Done =====

@@ -1,0 +1,11 @@
+env1202d n1500_s0_ep2 orig p0.15 ft0 clsvd lr2e-4|3c49a98d
+env1202d n1500_s1_ep2 orig p0.15 ft0 clsvd lr2e-4|3c49a98d
+env1202d n1500_s2_ep2 orig p0.15 ft0 clsvd lr2e-4|3c49a98d
+env1202d n1500_s3_ep2 orig p0.15 ft0 clsvd lr2e-4|3c49a98d
+env1202d n1500_s4_ep2 orig p0.15 ft0 clsvd lr2e-4|3c49a98d
+env1202d n1500_s0_ep2 orig p0.15 ft1 clsvd lr2e-4|3c49a98d
+env1202d n1500_s1_ep2 orig p0.15 ft1 clsvd lr2e-4|3c49a98d
+env1202d n1500_s2_ep2 orig p0.15 ft1 clsvd lr2e-4|3c49a98d
+env1202d n1500_s3_ep2 orig p0.15 ft1 clsvd lr2e-4|3c49a98d
+env1202d n1500_s4_ep2 orig p0.15 ft1 clsvd lr2e-4|3c49a98d
+env1202d n1500_s0_ep2 orig p0.15 ft2 clsvd lr2e-4|3c49a98d

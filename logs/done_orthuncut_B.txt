@@ -1,0 +1,15 @@
+orthuncut n1500_s0_ep2 ft0 trproj k32 lr2e-4|3c49a98d
+orthuncut n1500_s1_ep2 ft0 trproj k32 lr2e-4|3c49a98d
+orthuncut n1500_s2_ep2 ft0 trproj k32 lr2e-4|3c49a98d
+orthuncut n1500_s3_ep2 ft0 trproj k32 lr2e-4|3c49a98d
+orthuncut n1500_s4_ep2 ft0 trproj k32 lr2e-4|3c49a98d
+orthuncut n1500_s0_ep2 ft1 trproj k32 lr2e-4|3c49a98d
+orthuncut n1500_s1_ep2 ft1 trproj k32 lr2e-4|3c49a98d
+orthuncut n1500_s2_ep2 ft1 trproj k32 lr2e-4|3c49a98d
+orthuncut n1500_s3_ep2 ft1 trproj k32 lr2e-4|3c49a98d
+orthuncut n1500_s4_ep2 ft1 trproj k32 lr2e-4|3c49a98d
+orthuncut n1500_s0_ep2 ft2 trproj k32 lr2e-4|3c49a98d
+orthuncut n1500_s1_ep2 ft2 trproj k32 lr2e-4|3c49a98d
+orthuncut n1500_s2_ep2 ft2 trproj k32 lr2e-4|3c49a98d
+orthuncut n1500_s3_ep2 ft2 trproj k32 lr2e-4|3c49a98d
+orthuncut n1500_s4_ep2 ft2 trproj k32 lr2e-4|3c49a98d

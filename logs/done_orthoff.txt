@@ -1,0 +1,15 @@
+orthoff n1500_s0_ep2 ft0 trofficial10 k32 lr2e-4|3c49a98d
+orthoff n1500_s1_ep2 ft0 trofficial10 k32 lr2e-4|3c49a98d
+orthoff n1500_s2_ep2 ft0 trofficial10 k32 lr2e-4|3c49a98d
+orthoff n1500_s3_ep2 ft0 trofficial10 k32 lr2e-4|3c49a98d
+orthoff n1500_s4_ep2 ft0 trofficial10 k32 lr2e-4|3c49a98d
+orthoff n1500_s0_ep2 ft1 trofficial10 k32 lr2e-4|3c49a98d
+orthoff n1500_s1_ep2 ft1 trofficial10 k32 lr2e-4|3c49a98d
+orthoff n1500_s2_ep2 ft1 trofficial10 k32 lr2e-4|3c49a98d
+orthoff n1500_s3_ep2 ft1 trofficial10 k32 lr2e-4|3c49a98d
+orthoff n1500_s4_ep2 ft1 trofficial10 k32 lr2e-4|3c49a98d
+orthoff n1500_s0_ep2 ft2 trofficial10 k32 lr2e-4|3c49a98d
+orthoff n1500_s1_ep2 ft2 trofficial10 k32 lr2e-4|3c49a98d
+orthoff n1500_s2_ep2 ft2 trofficial10 k32 lr2e-4|3c49a98d
+orthoff n1500_s3_ep2 ft2 trofficial10 k32 lr2e-4|3c49a98d
+orthoff n1500_s4_ep2 ft2 trofficial10 k32 lr2e-4|3c49a98d
