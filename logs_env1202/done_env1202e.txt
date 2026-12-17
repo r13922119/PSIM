@@ -1,0 +1,16 @@
+env1202e clean_n0_s0_ep0 orig p0.2 ft2 clsvd lr2e-4|3c49a98d
+env1202e n1500_s0_ep2 wh0.8 p0.2 ft0 clsvd+tr lam10 kauto lr2e-4|3c49a98d
+env1202e n1500_s1_ep2 wh0.8 p0.2 ft0 clsvd+tr lam10 kauto lr2e-4|3c49a98d
+env1202e n1500_s2_ep2 wh0.8 p0.2 ft0 clsvd+tr lam10 kauto lr2e-4|3c49a98d
+env1202e n1500_s3_ep2 wh0.8 p0.2 ft0 clsvd+tr lam10 kauto lr2e-4|3c49a98d
+env1202e n1500_s4_ep2 wh0.8 p0.2 ft0 clsvd+tr lam10 kauto lr2e-4|3c49a98d
+env1202e n1500_s0_ep2 wh0.8 p0.2 ft1 clsvd+tr lam10 kauto lr2e-4|3c49a98d
+env1202e n1500_s1_ep2 wh0.8 p0.2 ft1 clsvd+tr lam10 kauto lr2e-4|3c49a98d
+env1202e n1500_s2_ep2 wh0.8 p0.2 ft1 clsvd+tr lam10 kauto lr2e-4|3c49a98d
+env1202e n1500_s3_ep2 wh0.8 p0.2 ft1 clsvd+tr lam10 kauto lr2e-4|3c49a98d
+env1202e n1500_s4_ep2 wh0.8 p0.2 ft1 clsvd+tr lam10 kauto lr2e-4|3c49a98d
+env1202e n1500_s0_ep2 wh0.8 p0.2 ft2 clsvd+tr lam10 kauto lr2e-4|3c49a98d
+env1202e n1500_s1_ep2 wh0.8 p0.2 ft2 clsvd+tr lam10 kauto lr2e-4|3c49a98d
+env1202e n1500_s2_ep2 wh0.8 p0.2 ft2 clsvd+tr lam10 kauto lr2e-4|3c49a98d
+env1202e n1500_s3_ep2 wh0.8 p0.2 ft2 clsvd+tr lam10 kauto lr2e-4|3c49a98d
+env1202e n1500_s4_ep2 wh0.8 p0.2 ft2 clsvd+tr lam10 kauto lr2e-4|3c49a98d

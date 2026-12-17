@@ -1,0 +1,16 @@
+make_wpre sigma fixed r=0.8 (5 PZ)|3c49a98d
+env1202f n1500_s0_ep2 sv0.8 ft0 konly lr2e-4|3c49a98d
+env1202f n1500_s1_ep2 sv0.8 ft0 konly lr2e-4|3c49a98d
+env1202f n1500_s2_ep2 sv0.8 ft0 konly lr2e-4|3c49a98d
+env1202f n1500_s3_ep2 sv0.8 ft0 konly lr2e-4|3c49a98d
+env1202f n1500_s4_ep2 sv0.8 ft0 konly lr2e-4|3c49a98d
+env1202f n1500_s0_ep2 sv0.8 ft1 konly lr2e-4|3c49a98d
+env1202f n1500_s1_ep2 sv0.8 ft1 konly lr2e-4|3c49a98d
+env1202f n1500_s2_ep2 sv0.8 ft1 konly lr2e-4|3c49a98d
+env1202f n1500_s3_ep2 sv0.8 ft1 konly lr2e-4|3c49a98d
+env1202f n1500_s4_ep2 sv0.8 ft1 konly lr2e-4|3c49a98d
+env1202f n1500_s0_ep2 sv0.8 ft2 konly lr2e-4|3c49a98d
+env1202f n1500_s1_ep2 sv0.8 ft2 konly lr2e-4|3c49a98d
+env1202f n1500_s2_ep2 sv0.8 ft2 konly lr2e-4|3c49a98d
+env1202f n1500_s3_ep2 sv0.8 ft2 konly lr2e-4|3c49a98d
+env1202f n1500_s4_ep2 sv0.8 ft2 konly lr2e-4|3c49a98d
