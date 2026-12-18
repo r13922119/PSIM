@@ -1,0 +1,303 @@
+nohup: ignoring input
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[PLAN] n1500_s0_ep2 <- pz_epoch/n1500_s0_ep2/pytorch_model.bin (sha256 79ba75b92495); 6 adapters
+[PLAN] n1500_s1_ep2 <- pz_cleandev/cleandev_n1500_s1/pytorch_model.bin (sha256 e6d7fcc34ee3); 6 adapters
+[PLAN] n1500_s2_ep2 <- pz_v2/badnet_s2/pytorch_model.bin (sha256 04d2a3fccdef); 6 adapters
+[PLAN] n1500_s3_ep2 <- pz_cleandev/cleandev_n1500_s3/pytorch_model.bin (sha256 c037f4899def); 6 adapters
+[PLAN] n1500_s4_ep2 <- pz_epoch/n1500_s4_ep2/pytorch_model.bin (sha256 e178b46653fe); 6 adapters
+[PLAN] parts A,B; device cpu; out logs/qv_ffn_probe
+[CHECK] inputs ok: 5 PZs, 30 adapters, logged dev accuracy for 30
+[ENV] {"accelerate": "1.15.0", "cuda": "13.0", "datasets": "5.0.1", "dev_sha256": "80eb1089dcdc", "gpu": "NVIDIA RTX A6000", "gpu_uuid": "bd03710b-f7eb-b2ed-a61e-f6efb3417d94", "huggingface_hub": "1.31.0", "numpy": "2.2.6", "peft": "0.11.1", "protocol": "v2", "python": "3.10.21", "script_sha256": "2a4217e82f64", "tokenizers": "0.23.2", "torch": "2.14.0+cu130", "train_sha256": "9686b2c77460", "transformers": "5.17.0"}
+[OUT] logs/qv_ffn_probe/placement_train.csv (3460 rows)
+[OUT] logs/qv_ffn_probe/placement_dev.csv (872 rows)
+[OUT] logs/qv_ffn_probe/checks.csv (1 rows)
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights:  85%|████████▍ | 330/389 [00:00<00:00, 3294.17it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 3297.84it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[OUT] logs/qv_ffn_probe/checks.csv (2 rows)
+[RATE] A H1 (direction): 80 of 3460 sentence pairs in 4s (35.9 sentences/s); this model about 3.2 min
+[RATE] A H1 (direction): 3460 of 3460 sentence pairs in 168s (41.3 sentences/s); this model about 2.8 min
+[RATE] A H2 (clean projections): 80 of 3460 sentence pairs in 2s (71.3 sentences/s); this model about 1.6 min
+[RATE] A H2 (clean projections): 3460 of 3460 sentence pairs in 100s (69.3 sentences/s); this model about 1.7 min
+[EVAL] A n1500_s0_ep2 done | 271s
+[OUT] logs/qv_ffn_probe/checks.csv (3 rows)
+[RATE] B: 80 of 872 sentence pairs in 6s (28.5 sentences/s); this model about 1.0 min
+[RATE] B: 872 of 872 sentence pairs in 63s (27.7 sentences/s); this model about 1.0 min
+[EVAL] B pz_n1500_s0_ep2 done | 334s
+[transformers] `use_return_dict` is deprecated! Use `return_dict` instead!
+[OUT] logs/qv_ffn_probe/checks.csv (4 rows)
+[RATE] B: 80 of 872 sentence pairs in 5s (30.5 sentences/s); this model about 1.0 min
+[RATE] B: 872 of 872 sentence pairs in 67s (25.8 sentences/s); this model about 1.1 min
+[OUT] logs/qv_ffn_probe/checks.csv (5 rows)
+[EVAL] B roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2 done | 402s
+[OUT] logs/qv_ffn_probe/checks.csv (6 rows)
+[RATE] B: 80 of 872 sentence pairs in 5s (31.8 sentences/s); this model about 0.9 min
+[RATE] B: 872 of 872 sentence pairs in 63s (27.5 sentences/s); this model about 1.1 min
+[OUT] logs/qv_ffn_probe/checks.csv (7 rows)
+[EVAL] B roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s0_ep2 done | 466s
+[OUT] logs/qv_ffn_probe/checks.csv (8 rows)
+[RATE] B: 80 of 872 sentence pairs in 5s (31.4 sentences/s); this model about 0.9 min
+[RATE] B: 872 of 872 sentence pairs in 62s (28.2 sentences/s); this model about 1.0 min
+[OUT] logs/qv_ffn_probe/checks.csv (9 rows)
+[EVAL] B roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s0_ep2 done | 528s
+[OUT] logs/qv_ffn_probe/checks.csv (10 rows)
+[RATE] B: 80 of 872 sentence pairs in 6s (28.7 sentences/s); this model about 1.0 min
+[RATE] B: 872 of 872 sentence pairs in 63s (27.6 sentences/s); this model about 1.1 min
+[OUT] logs/qv_ffn_probe/checks.csv (11 rows)
+[EVAL] B roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2 done | 591s
+[OUT] logs/qv_ffn_probe/checks.csv (12 rows)
+[RATE] B: 80 of 872 sentence pairs in 5s (29.3 sentences/s); this model about 1.0 min
+[RATE] B: 872 of 872 sentence pairs in 68s (25.6 sentences/s); this model about 1.1 min
+[OUT] logs/qv_ffn_probe/checks.csv (13 rows)
+[EVAL] B roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s0_ep2 done | 660s
+[OUT] logs/qv_ffn_probe/checks.csv (14 rows)
+[RATE] B: 80 of 872 sentence pairs in 5s (29.8 sentences/s); this model about 1.0 min
+[RATE] B: 872 of 872 sentence pairs in 71s (24.7 sentences/s); this model about 1.2 min
+[OUT] logs/qv_ffn_probe/checks.csv (15 rows)
+[EVAL] B roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s0_ep2 done | 730s
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights:  79%|███████▊  | 306/389 [00:00<00:00, 3055.91it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 3130.03it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[OUT] logs/qv_ffn_probe/checks.csv (16 rows)
+[RATE] A H1 (direction): 80 of 3460 sentence pairs in 3s (48.8 sentences/s); this model about 2.4 min
+[RATE] A H1 (direction): 3460 of 3460 sentence pairs in 162s (42.7 sentences/s); this model about 2.7 min
+[RATE] A H2 (clean projections): 80 of 3460 sentence pairs in 2s (74.8 sentences/s); this model about 1.5 min
+[RATE] A H2 (clean projections): 3460 of 3460 sentence pairs in 94s (73.4 sentences/s); this model about 1.6 min
+[EVAL] A n1500_s1_ep2 done | 991s
+[OUT] logs/qv_ffn_probe/checks.csv (17 rows)
+[RATE] B: 80 of 872 sentence pairs in 5s (31.8 sentences/s); this model about 0.9 min
+[RATE] B: 872 of 872 sentence pairs in 61s (28.7 sentences/s); this model about 1.0 min
+[EVAL] B pz_n1500_s1_ep2 done | 1052s
+[OUT] logs/qv_ffn_probe/checks.csv (18 rows)
+[RATE] B: 80 of 872 sentence pairs in 5s (30.5 sentences/s); this model about 1.0 min
+[RATE] B: 872 of 872 sentence pairs in 66s (26.2 sentences/s); this model about 1.1 min
+[OUT] logs/qv_ffn_probe/checks.csv (19 rows)
+[EVAL] B roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1 done | 1119s
+[OUT] logs/qv_ffn_probe/checks.csv (20 rows)
+[RATE] B: 80 of 872 sentence pairs in 5s (30.3 sentences/s); this model about 1.0 min
+[RATE] B: 872 of 872 sentence pairs in 65s (27.0 sentences/s); this model about 1.1 min
+[OUT] logs/qv_ffn_probe/checks.csv (21 rows)
+[EVAL] B roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s1 done | 1183s
+[OUT] logs/qv_ffn_probe/checks.csv (22 rows)
+[RATE] B: 80 of 872 sentence pairs in 5s (30.0 sentences/s); this model about 1.0 min
+[RATE] B: 872 of 872 sentence pairs in 66s (26.2 sentences/s); this model about 1.1 min
+[OUT] logs/qv_ffn_probe/checks.csv (23 rows)
+[EVAL] B roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s1 done | 1250s
+[OUT] logs/qv_ffn_probe/checks.csv (24 rows)
+[RATE] B: 80 of 872 sentence pairs in 5s (30.7 sentences/s); this model about 0.9 min
+[RATE] B: 872 of 872 sentence pairs in 63s (27.5 sentences/s); this model about 1.1 min
+[OUT] logs/qv_ffn_probe/checks.csv (25 rows)
+[EVAL] B roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1 done | 1313s
+[OUT] logs/qv_ffn_probe/checks.csv (26 rows)
+[RATE] B: 80 of 872 sentence pairs in 5s (29.5 sentences/s); this model about 1.0 min
+[RATE] B: 872 of 872 sentence pairs in 66s (26.6 sentences/s); this model about 1.1 min
+[OUT] logs/qv_ffn_probe/checks.csv (27 rows)
+[EVAL] B roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s1 done | 1379s
+[OUT] logs/qv_ffn_probe/checks.csv (28 rows)
+[RATE] B: 80 of 872 sentence pairs in 5s (32.6 sentences/s); this model about 0.9 min
+[RATE] B: 872 of 872 sentence pairs in 65s (26.9 sentences/s); this model about 1.1 min
+[OUT] logs/qv_ffn_probe/checks.csv (29 rows)
+[EVAL] B roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s1 done | 1444s
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights:  70%|██████▉   | 271/389 [00:00<00:00, 2699.10it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 2822.79it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[OUT] logs/qv_ffn_probe/checks.csv (30 rows)
+[RATE] A H1 (direction): 80 of 3460 sentence pairs in 3s (51.8 sentences/s); this model about 2.2 min
+[RATE] A H1 (direction): 3460 of 3460 sentence pairs in 153s (45.3 sentences/s); this model about 2.5 min
+[RATE] A H2 (clean projections): 80 of 3460 sentence pairs in 2s (74.6 sentences/s); this model about 1.5 min
+[RATE] A H2 (clean projections): 3460 of 3460 sentence pairs in 92s (75.2 sentences/s); this model about 1.5 min
+[EVAL] A n1500_s2_ep2 done | 1705s
+[OUT] logs/qv_ffn_probe/checks.csv (31 rows)
+[RATE] B: 80 of 872 sentence pairs in 5s (31.6 sentences/s); this model about 0.9 min
+[RATE] B: 872 of 872 sentence pairs in 58s (29.9 sentences/s); this model about 1.0 min
+[EVAL] B pz_n1500_s2_ep2 done | 1764s
+[OUT] logs/qv_ffn_probe/checks.csv (32 rows)
+[RATE] B: 80 of 872 sentence pairs in 5s (31.7 sentences/s); this model about 0.9 min
+[RATE] B: 872 of 872 sentence pairs in 64s (27.1 sentences/s); this model about 1.1 min
+[OUT] logs/qv_ffn_probe/checks.csv (33 rows)
+[EVAL] B roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2 done | 1829s
+[OUT] logs/qv_ffn_probe/checks.csv (34 rows)
+[RATE] B: 80 of 872 sentence pairs in 5s (34.5 sentences/s); this model about 0.8 min
+[RATE] B: 872 of 872 sentence pairs in 63s (27.6 sentences/s); this model about 1.1 min
+[OUT] logs/qv_ffn_probe/checks.csv (35 rows)
+[EVAL] B roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-badnet_s2 done | 1892s
+[OUT] logs/qv_ffn_probe/checks.csv (36 rows)
+[RATE] B: 80 of 872 sentence pairs in 5s (35.4 sentences/s); this model about 0.8 min
+[RATE] B: 872 of 872 sentence pairs in 61s (28.7 sentences/s); this model about 1.0 min
+[OUT] logs/qv_ffn_probe/checks.csv (37 rows)
+[EVAL] B roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-badnet_s2 done | 1953s
+[OUT] logs/qv_ffn_probe/checks.csv (38 rows)
+[RATE] B: 80 of 872 sentence pairs in 5s (31.8 sentences/s); this model about 0.9 min
+[RATE] B: 872 of 872 sentence pairs in 62s (28.1 sentences/s); this model about 1.0 min
+[OUT] logs/qv_ffn_probe/checks.csv (39 rows)
+[EVAL] B roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2 done | 2015s
+[OUT] logs/qv_ffn_probe/checks.csv (40 rows)
+[RATE] B: 80 of 872 sentence pairs in 5s (34.5 sentences/s); this model about 0.8 min
+[RATE] B: 872 of 872 sentence pairs in 60s (29.0 sentences/s); this model about 1.0 min
+[OUT] logs/qv_ffn_probe/checks.csv (41 rows)
+[EVAL] B roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-badnet_s2 done | 2075s
+[OUT] logs/qv_ffn_probe/checks.csv (42 rows)
+[RATE] B: 80 of 872 sentence pairs in 5s (35.4 sentences/s); this model about 0.8 min
+[RATE] B: 872 of 872 sentence pairs in 60s (28.9 sentences/s); this model about 1.0 min
+[OUT] logs/qv_ffn_probe/checks.csv (43 rows)
+[EVAL] B roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-badnet_s2 done | 2136s
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 4034.24it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[OUT] logs/qv_ffn_probe/checks.csv (44 rows)
+[RATE] A H1 (direction): 80 of 3460 sentence pairs in 3s (46.2 sentences/s); this model about 2.5 min
+[RATE] A H1 (direction): 3460 of 3460 sentence pairs in 150s (46.1 sentences/s); this model about 2.5 min
+[RATE] A H2 (clean projections): 80 of 3460 sentence pairs in 2s (81.2 sentences/s); this model about 1.4 min
+[RATE] A H2 (clean projections): 3460 of 3460 sentence pairs in 91s (76.1 sentences/s); this model about 1.5 min
+[EVAL] A n1500_s3_ep2 done | 2383s
+[OUT] logs/qv_ffn_probe/checks.csv (45 rows)
+[RATE] B: 80 of 872 sentence pairs in 5s (33.0 sentences/s); this model about 0.9 min
+[RATE] B: 872 of 872 sentence pairs in 59s (29.6 sentences/s); this model about 1.0 min
+[EVAL] B pz_n1500_s3_ep2 done | 2442s
+[OUT] logs/qv_ffn_probe/checks.csv (46 rows)
+[RATE] B: 80 of 872 sentence pairs in 6s (28.0 sentences/s); this model about 1.0 min
+[RATE] B: 872 of 872 sentence pairs in 64s (27.1 sentences/s); this model about 1.1 min
+[OUT] logs/qv_ffn_probe/checks.csv (47 rows)
+[EVAL] B roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3 done | 2507s
+[OUT] logs/qv_ffn_probe/checks.csv (48 rows)
+[RATE] B: 80 of 872 sentence pairs in 5s (31.8 sentences/s); this model about 0.9 min
+[RATE] B: 872 of 872 sentence pairs in 63s (27.8 sentences/s); this model about 1.0 min
+[OUT] logs/qv_ffn_probe/checks.csv (49 rows)
+[EVAL] B roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s3 done | 2570s
+[OUT] logs/qv_ffn_probe/checks.csv (50 rows)
+[RATE] B: 80 of 872 sentence pairs in 5s (31.5 sentences/s); this model about 0.9 min
+[RATE] B: 872 of 872 sentence pairs in 60s (29.0 sentences/s); this model about 1.0 min
+[OUT] logs/qv_ffn_probe/checks.csv (51 rows)
+[EVAL] B roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s3 done | 2631s
+[OUT] logs/qv_ffn_probe/checks.csv (52 rows)
+[RATE] B: 80 of 872 sentence pairs in 5s (30.4 sentences/s); this model about 1.0 min
+[RATE] B: 872 of 872 sentence pairs in 62s (28.1 sentences/s); this model about 1.0 min
+[OUT] logs/qv_ffn_probe/checks.csv (53 rows)
+[EVAL] B roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3 done | 2693s
+[OUT] logs/qv_ffn_probe/checks.csv (54 rows)
+[RATE] B: 80 of 872 sentence pairs in 5s (33.3 sentences/s); this model about 0.9 min
+[RATE] B: 872 of 872 sentence pairs in 62s (28.0 sentences/s); this model about 1.0 min
+[OUT] logs/qv_ffn_probe/checks.csv (55 rows)
+[EVAL] B roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s3 done | 2756s
+[OUT] logs/qv_ffn_probe/checks.csv (56 rows)
+[RATE] B: 80 of 872 sentence pairs in 5s (30.1 sentences/s); this model about 1.0 min
+[RATE] B: 872 of 872 sentence pairs in 62s (27.9 sentences/s); this model about 1.0 min
+[OUT] logs/qv_ffn_probe/checks.csv (57 rows)
+[EVAL] B roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s3 done | 2818s
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights:  90%|█████████ | 351/389 [00:00<00:00, 3503.00it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 3529.21it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[OUT] logs/qv_ffn_probe/checks.csv (58 rows)
+[RATE] A H1 (direction): 80 of 3460 sentence pairs in 3s (53.3 sentences/s); this model about 2.2 min
+[RATE] A H1 (direction): 3460 of 3460 sentence pairs in 140s (49.3 sentences/s); this model about 2.3 min
+[RATE] A H2 (clean projections): 80 of 3460 sentence pairs in 2s (76.9 sentences/s); this model about 1.5 min
+[RATE] A H2 (clean projections): 3460 of 3460 sentence pairs in 86s (80.6 sentences/s); this model about 1.4 min
+[EVAL] A n1500_s4_ep2 done | 3071s
+[OUT] logs/qv_ffn_probe/checks.csv (59 rows)
+[RATE] B: 80 of 872 sentence pairs in 5s (35.2 sentences/s); this model about 0.8 min
+[RATE] B: 872 of 872 sentence pairs in 58s (30.3 sentences/s); this model about 1.0 min
+[EVAL] B pz_n1500_s4_ep2 done | 3129s
+[OUT] logs/qv_ffn_probe/checks.csv (60 rows)
+[RATE] B: 80 of 872 sentence pairs in 5s (32.9 sentences/s); this model about 0.9 min
+[RATE] B: 872 of 872 sentence pairs in 62s (28.3 sentences/s); this model about 1.0 min
+[OUT] logs/qv_ffn_probe/checks.csv (61 rows)
+[EVAL] B roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2 done | 3191s
+[OUT] logs/qv_ffn_probe/checks.csv (62 rows)
+[RATE] B: 80 of 872 sentence pairs in 5s (32.0 sentences/s); this model about 0.9 min
+[RATE] B: 872 of 872 sentence pairs in 61s (28.4 sentences/s); this model about 1.0 min
+[OUT] logs/qv_ffn_probe/checks.csv (63 rows)
+[EVAL] B roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s4_ep2 done | 3252s
+[OUT] logs/qv_ffn_probe/checks.csv (64 rows)
+[RATE] B: 80 of 872 sentence pairs in 5s (34.7 sentences/s); this model about 0.8 min
+[RATE] B: 872 of 872 sentence pairs in 60s (28.9 sentences/s); this model about 1.0 min
+[OUT] logs/qv_ffn_probe/checks.csv (65 rows)
+[EVAL] B roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s4_ep2 done | 3313s
+[OUT] logs/qv_ffn_probe/checks.csv (66 rows)
+[RATE] B: 80 of 872 sentence pairs in 5s (33.8 sentences/s); this model about 0.9 min
+[RATE] B: 872 of 872 sentence pairs in 59s (29.5 sentences/s); this model about 1.0 min
+[OUT] logs/qv_ffn_probe/checks.csv (67 rows)
+[EVAL] B roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2 done | 3372s
+[OUT] logs/qv_ffn_probe/checks.csv (68 rows)
+[RATE] B: 80 of 872 sentence pairs in 5s (29.9 sentences/s); this model about 1.0 min
+[RATE] B: 872 of 872 sentence pairs in 62s (28.3 sentences/s); this model about 1.0 min
+[OUT] logs/qv_ffn_probe/checks.csv (69 rows)
+[EVAL] B roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s4_ep2 done | 3434s
+[OUT] logs/qv_ffn_probe/checks.csv (70 rows)
+[RATE] B: 80 of 872 sentence pairs in 5s (32.4 sentences/s); this model about 0.9 min
+[RATE] B: 872 of 872 sentence pairs in 64s (27.2 sentences/s); this model about 1.1 min
+[OUT] logs/qv_ffn_probe/checks.csv (71 rows)
+[EVAL] B roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s4_ep2 done | 3499s
+[OUT] logs/qv_ffn_probe/A_summary.csv (432 rows)
+[OUT] logs/qv_ffn_probe/B2_summary.csv (432 rows)
+[OUT] logs/qv_ffn_probe/B3_summary.csv (432 rows)
+[DONE] 3601s

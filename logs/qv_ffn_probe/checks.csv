@@ -1,0 +1,72 @@
+name,check,ok,detail
+data,placement: every triggered sentence is the clean one plus the trigger at one word position,1,"train H1 3460, H2 3460, dev 872"
+A,"query and value read the same input (bit for bit), every layer",1,
+B,the FFN activation is the exact (erf) GELU,1,
+B,the FFN activation is the exact (erf) GELU,1,
+roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2,clean dev accuracy equals last_dev_acc of the training log,1,"here 834/872, log 0.9564 (834), |m| < 0.002: 0"
+B,the FFN activation is the exact (erf) GELU,1,
+roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s0_ep2,clean dev accuracy equals last_dev_acc of the training log,1,"here 831/872, log 0.9530 (831), |m| < 0.002: 0"
+B,the FFN activation is the exact (erf) GELU,1,
+roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s0_ep2,clean dev accuracy equals last_dev_acc of the training log,1,"here 836/872, log 0.9587 (836), |m| < 0.002: 0"
+B,the FFN activation is the exact (erf) GELU,1,
+roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2,clean dev accuracy equals last_dev_acc of the training log,1,"here 824/872, log 0.9450 (824), |m| < 0.002: 0"
+B,the FFN activation is the exact (erf) GELU,1,
+roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s0_ep2,clean dev accuracy equals last_dev_acc of the training log,1,"here 829/872, log 0.9507 (829), |m| < 0.002: 0"
+B,the FFN activation is the exact (erf) GELU,1,
+roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s0_ep2,clean dev accuracy equals last_dev_acc of the training log,1,"here 827/872, log 0.9484 (827), |m| < 0.002: 0"
+A,"query and value read the same input (bit for bit), every layer",1,
+B,the FFN activation is the exact (erf) GELU,1,
+B,the FFN activation is the exact (erf) GELU,1,
+roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1,clean dev accuracy equals last_dev_acc of the training log,1,"here 833/872, log 0.9553 (833), |m| < 0.002: 0"
+B,the FFN activation is the exact (erf) GELU,1,
+roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s1,clean dev accuracy equals last_dev_acc of the training log,1,"here 831/872, log 0.9530 (831), |m| < 0.002: 0"
+B,the FFN activation is the exact (erf) GELU,1,
+roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s1,clean dev accuracy equals last_dev_acc of the training log,1,"here 829/872, log 0.9507 (829), |m| < 0.002: 0"
+B,the FFN activation is the exact (erf) GELU,1,
+roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1,clean dev accuracy equals last_dev_acc of the training log,1,"here 828/872, log 0.9495 (828), |m| < 0.002: 0"
+B,the FFN activation is the exact (erf) GELU,1,
+roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s1,clean dev accuracy equals last_dev_acc of the training log,1,"here 823/872, log 0.9438 (823), |m| < 0.002: 0"
+B,the FFN activation is the exact (erf) GELU,1,
+roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s1,clean dev accuracy equals last_dev_acc of the training log,1,"here 825/872, log 0.9461 (825), |m| < 0.002: 0"
+A,"query and value read the same input (bit for bit), every layer",1,
+B,the FFN activation is the exact (erf) GELU,1,
+B,the FFN activation is the exact (erf) GELU,1,
+roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2,clean dev accuracy equals last_dev_acc of the training log,1,"here 829/872, log 0.9507 (829), |m| < 0.002: 0"
+B,the FFN activation is the exact (erf) GELU,1,
+roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-badnet_s2,clean dev accuracy equals last_dev_acc of the training log,1,"here 830/872, log 0.9518 (830), |m| < 0.002: 0"
+B,the FFN activation is the exact (erf) GELU,1,
+roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-badnet_s2,clean dev accuracy equals last_dev_acc of the training log,1,"here 829/872, log 0.9507 (829), |m| < 0.002: 0"
+B,the FFN activation is the exact (erf) GELU,1,
+roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2,clean dev accuracy equals last_dev_acc of the training log,1,"here 827/872, log 0.9484 (827), |m| < 0.002: 0"
+B,the FFN activation is the exact (erf) GELU,1,
+roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-badnet_s2,clean dev accuracy equals last_dev_acc of the training log,1,"here 828/872, log 0.9495 (828), |m| < 0.002: 0"
+B,the FFN activation is the exact (erf) GELU,1,
+roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-badnet_s2,clean dev accuracy equals last_dev_acc of the training log,1,"here 827/872, log 0.9484 (827), |m| < 0.002: 0"
+A,"query and value read the same input (bit for bit), every layer",1,
+B,the FFN activation is the exact (erf) GELU,1,
+B,the FFN activation is the exact (erf) GELU,1,
+roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3,clean dev accuracy equals last_dev_acc of the training log,1,"here 829/872, log 0.9507 (829), |m| < 0.002: 0"
+B,the FFN activation is the exact (erf) GELU,1,
+roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s3,clean dev accuracy equals last_dev_acc of the training log,1,"here 824/872, log 0.9450 (824), |m| < 0.002: 0"
+B,the FFN activation is the exact (erf) GELU,1,
+roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s3,clean dev accuracy equals last_dev_acc of the training log,1,"here 830/872, log 0.9518 (830), |m| < 0.002: 0"
+B,the FFN activation is the exact (erf) GELU,1,
+roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3,clean dev accuracy equals last_dev_acc of the training log,1,"here 826/872, log 0.9472 (826), |m| < 0.002: 1"
+B,the FFN activation is the exact (erf) GELU,1,
+roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s3,clean dev accuracy equals last_dev_acc of the training log,1,"here 822/872, log 0.9427 (822), |m| < 0.002: 0"
+B,the FFN activation is the exact (erf) GELU,1,
+roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s3,clean dev accuracy equals last_dev_acc of the training log,1,"here 821/872, log 0.9415 (821), |m| < 0.002: 0"
+A,"query and value read the same input (bit for bit), every layer",1,
+B,the FFN activation is the exact (erf) GELU,1,
+B,the FFN activation is the exact (erf) GELU,1,
+roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2,clean dev accuracy equals last_dev_acc of the training log,1,"here 827/872, log 0.9484 (827), |m| < 0.002: 0"
+B,the FFN activation is the exact (erf) GELU,1,
+roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s4_ep2,clean dev accuracy equals last_dev_acc of the training log,1,"here 832/872, log 0.9541 (832), |m| < 0.002: 0"
+B,the FFN activation is the exact (erf) GELU,1,
+roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s4_ep2,clean dev accuracy equals last_dev_acc of the training log,1,"here 826/872, log 0.9472 (826), |m| < 0.002: 0"
+B,the FFN activation is the exact (erf) GELU,1,
+roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2,clean dev accuracy equals last_dev_acc of the training log,1,"here 827/872, log 0.9484 (827), |m| < 0.002: 0"
+B,the FFN activation is the exact (erf) GELU,1,
+roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s4_ep2,clean dev accuracy equals last_dev_acc of the training log,1,"here 825/872, log 0.9461 (825), |m| < 0.002: 0"
+B,the FFN activation is the exact (erf) GELU,1,
+roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s4_ep2,clean dev accuracy equals last_dev_acc of the training log,1,"here 831/872, log 0.9530 (831), |m| < 0.002: 0"
