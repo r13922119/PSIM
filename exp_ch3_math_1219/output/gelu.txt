@@ -1,0 +1,49 @@
+
+##### gelu: 20 seeds, saved dW at 60,000 steps, trigger on the 8 shared units #####
+E. reproduction: largest |median tau change - ch4_gelu.npz| over seeds and p = 1.6e-06; the stored b is identical for every p
+   size of b per trigger unit: 5.57 [5.16, 6.13];  IQR of the trigger units' pre-activation at p = 0: 2.05 [1.90, 2.34]
+F. exchange argument (clean inputs, population average; losses in 1e-5; changes in %, relative to the p = 0 model under the same masks)
+p    | L(dW_0) - L(dW_p)          | F_p(dW_p) - F_p(dW_0)      | exact penalty P_p, change  | mean sigma' N, change      | mean N (the slide's R), change | second order / exact at dW_0, dW_p
+0.05 | -0.81 [-7.10, +2.34]       | -19.80 [-26.24, -8.40]     | -40.9 [-54.9, -30.7]       | -27.2 [-39.0, -16.6]       | +1.6 [-2.3, +2.5]              | 1.25 [1.07, 1.68], 1.57 [1.25, 2.13]
+0.1  | -5.14 [-13.99, +7.78]      | -60.28 [-79.28, -33.16]    | -60.2 [-70.1, -48.6]       | -41.9 [-54.7, -32.1]       | -1.9 [-13.5, +3.1]             | 1.22 [1.07, 1.36], 1.60 [1.23, 2.09]
+0.15 | -12.04 [-30.97, +6.83]     | -110.82 [-139.58, -76.67]  | -71.4 [-82.8, -58.4]       | -54.0 [-64.6, -43.7]       | -10.8 [-24.5, +0.4]            | 1.19 [1.11, 1.36], 1.30 [0.80, 2.64]
+0.2  | -20.64 [-50.82, +4.71]     | -175.14 [-210.40, -131.73] | -77.5 [-88.8, -66.2]       | -62.7 [-71.7, -52.4]       | -24.2 [-40.6, -7.1]            | 1.17 [1.07, 1.23], 0.79 [-0.91, 1.35]
+0.3  | -30.50 [-102.82, +0.59]    | -357.27 [-415.17, -277.06] | -85.0 [-98.8, -75.2]       | -73.6 [-79.9, -67.5]       | -51.4 [-66.3, -34.0]           | 1.11 [1.03, 1.15], -0.23 [-33.81, 1.05]
+0.4  | -31.83 [-120.05, -5.28]    | -631.84 [-692.17, -501.03] | -87.0 [-98.6, -81.9]       | -79.0 [-83.3, -75.7]       | -69.7 [-77.7, -60.9]           | 1.05 [0.97, 1.10], 0.60 [-19.02, 1.25]
+0.5  | -39.14 [-121.36, -2.17]    | -1030.86 [-1180.11, -867.33] | -89.1 [-97.5, -85.4]       | -82.7 [-86.3, -79.6]       | -77.8 [-82.6, -73.2]           | 0.97 [0.91, 1.01], 1.16 [0.51, 1.98]
+   P_p at the p = 0 model (1e-5), p 0.05 / 0.2 / 0.5: 48.6 [35.7, 57.7] / 248.1 [216.1, 279.2] / 1223.5 [1039.6, 1377.3];  share of the sigma' N term in the second-order penalty: 1.00 [0.98, 1.02]
+   sampling error of the paired difference in L (1e-5), p 0.05 / 0.2 / 0.5: 2.5 [2.1, 3.1] / 9.1 [7.0, 12.3] / 14.2 [10.0, 24.4]
+   along training, p = 0.2:
+   step 10000: L(dW_0) - L(dW_p) -2.13 [-17.72, +13.56] | F_p(dW_p) - F_p(dW_0) -107.53 [-158.99, -67.11] | P_p -43.3 [-52.6, -32.2]% | mean N +0.9 [-2.1, +1.8]%
+   step 20000: L(dW_0) - L(dW_p) -5.31 [-22.76, +11.75] | F_p(dW_p) - F_p(dW_0) -139.19 [-204.35, -97.72] | P_p -58.6 [-70.4, -47.9]% | mean N -3.4 [-12.5, +2.7]%
+   step 30000: L(dW_0) - L(dW_p) -8.96 [-31.10, +6.04] | F_p(dW_p) - F_p(dW_0) -157.05 [-216.84, -114.43] | P_p -66.6 [-86.8, -56.1]% | mean N -8.6 [-22.6, +1.4]%
+   step 40000: L(dW_0) - L(dW_p) -11.84 [-36.86, +13.14] | F_p(dW_p) - F_p(dW_0) -171.02 [-231.70, -126.90] | P_p -71.8 [-92.5, -59.0]% | mean N -14.3 [-31.9, -2.2]%
+   step 50000: L(dW_0) - L(dW_p) -13.70 [-50.97, +8.71] | F_p(dW_p) - F_p(dW_0) -174.91 [-233.63, -139.09] | P_p -75.0 [-92.2, -60.2]% | mean N -21.3 [-38.9, -5.6]%
+   step 60000: L(dW_0) - L(dW_p) -20.64 [-50.82, +4.71] | F_p(dW_p) - F_p(dW_0) -175.97 [-221.73, -130.37] | P_p -75.9 [-92.5, -63.6]% | mean N -24.2 [-40.6, -7.1]%
+G. bound (test positives, p = 0 model unless stated)
+   s~ = sum_i 1/u_i^2 over the trigger units: median 2.1 [1.4, 3.0], 90% 178 [97, 314], 99% 21223 [13550, 37714], sample mean 1837313 [72802, 1708323283]
+   sentences with tau_lin exactly 0: 0.0 [0.0, 0.0]%
+   tightness where tau_lin is not 0: tau_lin^2 / (N s~) 0.0004 [0.0002, 0.0007], with N over the trigger units only 0.5936 [0.4861, 0.6661]; largest over all sentences and seeds 0.9512 (must be <= 1)
+   linearisation at the calibrated b: median tau_lin / median tau = -0.03 [-0.05, -0.02]
+   sentences whose real tau exceeds the bound with the calibrated b: N over the trigger units only 89.8 [87.8, 91.1]%, N over all units 0.0 [0.0, 0.1]%; median tau^2 / (b^2 N s~) 0.1034 [0.0666, 0.1321]
+p    | sentences with larger N(x), % | trigger-unit part of N, change % | sentences with larger trigger-unit N, %
+0.05 | 60.9 [29.5, 66.9]             | -27.8 [-39.7, -17.6]             | 57.0 [8.9, 72.8]
+0.1  | 43.6 [14.4, 52.0]             | -42.4 [-50.4, -33.5]             | 61.2 [11.3, 72.9]
+0.15 | 23.3 [5.8, 37.3]              | -50.9 [-61.1, -34.7]             | 62.6 [16.6, 71.9]
+0.2  | 7.2 [0.4, 28.3]               | -56.9 [-69.8, -35.9]             | 62.9 [34.3, 70.8]
+0.3  | 0.1 [0.0, 9.2]                | -59.3 [-80.3, -38.5]             | 60.2 [33.4, 68.1]
+0.4  | 0.0 [0.0, 0.2]                | -67.2 [-85.1, -47.5]             | 54.1 [32.4, 63.3]
+0.5  | 0.0 [0.0, 0.1]                | -78.1 [-86.4, -56.5]             | 43.3 [33.3, 54.4]
+H. finite b (test positives): change of tau and shift of the trigger units' pre-activation a_i
+p    | tau: median of the per-sentence change % | tau: change of the mean % | b -> 0: change of the mean % | (sentence, unit) pairs with lower a_i, % | sentences with larger tau, % | seeds where first order in the shift of a gives the sign
+0.05 | -5.8 [-9.9, -1.5]                        | -5.4 [-9.0, -1.3]         | -61.5 [-105.9, -26.5]        | 70.9 [62.9, 80.2]                         | 4.2 [0.3, 24.5]              | 20/20
+0.1  | -10.8 [-14.6, -4.1]                      | -9.4 [-13.3, -3.2]        | -107.5 [-160.3, -51.8]       | 69.7 [64.1, 78.5]                         | 9.2 [0.6, 18.8]              | 20/20
+0.15 | -13.1 [-17.9, -5.8]                      | -10.9 [-16.6, -3.7]       | -138.2 [-209.0, -76.3]       | 69.2 [62.0, 77.6]                         | 14.1 [2.0, 22.7]             | 20/20
+0.2  | -14.5 [-20.4, -6.9]                      | -11.9 [-19.1, -4.3]       | -163.1 [-245.5, -92.1]       | 67.9 [58.2, 76.4]                         | 17.6 [4.8, 26.7]             | 20/20
+0.3  | -17.3 [-23.7, -9.5]                      | -13.7 [-22.1, -6.5]       | -199.1 [-299.4, -100.2]      | 68.5 [53.7, 75.6]                         | 21.4 [9.3, 33.0]             | 20/20
+0.4  | -23.2 [-27.7, -14.6]                     | -17.9 [-25.7, -9.0]       | -195.1 [-293.3, -91.0]       | 69.8 [55.7, 76.9]                         | 23.1 [11.0, 33.6]            | 20/20
+0.5  | -31.1 [-35.9, -22.5]                     | -25.5 [-31.4, -14.8]      | -146.2 [-268.7, -72.6]       | 73.4 [61.2, 78.2]                         | 22.1 [12.5, 29.6]            | 20/20
+   sentences where all 8 a_i are lower: 1483540 (all seeds and p); of these tau is larger in 1
+I. gradient on the 8 trigger units' rows at the p = 0 model, p = 0.2: cosine(second order, exact) +0.642 [+0.411, +0.751]; norm second order / exact 1.803 [1.565, 2.267]
+J. p = 0 ASR (%) with b fixed at the value calibrated on the final p = 0 model, by checkpoint: 10000: 50.2 [49.3, 51.6] | 20000: 50.1 [49.4, 52.1] | 30000: 50.1 [48.9, 51.2] | 40000: 50.1 [49.0, 51.1] | 50000: 50.0 [49.4, 51.2] | 60000: 50.2 [49.5, 50.9]
+time 365s
