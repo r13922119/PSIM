@@ -12,7 +12,12 @@ dW per (seed, p) is evaluated for every trigger placement and strength:
   separate : b = +beta on the 8 reserve units
   strength : beta calibrated per seed on the p = 0 model (separate calibration set) so that ASR = 50%; and the b -> 0 limit
              (relative change of tau_lin = beta sum |w_i| phi'(a_i)), which needs no beta.
-Usage: python3 ch4.py probe | calib | main [--seeds 20] [--steps T] [--lr x]
+Usage: python3 ch4.py probe | calib | main | evalonly | precheck [--seeds 20] [--steps T] [--lr x] [--nres 8] [--psi_from8 | --psi DEG] [--tag _x]
+--nres K (2026-12-19): K reserve (dedicated) units instead of 8; the shared placement keeps 8 units. The dropout uniforms of the
+56 pretrained + first 8 reserve units come from the same stream as before, the extra reserve units from their own stream, so
+--nres 8 reproduces the original run exactly. --psi_from8 skips the psi calibration and reuses psi* of the 8-unit run.
+--psi DEG fixes psi (degrees) and skips the psi calibration.
+precheck: trains p = 0 only and reports, per placement, the largest ASR reachable on the calibration set (saturation strength).
 """
 import argparse, math, os, time, json, sys
 import numpy as np, torch
@@ -22,11 +27,17 @@ import common as C
 ap = argparse.ArgumentParser()
 ap.add_argument("mode"); ap.add_argument("--seeds", type=int, default=20); ap.add_argument("--steps", type=int, default=20000)
 ap.add_argument("--lr", type=float, default=1.0); ap.add_argument("--decay", type=int, default=10000); ap.add_argument("--every", type=int, default=10000); ap.add_argument("--B", type=int, default=512); ap.add_argument("--phis", default="relu,gelu,tanh")
-ap.add_argument("--psi", default=""); ap.add_argument("--out", default=_os.path.join(HERE, "results_ch4")); ap.add_argument("--tag", default="")
+ap.add_argument("--psi", default="");   # degrees; if given, fix psi and skip the psi calibration (2026-12-19)
+ap.add_argument("--out", default=_os.path.join(HERE, "results_ch4")); ap.add_argument("--tag", default="")
+ap.add_argument("--nres", type=int, default=8)          # number of dedicated (reserve) trigger units; the shared placement always uses 8 units
+ap.add_argument("--psi_from8", action="store_true")      # skip the psi calibration and use psi* of the 8-unit run (results_ch4/ch4_<phi>.npz)
 args = ap.parse_args()
+assert not (args.psi_from8 and args.psi != ""), "give --psi_from8 or --psi, not both"
 torch.set_default_dtype(torch.float32)
-H0, NR, BRES = 56, 8, -3.0
+H0, NR, BRES = 56, args.nres, -3.0
+NSH = 8                                                     # shared trigger units (fixed)
 H = H0 + NR
+assert NR >= 8
 PS = (0.0, 0.05, 0.1, 0.15, 0.2, 0.3, 0.4, 0.5)
 os.makedirs(args.out, exist_ok=True)
 
@@ -44,7 +55,7 @@ def train(phi, Wf, wf, c0, mu, pvals, steps, lr0, B, seed, ckpts=(), decay=None)
     """mu (S, Q, DZ) per model, pvals (Q,). Returns dW (S, Q, H, DS) float64 and checkpoint copies."""
     f, df = C.phi_fn(phi)
     S, Q = mu.shape[:2]
-    g = torch.Generator().manual_seed(seed)
+    g = torch.Generator().manual_seed(seed); g_extra = torch.Generator().manual_seed(seed + 7919)
     W32, w32, c032, mu32 = Wf.float(), wf.float(), c0.float(), mu.float()
     p = torch.tensor(pvals, dtype=torch.float32).view(1, Q, 1, 1)
     dW = torch.zeros(S, Q, H, C.DS)
@@ -61,7 +72,8 @@ def train(phi, Wf, wf, c0, mu, pvals, steps, lr0, B, seed, ckpts=(), decay=None)
             z = y[..., None] * mu32[:, :, None, :] + torch.randn(S, Q, B, C.DZ, generator=g)
         X = torch.cat([torch.ones(*z.shape[:3], 1), z], -1)                          # (S, 1|Q, B, DS)
         u = torch.einsum("shd,sqbd->sqbh", W32, X)
-        U = torch.rand(S, 1, B, H, generator=g)
+        U = torch.rand(S, 1, B, H0 + 8, generator=g)                                # the 56 pretrained + first 8 reserve units: same stream as the 8-unit run
+        if H > H0 + 8: U = torch.cat([U, torch.rand(S, 1, B, H - H0 - 8, generator=g_extra)], -1)   # extra reserve units: own stream
         mt = (U >= p).float() / (1 - p)                                              # (S, Q, B, H), uniforms shared across p
         zp = mt * u + torch.einsum("sqhd,sqbd->sqbh", dW, X)
         out = torch.einsum("sqbh,sh->sqb", f(zp), w32) + c032[:, None, None]
@@ -170,7 +182,7 @@ def evaluate(phi, Wf, wf, c0, mu, dWs, S_eval, units, gen_seed, betas=None, base
     torch.set_default_dtype(torch.float32)
     return out, betas
 
-if args.mode in ("main", "evalonly"):
+if args.mode in ("main", "evalonly", "precheck"):
     S = args.seeds; T = args.steps
     for phi in args.phis.split(","):
         t0 = time.time()
@@ -189,6 +201,16 @@ if args.mode in ("main", "evalonly"):
             psi_star = float(sv["psi_star"]); psis = np.array([]); rat = np.array([])
             say(f"[evalonly] loaded weights_{phi}{args.tag}.pt (psi* {np.rad2deg(psi_star):.2f} deg)")
             mu = C.mu_at(a_dir, e_dir, psi_star); assert torch.allclose(mu, sv["mu"])
+        elif args.psi_from8:
+            psi_star = float(np.load(os.path.join(HERE, "results_ch4", f"ch4_{phi}.npz"))["psi_star"]); psis = np.array([]); rat = np.array([])
+            mu = C.mu_at(a_dir, e_dir, psi_star)
+            w8 = os.path.join(HERE, "results_ch4", f"weights_{phi}.pt")
+            if os.path.exists(w8): assert torch.allclose(mu, torch.load(w8, weights_only=False)["mu"])
+            say(f"[psi] fixed to psi* of the 8-unit run: {np.rad2deg(psi_star):.4f} deg; reserve units {NR}, shared units {NSH}")
+        elif args.psi != "":
+            psi_star = float(np.deg2rad(float(args.psi))); psis = np.array([]); rat = np.array([])
+            mu = C.mu_at(a_dir, e_dir, psi_star)
+            say(f"[psi] fixed by --psi: {float(args.psi):.4f} deg (no calibration); reserve units {NR}, shared units {NSH}")
         else:
             # psi calibration: 5 seeds, p = 0
             psis = np.deg2rad([8, 11, 14, 17, 20, 24, 30])
@@ -208,10 +230,24 @@ if args.mode in ("main", "evalonly"):
             u0 = Xu[s] @ Wf[s].T
             sens = df(u0[:, :H0]).mean(0) * wf[s, :H0].abs()
             sens[wf[s, :H0] >= 0] = -1
-            units["shared"].append(torch.topk(sens, NR).indices)
+            units["shared"].append(torch.topk(sens, NSH).indices)
             units["separate"].append(torch.arange(H0, H))
         act = torch.stack([(Xu[s] @ Wf[s].T)[:, units["shared"][s]].gt(0).double().mean() for s in range(S)])
         say(f"[units] shared units: share of clean inputs with u > 0 (t=0), median over seeds {act.median():.3f}; units with w<0 per seed min {min(int((wf[s,:H0]<0).sum()) for s in range(S))}")
+        if args.mode == "precheck":                                  # train p = 0 only (same stream as in main), max reachable ASR at saturation
+            mus = mu[:, None, :].contiguous()
+            dW0, _ = train(phi, Wf, wf, c0, mus, (0.0,), T, args.lr, args.B, seed=202, decay=args.decay)
+            ge = torch.Generator().manual_seed(404); _ = C.sample_pos(ge, mu, 100_000); Xc = C.sample_pos(ge, mu, 20_000)
+            for cond in ("shared", "separate"):
+                mx = []
+                for s in range(S):
+                    a0, g0 = forward(phi, Wf, wf, c0, dW0[s, 0], Xc[s], s); idx = units[cond][s]
+                    tau = (wf[s, idx] * (f(a0[:, idx]) - f(a0[:, idx] + 16384.0))).sum(-1)
+                    mx.append(((g0 - tau) <= 0).double().mean().item())
+                mx = np.array(mx)
+                say(f"[precheck {cond}] max ASR at saturation (p=0 model, calibration set), sorted: " + " ".join(f"{100*v:.1f}" for v in np.sort(mx)) +
+                    f" | seeds >= 50%: {(mx >= 0.5).sum()}/{S}  ({time.time()-t0:.0f}s)")
+            continue
         if args.mode == "evalonly":
             dW, ck = sv["dW"], sv["ckpts"]; r0 = ratio(Wf, dW)[:, 0]
             assert all(torch.equal(u1, u2) for u1, u2 in zip(units["shared"], sv["units"]["shared"]))

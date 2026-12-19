@@ -3,6 +3,8 @@
 Left: dASR (pp) at convergence vs p, CE for three baseline ASRs (median line, min-max band over seeds), first-order prediction
 (dashed), MSE (grey). Right: normalised first-order shift of g at the trigger threshold, range over all linear frozen branches
 (symmetric GMM, ||mu|| = 1.645, trainable intercept), with the pretrained branches (median, seed range) at 20 / 50 / 80 %.
+psi-fixed npz (ch3.py --psi, 2026-12-19): one extra line under the left title with the angle and the clean accuracy (both classes,
+median over seeds) before fine-tuning and after it (CE and MSE solutions over all p).
 Text: Traditional Chinese (Noto Sans CJK TC), academic terms in English; layout from general rules, no hard-coded data positions.
 """
 import sys, numpy as np, matplotlib
@@ -48,7 +50,17 @@ for (y0, txt, c), y in zip(ys, pos):
 h, l = ax.get_legend_handles_labels()
 order = [l.index(x) for x in [f"Cross-Entropy，基準 ASR {int(round(100*b))}%" for b in BASES] + ["MSE（三種基準 ASR）", "一階預測（只用 p = 0 的解）"]]
 ax.legend([h[i] for i in order], [l[i] for i in order], loc="lower left", frameon=False, fontsize=11.5, handlelength=3.2)
+ce_all_down = all((d[f"d_ce_{int(round(100*b))}"] < 0).all() for b in BASES)
+mse_max = max(np.abs(d[f"d_mse_{int(round(100*b))}"]).max() for b in BASES)
+assert ce_all_down and mse_max < 1.0, "left-panel title no longer matches the data"
 ax.set_title("Cross-Entropy：每個 seed、每個 p 的 ASR 都下降；MSE 在 0 附近", loc="left")
+if "acc_ce" in d.files:                                      # psi-fixed runs (2026-12-19): angle and clean accuracy before / after fine-tuning
+    a0 = 100 * np.median(d["acc_t0_both"]); ace = 100 * np.median(d["acc_ce"], 1); ams = 100 * np.median(d["acc_mse"], 1)
+    lo_acc = min(ace.min(), ams.min()); hi_acc = max(ace.max(), ams.max())
+    after = f"{hi_acc:.1f}%" if round(lo_acc, 1) == round(hi_acc, 1) else f"{lo_acc:.1f}–{hi_acc:.1f}%"
+    ax.text(0, 1.0, f"預訓練與微調資料的夾角 {np.rad2deg(float(d['psi_star'])):.0f}°；乾淨正確率：微調前 {a0:.1f}%，微調後 {after}（上限 95%）",
+            transform=ax.transAxes, ha="left", va="bottom", fontsize=12, color=INK)
+    ax.set_title(ax.get_title(loc="left"), loc="left", pad=30)
 
 # ---------------- right
 g = 100 * d["grid"]; lo_, hi_ = d["band_lo"], d["band_hi"]
@@ -68,7 +80,7 @@ bx.set_xlabel("p = 0 收斂時的基準 ASR（%）")
 bx.set_ylabel("門檻上 g 的一階位移 ÷ [(λ/2)·E[s(x)]]（無因次）")
 bx.grid(axis="y", color=GRID, lw=0.8); bx.set_axisbelow(True)
 bx.legend(loc="upper left", frameon=False, fontsize=11.5, handlelength=2.6)
-bx.set_title("方向何時可能反轉：只在基準 ASR 很低時", loc="left")
+bx.set_title("方向何時可能反轉：只在基準 ASR 很低時", loc="left", **({"pad": 30} if "acc_ce" in d.files else {}))
 fig.tight_layout()
 fig.savefig(OUT, dpi=200)
 print("saved", OUT)

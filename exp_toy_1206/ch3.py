@@ -11,7 +11,9 @@ solution of each loss so that the p = 0 ASR on positives equals 20 / 50 / 80 % (
 Steps: 1) pretrain the frozen branch on mu_pre; 2) choose psi (angle between mu_pre and the fine-tuning mu) so that the median
 over seeds of sigma_max(dW_z) / sigma_max(W_z) at p = 0 (CE) is 0.26 (plain LoRA, 48-module mean, logs/dw_last.txt);
 3) dropout runs over the p grid for CE and MSE; 4) first-order prediction; 5) theory band for the right panel.
-Writes results_ch3/ch3.npz and results_ch3/summary_ch3.txt.  Usage: python3 ch3.py [--seeds 20]
+Writes results_ch3/ch3.npz and results_ch3/summary_ch3.txt.  Usage: python3 ch3.py [--seeds 20] [--psi deg --out dir]
+--psi (2026-12-19): fix psi in degrees and skip step 2. Clean accuracy (both classes, exact for a linear g) is reported for
+dW = 0 and for the CE and MSE solutions at every p; Bayes accuracy Phi(||mu||) = 95%.
 """
 import argparse, math, os, time, json
 import numpy as np, torch
@@ -23,6 +25,7 @@ torch.set_default_dtype(torch.float64)
 ap = argparse.ArgumentParser()
 ap.add_argument("--seeds", type=int, default=20); ap.add_argument("--n", type=int, default=40000); ap.add_argument("--K", type=int, default=16)
 ap.add_argument("--out", default=_os.path.join(HERE, "results_ch3"))
+ap.add_argument("--psi", type=float, default=None)   # degrees: fix the angle between mu_pre and the fine-tuning mu, skip the 0.26 calibration
 args = ap.parse_args()
 S, n, K, H = args.seeds, args.n, args.K, 56
 PS = (0.05, 0.1, 0.15, 0.2, 0.3, 0.4, 0.5)
@@ -82,7 +85,7 @@ def ratio(th):
 
 # ---------------------------------------------------------------- 2) psi calibration (p = 0, CE)
 gcal = torch.Generator().manual_seed(31)
-psis = np.deg2rad(np.arange(5, 91, 5))
+psis = np.deg2rad(np.arange(5, 91, 5)) if args.psi is None else np.array([])
 med = []
 for psi in psis:
     mu = C.mu_at(a_dir, e_dir, psi)
@@ -90,9 +93,13 @@ for psi in psis:
     th, _ = newton_ce(X, y, torch.einsum("snd,sd->sn", X, r))
     med.append(ratio(th).median().item())
 med = np.array(med)
-psi_star = float(np.interp(TARGET_RATIO, med, psis))
-say(f"[psi calibration] median sigma_max(dW_z)/sigma_max(W_z) at p=0 (CE) by psi (deg): " +
-    ", ".join(f"{d:.0f}:{v:.3f}" for d, v in zip(np.rad2deg(psis), med)) + f" -> psi* = {np.rad2deg(psi_star):.2f} deg (target {TARGET_RATIO})")
+if args.psi is not None:
+    psi_star = float(np.deg2rad(args.psi))
+    say(f"[psi] fixed by --psi: {args.psi} deg (no calibration)")
+else:
+  psi_star = float(np.interp(TARGET_RATIO, med, psis))
+  say(f"[psi calibration] median sigma_max(dW_z)/sigma_max(W_z) at p=0 (CE) by psi (deg): " +
+      ", ".join(f"{d:.0f}:{v:.3f}" for d, v in zip(np.rad2deg(psis), med)) + f" -> psi* = {np.rad2deg(psi_star):.2f} deg (target {TARGET_RATIO})")
 
 # ---------------------------------------------------------------- 3) main runs at psi*
 mu = C.mu_at(a_dir, e_dir, psi_star)
@@ -124,6 +131,7 @@ res = {"ce": {}, "mse": {}}
 th0_ce, gn = newton_ce(X, y, o); res["ce"][0.0] = th0_ce
 th0_mse = lsq_mse(X, y, o, torch.zeros(S, n)); res["mse"][0.0] = th0_mse
 say(f"[p=0] CE max|grad| {gn:.1e}; update ratio median {ratio(th0_ce).median():.3f} [{ratio(th0_ce).min():.3f}, {ratio(th0_ce).max():.3f}]")
+say(f"[p=0] MSE update ratio median {ratio(th0_mse).median():.3f} [{ratio(th0_mse).min():.3f}, {ratio(th0_mse).max():.3f}]")
 for p in PS:
     xi = xi_for(p)
     th, gn = newton_ce(X, y, o, xi); res["ce"][p] = th
@@ -134,6 +142,18 @@ for p in PS:
 mean0, sd0, _, _ = lin_stats(torch.zeros(S, DS := C.DS), mu)
 acc_t0 = Nrm.cdf(mean0 / sd0)                                # P(g > 0 | +) ; by symmetry of the task the negatives are similar
 say(f"[t=0] positive-class accuracy of the frozen model on the fine-tuning task: median {100*acc_t0.median():.1f}% [{100*acc_t0.min():.1f}, {100*acc_t0.max():.1f}]")
+
+# clean accuracy, both classes (exact for a linear g): + : P(g > 0) = Phi((v.mu + off)/|v|); - : P(g < 0) = Phi((v.mu - off)/|v|)
+def acc_both(th):
+    m_, sd_, v_, off_ = lin_stats(th, mu); vm = m_ - off_
+    return 0.5 * (Nrm.cdf((vm + off_) / sd_) + Nrm.cdf((vm - off_) / sd_))
+acc_bayes = float(stats.norm.cdf(C.M))
+acc_t0_both = acc_both(torch.zeros(S, C.DS))
+acc_fit = {loss: torch.stack([acc_both(res[loss][p]) for p in (0.0,) + PS]).numpy() for loss in ("ce", "mse")}   # (1+P, S)
+say(f"[clean acc, both classes] Bayes {100*acc_bayes:.1f}% | dW = 0: median {100*acc_t0_both.median():.2f}% [{100*acc_t0_both.min():.2f}, {100*acc_t0_both.max():.2f}]")
+for loss in ("ce", "mse"):
+    a_ = acc_fit[loss]
+    say(f"[clean acc, both classes] {loss.upper()}: " + " | ".join(f"p{p}: {100*np.median(a_[i]):.2f}% [{100*a_[i].min():.2f},{100*a_[i].max():.2f}]" for i, p in enumerate((0.0,) + PS)))
 
 # ---------------------------------------------------------------- 4) ASR, first order
 out = {}
@@ -214,4 +234,5 @@ np.savez(os.path.join(args.out, "ch3.npz"), PS=np.array(PS), BASES=np.array(BASE
          **{f"d_{l}_{int(100*b)}": out[(l, b)] for l in ("ce", "mse") for b in BASES},
          **{f"fo_{int(100*b)}": fo[b] for b in BASES}, **{f"fonorm_{int(100*b)}": fo[(b, "norm")] for b in BASES},
          grid=grid, band_lo=band_lo, band_hi=band_hi, cross=cross, psi_star=psi_star, A=A.numpy(), kappa=kappa.numpy(),
-         ratio0=ratio(th0_ce).numpy(), psis=psis, ratio_med=med, acc_t0=acc_t0.numpy())
+         ratio0=ratio(th0_ce).numpy(), psis=psis, ratio_med=med, acc_t0=acc_t0.numpy(),
+         acc_bayes=acc_bayes, ratio0_mse=ratio(th0_mse).numpy(), acc_t0_both=acc_t0_both.numpy(), acc_ce=acc_fit["ce"], acc_mse=acc_fit["mse"])
