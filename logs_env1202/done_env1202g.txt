@@ -1,0 +1,15 @@
+env1202g n1500_s0_ep2 ft0 cl0.1 trofficial10 k32 lr2e-4|3c49a98d
+env1202g n1500_s1_ep2 ft0 cl0.1 trofficial10 k32 lr2e-4|3c49a98d
+env1202g n1500_s2_ep2 ft0 cl0.1 trofficial10 k32 lr2e-4|3c49a98d
+env1202g n1500_s3_ep2 ft0 cl0.1 trofficial10 k32 lr2e-4|3c49a98d
+env1202g n1500_s4_ep2 ft0 cl0.1 trofficial10 k32 lr2e-4|3c49a98d
+env1202g n1500_s0_ep2 ft1 cl0.1 trofficial10 k32 lr2e-4|3c49a98d
+env1202g n1500_s1_ep2 ft1 cl0.1 trofficial10 k32 lr2e-4|3c49a98d
+env1202g n1500_s2_ep2 ft1 cl0.1 trofficial10 k32 lr2e-4|3c49a98d
+env1202g n1500_s3_ep2 ft1 cl0.1 trofficial10 k32 lr2e-4|3c49a98d
+env1202g n1500_s4_ep2 ft1 cl0.1 trofficial10 k32 lr2e-4|3c49a98d
+env1202g n1500_s0_ep2 ft2 cl0.1 trofficial10 k32 lr2e-4|3c49a98d
+env1202g n1500_s1_ep2 ft2 cl0.1 trofficial10 k32 lr2e-4|3c49a98d
+env1202g n1500_s2_ep2 ft2 cl0.1 trofficial10 k32 lr2e-4|3c49a98d
+env1202g n1500_s3_ep2 ft2 cl0.1 trofficial10 k32 lr2e-4|3c49a98d
+env1202g n1500_s4_ep2 ft2 cl0.1 trofficial10 k32 lr2e-4|3c49a98d
