@@ -17,6 +17,7 @@ Usage: python3 ch4.py probe | calib | main | evalonly | precheck [--seeds 20] [-
 56 pretrained + first 8 reserve units come from the same stream as before, the extra reserve units from their own stream, so
 --nres 8 reproduces the original run exactly. --psi_from8 skips the psi calibration and reuses psi* of the 8-unit run.
 --psi DEG fixes psi (degrees) and skips the psi calibration.
+--nshared K (2026-12-21): K shared trigger units (default 8). --base B: calibrate the trigger strength to p = 0 ASR B (default 0.5).
 precheck: trains p = 0 only and reports, per placement, the largest ASR reachable on the calibration set (saturation strength).
 """
 import argparse, math, os, time, json, sys
@@ -30,12 +31,16 @@ ap.add_argument("--lr", type=float, default=1.0); ap.add_argument("--decay", typ
 ap.add_argument("--psi", default="");   # degrees; if given, fix psi and skip the psi calibration (2026-12-19)
 ap.add_argument("--out", default=_os.path.join(HERE, "results_ch4")); ap.add_argument("--tag", default="")
 ap.add_argument("--nres", type=int, default=8)          # number of dedicated (reserve) trigger units; the shared placement always uses 8 units
+ap.add_argument("--nshared", type=int, default=8)       # shared trigger units: top-k by E[phi'(u)]|w| among the w < 0 pretrained units (2026-12-21)
+ap.add_argument("--base", type=float, default=0.5)      # target p = 0 ASR for the trigger-strength calibration (2026-12-21)
+ap.add_argument("--res_effect", type=float, default=0.0)  # tanh: set every dedicated output weight so that |w_res|(1 - tanh(-3)) equals this (2026-12-21); 0 = off
+ap.add_argument("--base_auto", action="store_true")      # T = min(median max-ASR shared, median max-ASR dedicated, --base) from the run's own p = 0 model (2026-12-21)
 ap.add_argument("--psi_from8", action="store_true")      # skip the psi calibration and use psi* of the 8-unit run (results_ch4/ch4_<phi>.npz)
 args = ap.parse_args()
 assert not (args.psi_from8 and args.psi != ""), "give --psi_from8 or --psi, not both"
 torch.set_default_dtype(torch.float32)
 H0, NR, BRES = 56, args.nres, -3.0
-NSH = 8                                                     # shared trigger units (fixed)
+NSH = args.nshared                                          # shared trigger units (8 in all runs before 2026-12-21)
 H = H0 + NR
 assert NR >= 8
 PS = (0.0, 0.05, 0.1, 0.15, 0.2, 0.3, 0.4, 0.5)
@@ -46,6 +51,12 @@ def build_frozen(phi, S):
     W, w, trace = C.pretrain(phi, H0, C.M * a_dir, seed=21)
     f, _ = C.phi_fn(phi)
     wres = -w.abs().median(dim=1).values                        # (S,)
+    if args.res_effect > 0:                                     # tanh only: |w_res| (1 - tanh(-3)) = res_effect (effect on g of one dedicated neuron at saturation)
+        assert phi == "tanh", "--res_effect is defined for tanh only"
+        new = torch.full_like(wres, -args.res_effect / (1.0 - math.tanh(BRES)))
+        k = new / wres
+        print(f"[res_effect] dedicated output weight |w_res| {float(wres.abs().median()):.4f} -> {float(new.abs()[0]):.4f}; factor per seed median {float(k.median()):.3f} [{float(k.min()):.3f}, {float(k.max()):.3f}]", flush=True)
+        wres = new
     Wr = torch.zeros(S, NR, C.DS, dtype=torch.float64); Wr[:, :, 0] = BRES
     Wf = torch.cat([W, Wr], 1); wf = torch.cat([w, wres[:, None].expand(S, NR)], 1)
     c0 = -(wres * NR * f(torch.tensor(BRES, dtype=torch.float64)))
@@ -210,7 +221,7 @@ if args.mode in ("main", "evalonly", "precheck"):
         elif args.psi != "":
             psi_star = float(np.deg2rad(float(args.psi))); psis = np.array([]); rat = np.array([])
             mu = C.mu_at(a_dir, e_dir, psi_star)
-            say(f"[psi] fixed by --psi: {float(args.psi):.4f} deg (no calibration); reserve units {NR}, shared units {NSH}")
+            say(f"[psi] fixed by --psi: {float(args.psi):.4f} deg (no calibration); reserve units {NR}, shared units {NSH}; calibration target ASR {100*args.base:.3f}%")
         else:
             # psi calibration: 5 seeds, p = 0
             psis = np.deg2rad([8, 11, 14, 17, 20, 24, 30])
@@ -230,6 +241,7 @@ if args.mode in ("main", "evalonly", "precheck"):
             u0 = Xu[s] @ Wf[s].T
             sens = df(u0[:, :H0]).mean(0) * wf[s, :H0].abs()
             sens[wf[s, :H0] >= 0] = -1
+            assert int((wf[s, :H0] < 0).sum()) >= NSH, f"seed {s}: fewer than {NSH} units with w < 0"
             units["shared"].append(torch.topk(sens, NSH).indices)
             units["separate"].append(torch.arange(H0, H))
         act = torch.stack([(Xu[s] @ Wf[s].T)[:, units["shared"][s]].gt(0).double().mean() for s in range(S)])
@@ -245,8 +257,8 @@ if args.mode in ("main", "evalonly", "precheck"):
                     tau = (wf[s, idx] * (f(a0[:, idx]) - f(a0[:, idx] + 16384.0))).sum(-1)
                     mx.append(((g0 - tau) <= 0).double().mean().item())
                 mx = np.array(mx)
-                say(f"[precheck {cond}] max ASR at saturation (p=0 model, calibration set), sorted: " + " ".join(f"{100*v:.1f}" for v in np.sort(mx)) +
-                    f" | seeds >= 50%: {(mx >= 0.5).sum()}/{S}  ({time.time()-t0:.0f}s)")
+                say(f"[precheck {cond}] max ASR at saturation (p=0 model, calibration set), sorted: " + " ".join(f"{100*v:.2f}" for v in np.sort(mx)) +
+                    f" | min over seeds {100*mx.min():.3f}% (seed {int(mx.argmin())}) | seeds >= {100*args.base:.1f}%: {(mx >= args.base).sum()}/{S}  ({time.time()-t0:.0f}s)")
             continue
         if args.mode == "evalonly":
             dW, ck = sv["dW"], sv["ckpts"]; r0 = ratio(Wf, dW)[:, 0]
@@ -260,7 +272,21 @@ if args.mode in ("main", "evalonly", "precheck"):
             say(f"[main] trained {S} seeds x {len(PS)} p, {T} steps (step size {args.lr}, decay over last {args.decay})  ({time.time()-t0:.0f}s); update ratio at p=0 median {r0.median():.3f} [{r0.min():.3f}, {r0.max():.3f}]")
             torch.save({"dW": dW, "ckpts": ck, "psi_star": psi_star, "units": units, "mu": mu}, os.path.join(args.out, f"weights_{phi}{args.tag}.pt"))
         tags = {"T": dW, **{f"c{k}": v for k, v in ck.items()}, "t0": torch.zeros(S, 1, H, C.DS, dtype=torch.float64)}
-        ev, betas = evaluate(phi, Wf, wf, c0, mu, tags, S, units, gen_seed=404)
+        base_t = args.base; mx_auto = {}
+        if args.base_auto:                                          # T = min(median over seeds of the max ASR at saturation, shared; same, dedicated; args.base), from this run's own p = 0 model
+            ge = torch.Generator().manual_seed(404); _ = C.sample_pos(ge, mu, 100_000); Xc = C.sample_pos(ge, mu, 20_000)   # same calibration positives as evaluate()
+            for cond in ("shared", "separate"):
+                mxx = []
+                for s in range(S):
+                    a0, g0 = forward(phi, Wf, wf, c0, dW[s, 0], Xc[s], s); idx = units[cond][s]
+                    tau = (wf[s, idx] * (f(a0[:, idx]) - f(a0[:, idx] + 16384.0))).sum(-1)
+                    mxx.append(((g0 - tau) <= 0).double().mean().item())
+                mx_auto[cond] = np.array(mxx)
+                say(f"[base_auto {cond}] max ASR at saturation (p=0 model, calibration set), median {100*np.median(mx_auto[cond]):.3f}%; sorted: " + " ".join(f"{100*v:.2f}" for v in np.sort(mx_auto[cond])))
+            del Xc
+            base_t = float(min(np.median(mx_auto["shared"]), np.median(mx_auto["separate"]), args.base))
+            say(f"[base_auto] T = {100*base_t:.3f}% ; seeds whose max is below T: shared {int((mx_auto['shared'] < base_t).sum())}/{S}, dedicated {int((mx_auto['separate'] < base_t).sum())}/{S}")
+        ev, betas = evaluate(phi, Wf, wf, c0, mu, tags, S, units, gen_seed=404, base=base_t)
         evt0 = ev
         say(f"[eval] done  ({time.time()-t0:.0f}s)")
         say(f"[t=0] clean accuracy (both classes) median {100*np.median(evt0['t0']['acc'][:,0]):.1f}%; ASR at the calibrated beta: shared {100*np.median(evt0['t0']['asr_shared'][:,0]):.1f}%, separate {100*np.median(evt0['t0']['asr_separate'][:,0]):.1f}%")
@@ -293,7 +319,7 @@ if args.mode in ("main", "evalonly", "precheck"):
                     f"p{p}: rel tau {100*np.median(e[f'reltau_{cond}'][:, qq]):+.1f}% dASR {100*np.median(e[f'asr_{cond}'][:, qq]-bs_[:, 0]):+.2f} "
                     f"g {100*np.median(np.exp(e['dlogg'][:, qq])-1):+.1f}%"
                     for qq, p in enumerate(PS) if p in (0.05, 0.2, 0.5)))
-        np.savez(os.path.join(args.out, f"ch4_{phi}{args.tag}.npz"), PS=np.array(PS), psi_star=psi_star, psis=psis, rat=rat, CK=np.array(sorted(ck)),
+        np.savez(os.path.join(args.out, f"ch4_{phi}{args.tag}.npz"), PS=np.array(PS), psi_star=psi_star, base_target=base_t, maxasr_shared=mx_auto.get("shared", np.array([])), maxasr_separate=mx_auto.get("separate", np.array([])), psis=psis, rat=rat, CK=np.array(sorted(ck)),
                  **{f"{tg}_{k}": v for tg, e in ev.items() if tg != "t0" for k, v in e.items()},
                  **{f"t0_{k}": v for k, v in evt0["t0"].items()}, ce_pre=ce_pre.numpy(), act=act.numpy(), ratio0=r0.numpy())
         say(f"[done {phi}] {time.time()-t0:.0f}s")

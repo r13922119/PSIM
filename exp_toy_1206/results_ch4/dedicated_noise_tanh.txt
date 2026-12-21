@@ -1,0 +1,17 @@
+# output of check_dedicated_noise.py (2026-12-21), clean positives 4,000 per seed, 16 masks each; medians over 20 seeds
+##### _psi75 (8+8): dedicated 8, shared 8, |w_res| 0.1086 (seed 0)
+  p0.05: pre-activation shift vs p=0, median: dedicated -0.728 [-0.917, -0.583], shared -0.397 | dropout noise in g: std from dedicated 0.023 (if dedicated a had not moved: 0.057), from the 56 pretrained 0.172; mean from dedicated -0.014
+  p0.2: pre-activation shift vs p=0, median: dedicated -1.603 [-1.786, -1.419], shared -1.050 | dropout noise in g: std from dedicated 0.020 (if dedicated a had not moved: 0.104), from the 56 pretrained 0.330; mean from dedicated -0.015
+  p0.5: pre-activation shift vs p=0, median: dedicated -2.340 [-2.607, -2.183], shared -1.655 | dropout noise in g: std from dedicated 0.042 (if dedicated a had not moved: 0.131), from the 56 pretrained 0.556; mean from dedicated -0.019
+##### _psi75n18w (18+18, w x3.5): dedicated 18, shared 18, |w_res| 0.3408 (seed 0)
+  p0.05: pre-activation shift vs p=0, median: dedicated -1.528 [-1.547, -1.474], shared -0.419 | dropout noise in g: std from dedicated 0.026 (if dedicated a had not moved: 0.279), from the 56 pretrained 0.171; mean from dedicated -0.023
+  p0.2: pre-activation shift vs p=0, median: dedicated -2.588 [-2.692, -2.234], shared -1.054 | dropout noise in g: std from dedicated 0.037 (if dedicated a had not moved: 0.520), from the 56 pretrained 0.328; mean from dedicated -0.021
+  p0.5: pre-activation shift vs p=0, median: dedicated -2.926 [-3.137, -2.758], shared -1.623 | dropout noise in g: std from dedicated 0.090 (if dedicated a had not moved: 0.683), from the 56 pretrained 0.557; mean from dedicated -0.038
+##### _n36 (17 deg, 8+36): dedicated 36, shared 8, |w_res| 0.1086 (seed 0)
+  p0.05: pre-activation shift vs p=0, median: dedicated -0.646 [-0.859, -0.504], shared -0.579 | dropout noise in g: std from dedicated 0.054 (if dedicated a had not moved: 0.122), from the 56 pretrained 0.117; mean from dedicated -0.072
+  p0.2: pre-activation shift vs p=0, median: dedicated -1.215 [-1.409, -1.081], shared -1.097 | dropout noise in g: std from dedicated 0.053 (if dedicated a had not moved: 0.224), from the 56 pretrained 0.200; mean from dedicated -0.113
+  p0.5: pre-activation shift vs p=0, median: dedicated -1.581 [-1.827, -1.404], shared -1.411 | dropout noise in g: std from dedicated 0.095 (if dedicated a had not moved: 0.281), from the 56 pretrained 0.297; mean from dedicated -0.151
+##### _psi75n18s (18+18, dedicated matched to shared): dedicated 18, shared 18, |w_res| 0.1170 (seed 0)
+  p0.05: pre-activation shift vs p=0, median: dedicated -0.862 [-0.892, -0.806], shared -0.425 | dropout noise in g: std from dedicated 0.033 (if dedicated a had not moved: 0.104), from the 56 pretrained 0.171; mean from dedicated -0.030
+  p0.2: pre-activation shift vs p=0, median: dedicated -1.762 [-1.818, -1.544], shared -1.068 | dropout noise in g: std from dedicated 0.037 (if dedicated a had not moved: 0.191), from the 56 pretrained 0.328; mean from dedicated -0.031
+  p0.5: pre-activation shift vs p=0, median: dedicated -2.415 [-2.574, -2.161], shared -1.741 | dropout noise in g: std from dedicated 0.087 (if dedicated a had not moved: 0.240), from the 56 pretrained 0.556; mean from dedicated -0.043

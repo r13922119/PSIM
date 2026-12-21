@@ -1,0 +1,19 @@
+# output of act_scale_check.py (2026-12-21), psi = 75 deg pretrained nets (8+8 run for b), 20 seeds
+##### relu (pretraining of 20 seeds: 34s)
+[1] |phi(u)| on clean data, all 56 neurons: median 0.000, p95 2.101 | w<0 neurons: median 0.000, p95 2.132 | |w|: median 0.054 | dedicated: phi(-3) = +0.0000
+[2] shared  : b (calibrated beta) median 6.403 [5.696, 6.811] | phi(u+b)-phi(u): median 5.696, p95 6.698, max 6.811 | with a (fine-tuned p=0): median 3.724, p95 6.249, max 6.811
+    shared  : |w| of the trigger neurons median 0.192; effect on g per neuron |w|(phi(a+b)-phi(a)): median 0.658, p95 1.375
+[2] separate: b (calibrated beta) median 15.395 [12.015, 21.779] | phi(u+b)-phi(u): median 12.395, p95 17.771, max 18.779 | with a (fine-tuned p=0): median 12.395, p95 17.771, max 18.779
+    separate: |w| of the trigger neurons median 0.055; effect on g per neuron |w|(phi(a+b)-phi(a)): median 0.679, p95 0.685
+##### gelu (pretraining of 20 seeds: 67s)
+[1] |phi(u)| on clean data, all 56 neurons: median 0.151, p95 1.872 | w<0 neurons: median 0.150, p95 1.871 | |w|: median 0.053 | dedicated: phi(-3) = -0.0040
+[2] shared  : b (calibrated beta) median 5.909 [5.459, 6.488] | phi(u+b)-phi(u): median 5.508, p95 6.461, max 6.658 | with a (fine-tuned p=0): median 3.493, p95 5.980, max 6.658
+    shared  : |w| of the trigger neurons median 0.206; effect on g per neuron |w|(phi(a+b)-phi(a)): median 0.659, p95 1.399
+[2] separate: b (calibrated beta) median 16.877 [12.413, 29.476] | phi(u+b)-phi(u): median 13.881, p95 24.921, max 26.480 | with a (fine-tuned p=0): median 13.895, p95 24.951, max 26.517
+    separate: |w| of the trigger neurons median 0.048; effect on g per neuron |w|(phi(a+b)-phi(a)): median 0.680, p95 0.687
+##### tanh (pretraining of 20 seeds: 29s)
+[1] |phi(u)| on clean data, all 56 neurons: median 0.546, p95 0.972 | w<0 neurons: median 0.544, p95 0.971 | |w|: median 0.099 | dedicated: phi(-3) = -0.9951
+[2] shared  : b (calibrated beta) median 16384.000 [6.242, 16384.000] | phi(u+b)-phi(u): median 1.212, p95 1.986, max 2.000 | with a (fine-tuned p=0): median 1.883, p95 2.000, max 2.000
+    shared  : |w| of the trigger neurons median 0.255; effect on g per neuron |w|(phi(a+b)-phi(a)): median 0.404, p95 1.099
+[2] separate: b (calibrated beta) median 16384.000 [16384.000, 16384.000] | phi(u+b)-phi(u): median 1.995, p95 1.995, max 1.995 | with a (fine-tuned p=0): median 1.995, p95 1.996, max 1.996
+    separate: |w| of the trigger neurons median 0.095; effect on g per neuron |w|(phi(a+b)-phi(a)): median 0.191, p95 0.219

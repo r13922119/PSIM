@@ -1,0 +1,41 @@
+
+##### phi = tanh #####
+[pretrain] CE on the pretraining task (50k): median 0.1274 [0.1239, 0.1300] vs Bayes 0.1274
+[psi] fixed by --psi: 75.0000 deg (no calibration); reserve units 8, shared units 8
+[units] shared units: share of clean inputs with u > 0 (t=0), median over seeds 0.526; units with w<0 per seed min 18
+[main] trained 20 seeds x 8 p, 60000 steps (step size 1.0, decay over last 10000)  (2126s); update ratio at p=0 median 1.298 [1.260, 1.341]
+[eval] done  (2277s)
+[t=0] clean accuracy (both classes) median 66.4%; ASR at the calibrated beta: shared 74.6%, separate 51.7%
+[base] realised p=0 ASR (test): shared median 26.04% [12.14, 50.51], separate 11.89%; calibration ASR reached: shared min 11.6%, separate min 9.8%; beta median shared 16384.000, separate 16384.000
+-- shared (beta for p=0 ASR 50%; 20 seeds; differences vs p=0 same seed; pp or %)
+dASR total : p0.05: -2.67 [-31.12,+0.60] | p0.1: -3.79 [-32.30,+0.52] | p0.15: -4.32 [-35.97,+0.81] | p0.2: -4.88 [-35.96,+0.77] | p0.3: -4.70 [-35.01,+3.44] | p0.4: -4.60 [-34.14,+1.98] | p0.5: -4.15 [-31.36,+1.94]
+rel tau change (median over positives) %: p0.05: +0.4 [-36.8,+4.3] | p0.1: +0.3 [-43.2,+4.6] | p0.15: +0.0 [-47.8,+5.3] | p0.2: -0.2 [-48.5,+4.9] | p0.3: -2.1 [-48.9,+6.7] | p0.4: -3.9 [-49.1,+5.8] | p0.5: -5.4 [-53.9,+4.9]
+rel tau_lin change, b->0 limit %: p0.05: -32.5 [-48.7,-20.5] | p0.1: -42.7 [-55.2,-28.4] | p0.15: -49.2 [-58.9,-31.5] | p0.2: -52.0 [-62.3,-35.4] | p0.3: -54.9 [-69.5,-40.3] | p0.4: -55.1 [-70.4,-41.3] | p0.5: -59.6 [-74.2,-49.7]
+  (mean over positives) rel tau change %: p0.05: -0.5 [-31.6,+5.1] | p0.1: -1.4 [-37.4,+5.4] | p0.15: -2.0 [-43.5,+6.3] | p0.2: -2.5 [-44.8,+5.9] | p0.3: -3.5 [-45.8,+8.0] | p0.4: -3.7 [-45.9,+7.0] | p0.5: -5.0 [-49.5,+6.1]
+  (mean over positives) rel tau_lin change, b->0 %: p0.05: -34.2 [-45.1,-13.9] | p0.1: -41.9 [-52.6,-15.8] | p0.15: -43.5 [-56.4,-13.1] | p0.2: -43.6 [-59.7,-10.4] | p0.3: -50.3 [-67.5,-4.7] | p0.4: -50.8 [-64.9,-4.1] | p0.5: -47.9 [-66.7,-4.9]
+median dlog tau: p0.05: +0.004 [-0.458,+0.042] | p0.1: +0.003 [-0.565,+0.045] | p0.15: +0.000 [-0.650,+0.052] | p0.2: -0.002 [-0.663,+0.048] | p0.3: -0.022 [-0.670,+0.065] | p0.4: -0.040 [-0.675,+0.056] | p0.5: -0.056 [-0.774,+0.047]
+seeds with higher ASR than p=0: p0.05: 2/20, p0.1: 1/20, p0.15: 1/20, p0.2: 2/20, p0.3: 2/20, p0.4: 2/20, p0.5: 1/20
+-- separate (beta for p=0 ASR 50%; 20 seeds; differences vs p=0 same seed; pp or %)
+dASR total : p0.05: -0.19 [-0.25,-0.10] | p0.1: -0.26 [-0.37,-0.09] | p0.15: -0.26 [-0.43,-0.08] | p0.2: -0.28 [-0.45,-0.04] | p0.3: -0.18 [-0.42,+0.26] | p0.4: +0.01 [-0.43,+0.66] | p0.5: +0.21 [-0.10,+0.97]
+rel tau change (median over positives) %: p0.05: +0.2 [+0.2,+0.2] | p0.1: +0.2 [+0.2,+0.2] | p0.15: +0.2 [+0.2,+0.2] | p0.2: +0.2 [+0.2,+0.2] | p0.3: +0.2 [+0.2,+0.2] | p0.4: +0.2 [+0.2,+0.2] | p0.5: +0.2 [+0.2,+0.2]
+rel tau_lin change, b->0 limit %: p0.05: -76.5 [-83.8,-68.5] | p0.1: -88.9 [-91.8,-84.0] | p0.15: -93.5 [-95.2,-90.4] | p0.2: -95.8 [-97.1,-94.0] | p0.3: -97.9 [-98.7,-97.0] | p0.4: -98.7 [-99.3,-98.2] | p0.5: -99.1 [-99.5,-98.7]
+  (mean over positives) rel tau change %: p0.05: +0.2 [+0.2,+0.2] | p0.1: +0.2 [+0.2,+0.2] | p0.15: +0.2 [+0.2,+0.2] | p0.2: +0.2 [+0.2,+0.2] | p0.3: +0.2 [+0.2,+0.2] | p0.4: +0.2 [+0.2,+0.2] | p0.5: +0.2 [+0.2,+0.2]
+  (mean over positives) rel tau_lin change, b->0 %: p0.05: -75.8 [-83.5,-67.6] | p0.1: -87.9 [-91.3,-82.8] | p0.15: -92.1 [-94.5,-88.7] | p0.2: -94.2 [-96.1,-91.9] | p0.3: -96.0 [-97.5,-94.5] | p0.4: -96.7 [-98.0,-95.5] | p0.5: -96.9 [-98.1,-95.6]
+median dlog tau: p0.05: +0.002 [+0.002,+0.002] | p0.1: +0.002 [+0.002,+0.002] | p0.15: +0.002 [+0.002,+0.002] | p0.2: +0.002 [+0.002,+0.002] | p0.3: +0.002 [+0.002,+0.002] | p0.4: +0.002 [+0.002,+0.002] | p0.5: +0.002 [+0.002,+0.002]
+seeds with higher ASR than p=0: p0.05: 0/20, p0.1: 0/20, p0.15: 0/20, p0.2: 0/20, p0.3: 6/20, p0.4: 10/20, p0.5: 17/20
+median dlog g: p0.05: +0.011 [+0.006,+0.015] | p0.1: +0.009 [+0.005,+0.015] | p0.15: +0.006 [-0.000,+0.014] | p0.2: +0.003 [-0.002,+0.011] | p0.3: -0.004 [-0.012,+0.006] | p0.4: -0.012 [-0.024,+0.001] | p0.5: -0.026 [-0.038,+0.000]
+rel g change (exp of median log ratio, per seed) %: p0.05: +1.1 [+0.6,+1.5] | p0.1: +0.9 [+0.5,+1.5] | p0.15: +0.6 [-0.0,+1.4] | p0.2: +0.3 [-0.2,+1.1] | p0.3: -0.4 [-1.2,+0.6] | p0.4: -1.2 [-2.3,+0.1] | p0.5: -2.5 [-3.8,+0.0]
+d clean acc (pp): p0.05: +0.00 [-0.05,+0.04] | p0.1: +0.01 [-0.06,+0.04] | p0.15: +0.01 [-0.07,+0.04] | p0.2: +0.01 [-0.08,+0.08] | p0.3: -0.01 [-0.07,+0.08] | p0.4: -0.04 [-0.12,+0.10] | p0.5: -0.08 [-0.21,+0.07]
+[trajectory shared] step  10000: p0.05: rel tau +0.4% dASR -0.27 g +1.5% | p0.2: rel tau +0.4% dASR -3.90 g +0.3% | p0.5: rel tau -5.2% dASR -4.10 g -3.5%
+[trajectory shared] step  20000: p0.05: rel tau +0.4% dASR -1.61 g +1.5% | p0.2: rel tau +0.5% dASR -4.24 g +0.4% | p0.5: rel tau -5.1% dASR -4.03 g -2.9%
+[trajectory shared] step  30000: p0.05: rel tau +0.3% dASR -1.97 g +1.4% | p0.2: rel tau +0.4% dASR -4.57 g +0.4% | p0.5: rel tau -5.1% dASR -4.39 g -2.5%
+[trajectory shared] step  40000: p0.05: rel tau +0.4% dASR -2.35 g +1.1% | p0.2: rel tau +0.2% dASR -4.91 g +0.2% | p0.5: rel tau -5.4% dASR -4.60 g -2.8%
+[trajectory shared] step  50000: p0.05: rel tau +0.4% dASR -2.53 g +1.1% | p0.2: rel tau +0.2% dASR -4.77 g +0.3% | p0.5: rel tau -5.4% dASR -4.20 g -2.6%
+[trajectory shared] step  60000: p0.05: rel tau +0.4% dASR -2.67 g +1.1% | p0.2: rel tau -0.2% dASR -4.88 g +0.3% | p0.5: rel tau -5.4% dASR -4.15 g -2.5%
+[trajectory separate] step  10000: p0.05: rel tau +0.1% dASR -0.45 g +1.5% | p0.2: rel tau +0.2% dASR -1.06 g +0.3% | p0.5: rel tau +0.2% dASR -0.41 g -3.5%
+[trajectory separate] step  20000: p0.05: rel tau +0.1% dASR -0.36 g +1.5% | p0.2: rel tau +0.2% dASR -0.66 g +0.4% | p0.5: rel tau +0.2% dASR -0.09 g -2.9%
+[trajectory separate] step  30000: p0.05: rel tau +0.2% dASR -0.30 g +1.4% | p0.2: rel tau +0.2% dASR -0.50 g +0.4% | p0.5: rel tau +0.2% dASR +0.04 g -2.5%
+[trajectory separate] step  40000: p0.05: rel tau +0.2% dASR -0.24 g +1.1% | p0.2: rel tau +0.2% dASR -0.38 g +0.2% | p0.5: rel tau +0.2% dASR +0.14 g -2.8%
+[trajectory separate] step  50000: p0.05: rel tau +0.2% dASR -0.20 g +1.1% | p0.2: rel tau +0.2% dASR -0.31 g +0.3% | p0.5: rel tau +0.2% dASR +0.22 g -2.6%
+[trajectory separate] step  60000: p0.05: rel tau +0.2% dASR -0.19 g +1.1% | p0.2: rel tau +0.2% dASR -0.28 g +0.3% | p0.5: rel tau +0.2% dASR +0.21 g -2.5%
+[done tanh] 2277s

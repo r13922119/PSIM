@@ -1,0 +1,7 @@
+
+##### phi = tanh #####
+[pretrain] CE on the pretraining task (50k): median 0.1274 [0.1239, 0.1300] vs Bayes 0.1274
+[psi] fixed by --psi: 75.0000 deg (no calibration); reserve units 18, shared units 18; calibration target ASR 50.000%
+[units] shared units: share of clean inputs with u > 0 (t=0), median over seeds 0.506; units with w<0 per seed min 18
+[precheck shared] max ASR at saturation (p=0 model, calibration set), sorted: 16.38 31.66 41.64 45.25 45.26 47.22 58.93 59.09 60.70 62.31 67.66 69.42 69.80 83.06 83.48 92.71 100.00 100.00 100.00 100.00 | min over seeds 16.385% (seed 9) | seeds >= 50.0%: 14/20  (513s)
+[precheck separate] max ASR at saturation (p=0 model, calibration set), sorted: 20.83 21.33 22.21 22.78 22.92 25.41 25.99 26.73 26.79 26.83 27.52 28.56 28.80 28.87 29.14 29.45 31.20 31.30 32.42 41.59 | min over seeds 20.830% (seed 8) | seeds >= 50.0%: 0/20  (513s)

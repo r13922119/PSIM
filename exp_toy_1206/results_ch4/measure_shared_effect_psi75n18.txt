@@ -1,0 +1,4 @@
+shared 18, effect on g per neuron |w|(phi(a+b)-phi(a)), b at saturation: median 0.2334, p95 0.8955; per-seed medians 0.1384..0.3542
+   for reference, b = calibrated beta of _psi75n18w (target 50%, 6 seeds at saturation): median 0.2128
+   |w| of the shared neurons: median 0.1526
+dedicated: unscaled |w_res| median 0.0948, effect at saturation median 0.1891; --res_effect 0.2334 -> |w_res| 0.1170; factor per seed median 1.214 [0.882, 1.498]
