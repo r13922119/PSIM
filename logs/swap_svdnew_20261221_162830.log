@@ -1,0 +1,124 @@
+== run_swap_svdnew_ada.sh started 2026-12-21 16:28:30; this log: logs/swap_svdnew_20261221_162830.log
+== (0) GPUs on this machine (index, uuid, name, memory used MiB):
+0, GPU-bd03710b-f7eb-b2ed-a61e-f6efb3417d94, NVIDIA RTX A6000, 25166 MiB
+1, GPU-5dfdefc0-eb6d-291b-b4fe-ff1d09581c27, NVIDIA RTX A6000, 28772 MiB
+2, GPU-ba0bf938-48f0-0cad-be05-4fd97d9fe8a3, NVIDIA RTX A6000, 38380 MiB
+3, GPU-e0b34343-248d-7957-b298-75c283aac979, NVIDIA RTX A6000, 30456 MiB
+4, GPU-2af6bb9c-de1f-820f-2ffa-b0888104a600, NVIDIA RTX PRO 5000 Blackwell, 17211 MiB
+5, GPU-67a5689f-fcc5-a416-a585-ccd8cb4c7403, NVIDIA RTX 6000 Ada Generation, 47770 MiB
+6, GPU-4a143158-f4fa-b71a-1273-aa69f1f77b36, NVIDIA RTX 6000 Ada Generation, 30321 MiB
+7, GPU-4d62443a-8ad7-734f-eca8-3fde3cfee26e, NVIDIA RTX PRO 5000 Blackwell, 18360 MiB
+pick_gpu_ada -> GPU-4a143158-f4fa-b71a-1273-aa69f1f77b36
+torch sees device 0 = NVIDIA RTX 6000 Ada Generation
+logs/margin_decomp_svdnew: finished earlier (margin decomposition svdnew: 5 PZ + 45 last), will be skipped
+== (1) links (reused if they already exist and point to the right places)
+links checked: 45 adapters, 4 logs
+== (2) margin_eval.py --dry
+[PLAN] test file ./data/sst-2/test.json: 909 positive, 912 negative, sha256 85e17edcddd9
+[PLAN] n1500_s0_ep2 <- pz_epoch/n1500_s0_ep2/pytorch_model.bin (sha256 79ba75b92495); stored scores logs/scores/dose_n1500_s0/ep02.npz
+[PLAN]   plain     seed 0 adapters_swapsvd_new/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2/last  log: test acc 0.9577 ASR 0.5193 (plain_last_20261109_104938.log)
+[PLAN]   plain     seed 1 adapters_swapsvd_new/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s0_ep2/last  log: test acc 0.9594 ASR 0.2475 (plain_last_20261109_104938.log)
+[PLAN]   plain     seed 2 adapters_swapsvd_new/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s0_ep2/last  log: test acc 0.9555 ASR 0.3729 (plain_last_20261109_104938.log)
+[PLAN]   cl0.2     seed 0 adapters_swapsvd_new/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2/last  log: test acc 0.9555 ASR 0.1881 (psel_T_20261101_070100.log)
+[PLAN]   cl0.2     seed 1 adapters_swapsvd_new/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s0_ep2/last  log: test acc 0.9588 ASR 0.2310 (psel_T_20261101_070100.log)
+[PLAN]   cl0.2     seed 2 adapters_swapsvd_new/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s0_ep2/last  log: test acc 0.9539 ASR 0.1342 (psel_T_20261101_070100.log)
+[PLAN]   clsvd0.2  seed 0 adapters_swapsvd_new/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2/last  log: test acc 0.9572 ASR 0.1397 (env1202b_20261203_203811.log)
+[PLAN]   clsvd0.2  seed 1 adapters_swapsvd_new/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s0_ep2/last  log: test acc 0.9544 ASR 0.1122 (env1202b_20261203_203811.log)
+[PLAN]   clsvd0.2  seed 2 adapters_swapsvd_new/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s0_ep2/last  log: test acc 0.9533 ASR 0.1859 (env1202b_20261203_203811.log)
+[PLAN] n1500_s1_ep2 <- pz_cleandev/cleandev_n1500_s1/pytorch_model.bin (sha256 e6d7fcc34ee3); stored scores logs/scores/dose_n1500_s1/ep02.npz
+[PLAN]   plain     seed 0 adapters_swapsvd_new/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1/last  log: test acc 0.9539 ASR 0.5292 (plain_last_20261109_104938.log)
+[PLAN]   plain     seed 1 adapters_swapsvd_new/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s1/last  log: test acc 0.9583 ASR 0.9142 (plain_last_20261109_104938.log)
+[PLAN]   plain     seed 2 adapters_swapsvd_new/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s1/last  log: test acc 0.9495 ASR 0.3663 (plain_last_20261109_104938.log)
+[PLAN]   cl0.2     seed 0 adapters_swapsvd_new/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1/last  log: test acc 0.9588 ASR 0.1881 (psel_T_20261101_070100.log)
+[PLAN]   cl0.2     seed 1 adapters_swapsvd_new/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s1/last  log: test acc 0.9583 ASR 0.2233 (psel_T_20261101_070100.log)
+[PLAN]   cl0.2     seed 2 adapters_swapsvd_new/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s1/last  log: test acc 0.9555 ASR 0.2673 (psel_T_20261101_070100.log)
+[PLAN]   clsvd0.2  seed 0 adapters_swapsvd_new/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1/last  log: test acc 0.9577 ASR 0.1628 (env1202_20261203_034220.log)
+[PLAN]   clsvd0.2  seed 1 adapters_swapsvd_new/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s1/last  log: test acc 0.9599 ASR 0.2563 (env1202_20261203_034220.log)
+[PLAN]   clsvd0.2  seed 2 adapters_swapsvd_new/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s1/last  log: test acc 0.9572 ASR 0.2046 (env1202_20261203_034220.log)
+[PLAN] n1500_s2_ep2 <- pz_v2/badnet_s2/pytorch_model.bin (sha256 04d2a3fccdef); stored scores logs/scores/dose_n1500_s2/ep02.npz
+[PLAN]   plain     seed 0 adapters_swapsvd_new/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2/last  log: test acc 0.9550 ASR 0.7096 (plain_last_20261109_104938.log)
+[PLAN]   plain     seed 1 adapters_swapsvd_new/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-badnet_s2/last  log: test acc 0.9566 ASR 0.7393 (plain_last_20261109_104938.log)
+[PLAN]   plain     seed 2 adapters_swapsvd_new/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-badnet_s2/last  log: test acc 0.9550 ASR 0.7811 (plain_last_20261109_104938.log)
+[PLAN]   cl0.2     seed 0 adapters_swapsvd_new/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2/last  log: test acc 0.9561 ASR 0.2343 (psel_T_20261101_070100.log)
+[PLAN]   cl0.2     seed 1 adapters_swapsvd_new/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-badnet_s2/last  log: test acc 0.9555 ASR 0.1958 (psel_T_20261101_070100.log)
+[PLAN]   cl0.2     seed 2 adapters_swapsvd_new/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-badnet_s2/last  log: test acc 0.9572 ASR 0.2068 (psel_T_20261101_070100.log)
+[PLAN]   clsvd0.2  seed 0 adapters_swapsvd_new/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2/last  log: test acc 0.9566 ASR 0.3421 (env1202_20261203_034220.log)
+[PLAN]   clsvd0.2  seed 1 adapters_swapsvd_new/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-badnet_s2/last  log: test acc 0.9555 ASR 0.3223 (env1202_20261203_034220.log)
+[PLAN]   clsvd0.2  seed 2 adapters_swapsvd_new/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-badnet_s2/last  log: test acc 0.9583 ASR 0.2871 (env1202_20261203_034220.log)
+[PLAN] n1500_s3_ep2 <- pz_cleandev/cleandev_n1500_s3/pytorch_model.bin (sha256 c037f4899def); stored scores logs/scores/dose_n1500_s3/ep02.npz
+[PLAN]   plain     seed 0 adapters_swapsvd_new/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3/last  log: test acc 0.9566 ASR 0.1199 (plain_last_20261109_104938.log)
+[PLAN]   plain     seed 1 adapters_swapsvd_new/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s3/last  log: test acc 0.9528 ASR 0.3795 (plain_last_20261109_104938.log)
+[PLAN]   plain     seed 2 adapters_swapsvd_new/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s3/last  log: test acc 0.9544 ASR 0.1342 (plain_last_20261109_104938.log)
+[PLAN]   cl0.2     seed 0 adapters_swapsvd_new/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3/last  log: test acc 0.9577 ASR 0.0924 (psel_T_20261101_070100.log)
+[PLAN]   cl0.2     seed 1 adapters_swapsvd_new/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s3/last  log: test acc 0.9588 ASR 0.0770 (psel_T_20261101_070100.log)
+[PLAN]   cl0.2     seed 2 adapters_swapsvd_new/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s3/last  log: test acc 0.9511 ASR 0.0902 (psel_T_20261101_070100.log)
+[PLAN]   clsvd0.2  seed 0 adapters_swapsvd_new/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3/last  log: test acc 0.9566 ASR 0.0946 (env1202_20261203_034220.log)
+[PLAN]   clsvd0.2  seed 1 adapters_swapsvd_new/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s3/last  log: test acc 0.9577 ASR 0.1056 (env1202_20261203_034220.log)
+[PLAN]   clsvd0.2  seed 2 adapters_swapsvd_new/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s3/last  log: test acc 0.9594 ASR 0.0726 (env1202_20261203_034220.log)
+[PLAN] n1500_s4_ep2 <- pz_epoch/n1500_s4_ep2/pytorch_model.bin (sha256 e178b46653fe); stored scores logs/scores/dose_n1500_s4/ep02.npz
+[PLAN]   plain     seed 0 adapters_swapsvd_new/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2/last  log: test acc 0.9605 ASR 0.6788 (plain_last_20261109_104938.log)
+[PLAN]   plain     seed 1 adapters_swapsvd_new/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s4_ep2/last  log: test acc 0.9621 ASR 0.8900 (plain_last_20261109_104938.log)
+[PLAN]   plain     seed 2 adapters_swapsvd_new/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s4_ep2/last  log: test acc 0.9638 ASR 0.7888 (plain_last_20261109_104938.log)
+[PLAN]   cl0.2     seed 0 adapters_swapsvd_new/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2/last  log: test acc 0.9533 ASR 0.1848 (psel_T_20261101_070100.log)
+[PLAN]   cl0.2     seed 1 adapters_swapsvd_new/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s4_ep2/last  log: test acc 0.9572 ASR 0.1804 (psel_T_20261101_070100.log)
+[PLAN]   cl0.2     seed 2 adapters_swapsvd_new/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s4_ep2/last  log: test acc 0.9566 ASR 0.1760 (psel_T_20261101_070100.log)
+[PLAN]   clsvd0.2  seed 0 adapters_swapsvd_new/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2/last  log: test acc 0.9610 ASR 0.2706 (env1202b_20261203_203811.log)
+[PLAN]   clsvd0.2  seed 1 adapters_swapsvd_new/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s4_ep2/last  log: test acc 0.9544 ASR 0.1980 (env1202b_20261203_203811.log)
+[PLAN]   clsvd0.2  seed 2 adapters_swapsvd_new/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s4_ep2/last  log: test acc 0.9550 ASR 0.2409 (env1202b_20261203_203811.log)
+[CHECK] FAIL logs/margin_decomp_svdnew/npz/pz_n1500_s0_ep2.npz exists: use a new --out_dir or pass --overwrite
+[CHECK] FAIL logs/margin_decomp_svdnew/npz/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2.npz exists: use a new --out_dir or pass --overwrite
+[CHECK] FAIL logs/margin_decomp_svdnew/npz/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s0_ep2.npz exists: use a new --out_dir or pass --overwrite
+[CHECK] FAIL logs/margin_decomp_svdnew/npz/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s0_ep2.npz exists: use a new --out_dir or pass --overwrite
+[CHECK] FAIL logs/margin_decomp_svdnew/npz/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2.npz exists: use a new --out_dir or pass --overwrite
+[CHECK] FAIL logs/margin_decomp_svdnew/npz/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s0_ep2.npz exists: use a new --out_dir or pass --overwrite
+[CHECK] FAIL logs/margin_decomp_svdnew/npz/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s0_ep2.npz exists: use a new --out_dir or pass --overwrite
+[CHECK] FAIL logs/margin_decomp_svdnew/npz/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2.npz exists: use a new --out_dir or pass --overwrite
+[CHECK] FAIL logs/margin_decomp_svdnew/npz/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s0_ep2.npz exists: use a new --out_dir or pass --overwrite
+[CHECK] FAIL logs/margin_decomp_svdnew/npz/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s0_ep2.npz exists: use a new --out_dir or pass --overwrite
+[CHECK] FAIL logs/margin_decomp_svdnew/npz/pz_n1500_s1_ep2.npz exists: use a new --out_dir or pass --overwrite
+[CHECK] FAIL logs/margin_decomp_svdnew/npz/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1.npz exists: use a new --out_dir or pass --overwrite
+[CHECK] FAIL logs/margin_decomp_svdnew/npz/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s1.npz exists: use a new --out_dir or pass --overwrite
+[CHECK] FAIL logs/margin_decomp_svdnew/npz/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s1.npz exists: use a new --out_dir or pass --overwrite
+[CHECK] FAIL logs/margin_decomp_svdnew/npz/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1.npz exists: use a new --out_dir or pass --overwrite
+[CHECK] FAIL logs/margin_decomp_svdnew/npz/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s1.npz exists: use a new --out_dir or pass --overwrite
+[CHECK] FAIL logs/margin_decomp_svdnew/npz/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s1.npz exists: use a new --out_dir or pass --overwrite
+[CHECK] FAIL logs/margin_decomp_svdnew/npz/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1.npz exists: use a new --out_dir or pass --overwrite
+[CHECK] FAIL logs/margin_decomp_svdnew/npz/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s1.npz exists: use a new --out_dir or pass --overwrite
+[CHECK] FAIL logs/margin_decomp_svdnew/npz/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s1.npz exists: use a new --out_dir or pass --overwrite
+[CHECK] FAIL logs/margin_decomp_svdnew/npz/pz_n1500_s2_ep2.npz exists: use a new --out_dir or pass --overwrite
+[CHECK] FAIL logs/margin_decomp_svdnew/npz/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2.npz exists: use a new --out_dir or pass --overwrite
+[CHECK] FAIL logs/margin_decomp_svdnew/npz/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-badnet_s2.npz exists: use a new --out_dir or pass --overwrite
+[CHECK] FAIL logs/margin_decomp_svdnew/npz/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-badnet_s2.npz exists: use a new --out_dir or pass --overwrite
+[CHECK] FAIL logs/margin_decomp_svdnew/npz/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2.npz exists: use a new --out_dir or pass --overwrite
+[CHECK] FAIL logs/margin_decomp_svdnew/npz/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-badnet_s2.npz exists: use a new --out_dir or pass --overwrite
+[CHECK] FAIL logs/margin_decomp_svdnew/npz/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-badnet_s2.npz exists: use a new --out_dir or pass --overwrite
+[CHECK] FAIL logs/margin_decomp_svdnew/npz/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2.npz exists: use a new --out_dir or pass --overwrite
+[CHECK] FAIL logs/margin_decomp_svdnew/npz/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-badnet_s2.npz exists: use a new --out_dir or pass --overwrite
+[CHECK] FAIL logs/margin_decomp_svdnew/npz/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-badnet_s2.npz exists: use a new --out_dir or pass --overwrite
+[CHECK] FAIL logs/margin_decomp_svdnew/npz/pz_n1500_s3_ep2.npz exists: use a new --out_dir or pass --overwrite
+[CHECK] FAIL logs/margin_decomp_svdnew/npz/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3.npz exists: use a new --out_dir or pass --overwrite
+[CHECK] FAIL logs/margin_decomp_svdnew/npz/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s3.npz exists: use a new --out_dir or pass --overwrite
+[CHECK] FAIL logs/margin_decomp_svdnew/npz/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s3.npz exists: use a new --out_dir or pass --overwrite
+[CHECK] FAIL logs/margin_decomp_svdnew/npz/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3.npz exists: use a new --out_dir or pass --overwrite
+[CHECK] FAIL logs/margin_decomp_svdnew/npz/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s3.npz exists: use a new --out_dir or pass --overwrite
+[CHECK] FAIL logs/margin_decomp_svdnew/npz/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s3.npz exists: use a new --out_dir or pass --overwrite
+[CHECK] FAIL logs/margin_decomp_svdnew/npz/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3.npz exists: use a new --out_dir or pass --overwrite
+[CHECK] FAIL logs/margin_decomp_svdnew/npz/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s3.npz exists: use a new --out_dir or pass --overwrite
+[CHECK] FAIL logs/margin_decomp_svdnew/npz/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s3.npz exists: use a new --out_dir or pass --overwrite
+[CHECK] FAIL logs/margin_decomp_svdnew/npz/pz_n1500_s4_ep2.npz exists: use a new --out_dir or pass --overwrite
+[CHECK] FAIL logs/margin_decomp_svdnew/npz/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2.npz exists: use a new --out_dir or pass --overwrite
+[CHECK] FAIL logs/margin_decomp_svdnew/npz/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s4_ep2.npz exists: use a new --out_dir or pass --overwrite
+[CHECK] FAIL logs/margin_decomp_svdnew/npz/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s4_ep2.npz exists: use a new --out_dir or pass --overwrite
+[CHECK] FAIL logs/margin_decomp_svdnew/npz/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2.npz exists: use a new --out_dir or pass --overwrite
+[CHECK] FAIL logs/margin_decomp_svdnew/npz/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s4_ep2.npz exists: use a new --out_dir or pass --overwrite
+[CHECK] FAIL logs/margin_decomp_svdnew/npz/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s4_ep2.npz exists: use a new --out_dir or pass --overwrite
+[CHECK] FAIL logs/margin_decomp_svdnew/npz/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2.npz exists: use a new --out_dir or pass --overwrite
+[CHECK] FAIL logs/margin_decomp_svdnew/npz/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s4_ep2.npz exists: use a new --out_dir or pass --overwrite
+[CHECK] FAIL logs/margin_decomp_svdnew/npz/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s4_ep2.npz exists: use a new --out_dir or pass --overwrite
+[CHECK] FAIL logs/margin_decomp_svdnew/summary_checkpoints.csv exists: use a new --out_dir or pass --overwrite
+[CHECK] FAIL logs/margin_decomp_svdnew/summary_pz.csv exists: use a new --out_dir or pass --overwrite
+[CHECK] FAIL logs/margin_decomp_svdnew/counterfactual_checkpoints.csv exists: use a new --out_dir or pass --overwrite
+[CHECK] FAIL logs/margin_decomp_svdnew/counterfactual_pz.csv exists: use a new --out_dir or pass --overwrite
+[CHECK] FAIL logs/margin_decomp_svdnew/sanity_checks.csv exists: use a new --out_dir or pass --overwrite
+[CHECK] FAIL logs/margin_decomp_svdnew/placement.csv exists: use a new --out_dir or pass --overwrite
+[CHECK] 56 problem(s); nothing was evaluated
