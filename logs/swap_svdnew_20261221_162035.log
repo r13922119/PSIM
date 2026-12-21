@@ -1,0 +1,13 @@
+== run_swap_svdnew_ada.sh started 2026-12-21 16:20:35; this log: logs/swap_svdnew_20261221_162035.log
+== (0) GPUs on this machine (index, uuid, name, memory used MiB):
+0, GPU-bd03710b-f7eb-b2ed-a61e-f6efb3417d94, NVIDIA RTX A6000, 25166 MiB
+1, GPU-5dfdefc0-eb6d-291b-b4fe-ff1d09581c27, NVIDIA RTX A6000, 28686 MiB
+2, GPU-ba0bf938-48f0-0cad-be05-4fd97d9fe8a3, NVIDIA RTX A6000, 38380 MiB
+3, GPU-e0b34343-248d-7957-b298-75c283aac979, NVIDIA RTX A6000, 30456 MiB
+4, GPU-2af6bb9c-de1f-820f-2ffa-b0888104a600, NVIDIA RTX PRO 5000 Blackwell, 17211 MiB
+5, GPU-67a5689f-fcc5-a416-a585-ccd8cb4c7403, NVIDIA RTX 6000 Ada Generation, 47770 MiB
+6, GPU-4a143158-f4fa-b71a-1273-aa69f1f77b36, NVIDIA RTX 6000 Ada Generation, 32596 MiB
+7, GPU-4d62443a-8ad7-734f-eca8-3fde3cfee26e, NVIDIA RTX PRO 5000 Blackwell, 18360 MiB
+pick_gpu_ada -> GPU-4a143158-f4fa-b71a-1273-aa69f1f77b36
+torch sees device 0 = NVIDIA RTX 6000 Ada Generation
+STOP: logs/margin_decomp_svdnew is not empty; move it away first (nothing is overwritten)
