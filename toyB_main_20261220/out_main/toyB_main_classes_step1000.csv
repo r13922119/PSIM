@@ -1,0 +1,11 @@
+﻿figure,label,method,α 0 γ 0,α 0 γ 0.25,α 0.2 γ 0,α 0.2 γ 0.25,α 0.5 γ 0,α 0.5 γ 0.25,α 0.8 γ 0,α 0.8 γ 0.25
+A,W_pre dropout,drop_p0.3,藍,灰,紅,紅,紅,紅,紅,紅
+A,懲罰項,pen_dk_l1,灰,灰,藍,灰,藍,灰,灰,灰
+A,投影,proj_two,灰,灰,灰,灰,灰,灰,灰,灰
+A,懲罰項＋dropout,pen_dk_l1+drop_p0.3,藍,藍,藍,灰,藍,灰,藍,灰
+A,投影＋dropout,proj_two+drop_p0.3,紅,紅,藍,灰,藍,灰,灰,灰
+B,W_pre dropout,drop_p0.3,藍,灰,紅,紅,紅,紅,紅,紅
+B,懲罰項,rowpen_dk_l10,藍,藍,藍,灰,藍,灰,灰,灰
+B,投影,proj_row,藍,藍,藍,灰,藍,灰,灰,灰
+B,懲罰項＋dropout,rowpen_dk_l10+drop_p0.3,紅,藍,藍,灰,藍,灰,灰,灰
+B,投影＋dropout,proj_row+drop_p0.3,藍,紅,藍,灰,藍,灰,灰,灰

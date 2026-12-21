@@ -1,0 +1,12 @@
+                   train_loss_max_cell  dev_mean  dev_min_cell    lam  eff_strength    tie
+method                                                                                    
+rowpen_nodk_l0.01                0.000    90.859        88.920   0.01         0.010  False
+rowpen_dk_l0.01                  0.000    90.980        89.228   0.01         0.026  False
+rowpen_nodk_l0.1                 0.001    91.255        89.780   0.10         0.100  False
+rowpen_dk_l0.1                   0.002    91.463        90.222   0.10         0.256   True
+rowpen_nodk_l1                   0.003    91.796        90.985   1.00         1.000   True
+rowpen_dk_l1                     0.004    91.904        91.298   1.00         2.560   True
+rowpen_nodk_l10                  0.004    91.954        91.445  10.00        10.000   True
+rowpen_dk_l10                    0.004    91.956        91.440  10.00        25.600   True
+
+k = 25, tie band = 0.67 pp below best (91.96%); chosen: rowpen_dk_l10
