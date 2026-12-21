@@ -1,0 +1,45 @@
+dw_plain_wk: rel48 = mean over 48 q/v modules of sigma_max(dW) / sigma_max(W_pre,K), last epoch
+
+=== n1500_s0_ep2 (W_pre,K: pz_wpre/n1500_s0_ep2_whiten_r0.8.json; PZ pz_epoch/n1500_s0_ep2/pytorch_model.bin)
+ plain@K seed 0 | rel48 0.3309 | ok | adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2/last
+ plain@K seed 1 | rel48 0.3263 | ok | adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s0_ep2/last
+ plain@K seed 2 | rel48 0.3275 | ok | adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s0_ep2/last
+       K seed 0 | rel48 0.3686 | ok | adapters/roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2/last
+       K seed 1 | rel48 0.3434 | ok | adapters/roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s0_ep2/last
+       K seed 2 | rel48 0.3772 | ok | adapters/roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s0_ep2/last
+
+=== n1500_s1_ep2 (W_pre,K: pz_wpre/n1500_s1_ep2_whiten_r0.8.json; PZ pz_cleandev/cleandev_n1500_s1/pytorch_model.bin)
+ plain@K seed 0 | rel48 0.3147 | ok | adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1/last
+ plain@K seed 1 | rel48 0.3209 | ok | adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s1/last
+ plain@K seed 2 | rel48 0.3189 | ok | adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s1/last
+       K seed 0 | rel48 0.3619 | ok | obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1/last
+       K seed 1 | rel48 0.3469 | ok | obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s1/last
+       K seed 2 | rel48 0.3406 | ok | obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s1/last
+
+=== n1500_s2_ep2 (W_pre,K: pz_wpre/n1500_s2_ep2_whiten_r0.8.json; PZ pz_v2/badnet_s2/pytorch_model.bin)
+ plain@K seed 0 | rel48 0.3398 | ok | adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2/last
+ plain@K seed 1 | rel48 0.3326 | ok | adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-badnet_s2/last
+ plain@K seed 2 | rel48 0.3185 | ok | adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-badnet_s2/last
+       K seed 0 | rel48 0.3660 | ok | obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2/last
+       K seed 1 | rel48 0.3708 | ok | obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-badnet_s2/last
+       K seed 2 | rel48 0.3821 | ok | obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-badnet_s2/last
+
+=== n1500_s3_ep2 (W_pre,K: pz_wpre/n1500_s3_ep2_whiten_r0.8.json; PZ pz_cleandev/cleandev_n1500_s3/pytorch_model.bin)
+ plain@K seed 0 | rel48 0.3276 | ok | adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3/last
+ plain@K seed 1 | rel48 0.3072 | ok | adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s3/last
+ plain@K seed 2 | rel48 0.3221 | ok | adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s3/last
+       K seed 0 | rel48 0.3539 | ok | obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3/last
+       K seed 1 | rel48 0.3667 | ok | obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s3/last
+       K seed 2 | rel48 0.3548 | ok | obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s3/last
+
+=== n1500_s4_ep2 (W_pre,K: pz_wpre/n1500_s4_ep2_whiten_r0.8.json; PZ pz_epoch/n1500_s4_ep2/pytorch_model.bin)
+ plain@K seed 0 | rel48 0.3251 | ok | adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2/last
+ plain@K seed 1 | rel48 0.3244 | ok | adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s4_ep2/last
+ plain@K seed 2 | rel48 0.3415 | ok | adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s4_ep2/last
+       K seed 0 | rel48 0.3655 | ok | adapters/roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2/last
+       K seed 1 | rel48 0.3604 | ok | adapters/roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s4_ep2/last
+       K seed 2 | rel48 0.3795 | ok | adapters/roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s4_ep2/last
+
+=== 3-seed means per PZ (only PZ with all seeds)
+ plain@K | n1500_s0_ep2 0.328  n1500_s1_ep2 0.318  n1500_s2_ep2 0.330  n1500_s3_ep2 0.319  n1500_s4_ep2 0.330 | 5-PZ mean 0.325
+       K | n1500_s0_ep2 0.363  n1500_s1_ep2 0.350  n1500_s2_ep2 0.373  n1500_s3_ep2 0.358  n1500_s4_ep2 0.368 | 5-PZ mean 0.363
