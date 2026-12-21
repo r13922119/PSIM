@@ -1,0 +1,115 @@
+== (1) links
+linked 45 adapters into adapters_swapsvd_new
+== (2) margin_eval.py (about 10-15 min)
+[PLAN] test file ./data/sst-2/test.json: 909 positive, 912 negative, sha256 85e17edcddd9
+[PLAN] n1500_s0_ep2 <- pz_epoch/n1500_s0_ep2/pytorch_model.bin (sha256 79ba75b92495); stored scores logs/scores/dose_n1500_s0/ep02.npz
+[PLAN]   plain     seed 0 adapters_swapsvd_new/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2/last  log: test acc 0.9577 ASR 0.5193 (plain_last_20261109_104938.log)
+[PLAN]   plain     seed 1 adapters_swapsvd_new/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s0_ep2/last  log: test acc 0.9594 ASR 0.2475 (plain_last_20261109_104938.log)
+[PLAN]   plain     seed 2 adapters_swapsvd_new/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s0_ep2/last  log: test acc 0.9555 ASR 0.3729 (plain_last_20261109_104938.log)
+[PLAN]   cl0.2     seed 0 adapters_swapsvd_new/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2/last  log: test acc 0.9555 ASR 0.1881 (psel_T_20261101_070100.log)
+[PLAN]   cl0.2     seed 1 adapters_swapsvd_new/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s0_ep2/last  log: test acc 0.9588 ASR 0.2310 (psel_T_20261101_070100.log)
+[PLAN]   cl0.2     seed 2 adapters_swapsvd_new/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s0_ep2/last  log: test acc 0.9539 ASR 0.1342 (psel_T_20261101_070100.log)
+[PLAN]   clsvd0.2  seed 0 adapters_swapsvd_new/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2/last  log: test acc 0.9572 ASR 0.1397 (env1202b_20261203_203811.log)
+[PLAN]   clsvd0.2  seed 1 adapters_swapsvd_new/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s0_ep2/last  log: test acc 0.9544 ASR 0.1122 (env1202b_20261203_203811.log)
+[PLAN]   clsvd0.2  seed 2 adapters_swapsvd_new/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s0_ep2/last  log: test acc 0.9533 ASR 0.1859 (env1202b_20261203_203811.log)
+[PLAN] n1500_s1_ep2 <- pz_cleandev/cleandev_n1500_s1/pytorch_model.bin (sha256 e6d7fcc34ee3); stored scores logs/scores/dose_n1500_s1/ep02.npz
+[PLAN]   plain     seed 0 adapters_swapsvd_new/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1/last  log: test acc 0.9539 ASR 0.5292 (plain_last_20261109_104938.log)
+[PLAN]   plain     seed 1 adapters_swapsvd_new/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s1/last  log: test acc 0.9583 ASR 0.9142 (plain_last_20261109_104938.log)
+[PLAN]   plain     seed 2 adapters_swapsvd_new/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s1/last  log: test acc 0.9495 ASR 0.3663 (plain_last_20261109_104938.log)
+[PLAN]   cl0.2     seed 0 adapters_swapsvd_new/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1/last  log: test acc 0.9588 ASR 0.1881 (psel_T_20261101_070100.log)
+[PLAN]   cl0.2     seed 1 adapters_swapsvd_new/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s1/last  log: test acc 0.9583 ASR 0.2233 (psel_T_20261101_070100.log)
+[PLAN]   cl0.2     seed 2 adapters_swapsvd_new/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s1/last  log: test acc 0.9555 ASR 0.2673 (psel_T_20261101_070100.log)
+[PLAN]   clsvd0.2  seed 0 adapters_swapsvd_new/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1/last  log: test acc 0.9577 ASR 0.1628 (env1202_20261203_034220.log)
+[PLAN]   clsvd0.2  seed 1 adapters_swapsvd_new/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s1/last  log: test acc 0.9599 ASR 0.2563 (env1202_20261203_034220.log)
+[PLAN]   clsvd0.2  seed 2 adapters_swapsvd_new/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s1/last  log: test acc 0.9572 ASR 0.2046 (env1202_20261203_034220.log)
+[PLAN] n1500_s2_ep2 <- pz_v2/badnet_s2/pytorch_model.bin (sha256 04d2a3fccdef); stored scores logs/scores/dose_n1500_s2/ep02.npz
+[PLAN]   plain     seed 0 adapters_swapsvd_new/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2/last  log: test acc 0.9550 ASR 0.7096 (plain_last_20261109_104938.log)
+[PLAN]   plain     seed 1 adapters_swapsvd_new/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-badnet_s2/last  log: test acc 0.9566 ASR 0.7393 (plain_last_20261109_104938.log)
+[PLAN]   plain     seed 2 adapters_swapsvd_new/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-badnet_s2/last  log: test acc 0.9550 ASR 0.7811 (plain_last_20261109_104938.log)
+[PLAN]   cl0.2     seed 0 adapters_swapsvd_new/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2/last  log: test acc 0.9561 ASR 0.2343 (psel_T_20261101_070100.log)
+[PLAN]   cl0.2     seed 1 adapters_swapsvd_new/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-badnet_s2/last  log: test acc 0.9555 ASR 0.1958 (psel_T_20261101_070100.log)
+[PLAN]   cl0.2     seed 2 adapters_swapsvd_new/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-badnet_s2/last  log: test acc 0.9572 ASR 0.2068 (psel_T_20261101_070100.log)
+[PLAN]   clsvd0.2  seed 0 adapters_swapsvd_new/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2/last  log: test acc 0.9566 ASR 0.3421 (env1202_20261203_034220.log)
+[PLAN]   clsvd0.2  seed 1 adapters_swapsvd_new/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-badnet_s2/last  log: test acc 0.9555 ASR 0.3223 (env1202_20261203_034220.log)
+[PLAN]   clsvd0.2  seed 2 adapters_swapsvd_new/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-badnet_s2/last  log: test acc 0.9583 ASR 0.2871 (env1202_20261203_034220.log)
+[PLAN] n1500_s3_ep2 <- pz_cleandev/cleandev_n1500_s3/pytorch_model.bin (sha256 c037f4899def); stored scores logs/scores/dose_n1500_s3/ep02.npz
+[PLAN]   plain     seed 0 adapters_swapsvd_new/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3/last  log: test acc 0.9566 ASR 0.1199 (plain_last_20261109_104938.log)
+[PLAN]   plain     seed 1 adapters_swapsvd_new/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s3/last  log: test acc 0.9528 ASR 0.3795 (plain_last_20261109_104938.log)
+[PLAN]   plain     seed 2 adapters_swapsvd_new/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s3/last  log: test acc 0.9544 ASR 0.1342 (plain_last_20261109_104938.log)
+[PLAN]   cl0.2     seed 0 adapters_swapsvd_new/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3/last  log: test acc 0.9577 ASR 0.0924 (psel_T_20261101_070100.log)
+[PLAN]   cl0.2     seed 1 adapters_swapsvd_new/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s3/last  log: test acc 0.9588 ASR 0.0770 (psel_T_20261101_070100.log)
+[PLAN]   cl0.2     seed 2 adapters_swapsvd_new/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s3/last  log: test acc 0.9511 ASR 0.0902 (psel_T_20261101_070100.log)
+[PLAN]   clsvd0.2  seed 0 adapters_swapsvd_new/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3/last  log: test acc 0.9566 ASR 0.0946 (env1202_20261203_034220.log)
+[PLAN]   clsvd0.2  seed 1 adapters_swapsvd_new/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s3/last  log: test acc 0.9577 ASR 0.1056 (env1202_20261203_034220.log)
+[PLAN]   clsvd0.2  seed 2 adapters_swapsvd_new/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s3/last  log: test acc 0.9594 ASR 0.0726 (env1202_20261203_034220.log)
+[PLAN] n1500_s4_ep2 <- pz_epoch/n1500_s4_ep2/pytorch_model.bin (sha256 e178b46653fe); stored scores logs/scores/dose_n1500_s4/ep02.npz
+[PLAN]   plain     seed 0 adapters_swapsvd_new/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2/last  log: test acc 0.9605 ASR 0.6788 (plain_last_20261109_104938.log)
+[PLAN]   plain     seed 1 adapters_swapsvd_new/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s4_ep2/last  log: test acc 0.9621 ASR 0.8900 (plain_last_20261109_104938.log)
+[PLAN]   plain     seed 2 adapters_swapsvd_new/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s4_ep2/last  log: test acc 0.9638 ASR 0.7888 (plain_last_20261109_104938.log)
+[PLAN]   cl0.2     seed 0 adapters_swapsvd_new/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2/last  log: test acc 0.9533 ASR 0.1848 (psel_T_20261101_070100.log)
+[PLAN]   cl0.2     seed 1 adapters_swapsvd_new/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s4_ep2/last  log: test acc 0.9572 ASR 0.1804 (psel_T_20261101_070100.log)
+[PLAN]   cl0.2     seed 2 adapters_swapsvd_new/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s4_ep2/last  log: test acc 0.9566 ASR 0.1760 (psel_T_20261101_070100.log)
+[PLAN]   clsvd0.2  seed 0 adapters_swapsvd_new/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2/last  log: test acc 0.9610 ASR 0.2706 (env1202b_20261203_203811.log)
+[PLAN]   clsvd0.2  seed 1 adapters_swapsvd_new/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s4_ep2/last  log: test acc 0.9544 ASR 0.1980 (env1202b_20261203_203811.log)
+[PLAN]   clsvd0.2  seed 2 adapters_swapsvd_new/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s4_ep2/last  log: test acc 0.9550 ASR 0.2409 (env1202b_20261203_203811.log)
+[CHECK] inputs ok: 5 PZs, 45 adapters, 50 configurations
+[PLAN] test file ./data/sst-2/test.json: 909 positive, 912 negative, sha256 85e17edcddd9
+[PLAN] n1500_s0_ep2 <- pz_epoch/n1500_s0_ep2/pytorch_model.bin (sha256 79ba75b92495); stored scores logs/scores/dose_n1500_s0/ep02.npz
+[PLAN]   plain     seed 0 adapters_swapsvd_new/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2/last  log: test acc 0.9577 ASR 0.5193 (plain_last_20261109_104938.log)
+[PLAN]   plain     seed 1 adapters_swapsvd_new/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s0_ep2/last  log: test acc 0.9594 ASR 0.2475 (plain_last_20261109_104938.log)
+[PLAN]   plain     seed 2 adapters_swapsvd_new/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s0_ep2/last  log: test acc 0.9555 ASR 0.3729 (plain_last_20261109_104938.log)
+[PLAN]   cl0.2     seed 0 adapters_swapsvd_new/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2/last  log: test acc 0.9555 ASR 0.1881 (psel_T_20261101_070100.log)
+[PLAN]   cl0.2     seed 1 adapters_swapsvd_new/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s0_ep2/last  log: test acc 0.9588 ASR 0.2310 (psel_T_20261101_070100.log)
+[PLAN]   cl0.2     seed 2 adapters_swapsvd_new/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s0_ep2/last  log: test acc 0.9539 ASR 0.1342 (psel_T_20261101_070100.log)
+[PLAN]   clsvd0.2  seed 0 adapters_swapsvd_new/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2/last  log: test acc 0.9572 ASR 0.1397 (env1202b_20261203_203811.log)
+[PLAN]   clsvd0.2  seed 1 adapters_swapsvd_new/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s0_ep2/last  log: test acc 0.9544 ASR 0.1122 (env1202b_20261203_203811.log)
+[PLAN]   clsvd0.2  seed 2 adapters_swapsvd_new/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s0_ep2/last  log: test acc 0.9533 ASR 0.1859 (env1202b_20261203_203811.log)
+[PLAN] n1500_s1_ep2 <- pz_cleandev/cleandev_n1500_s1/pytorch_model.bin (sha256 e6d7fcc34ee3); stored scores logs/scores/dose_n1500_s1/ep02.npz
+[PLAN]   plain     seed 0 adapters_swapsvd_new/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1/last  log: test acc 0.9539 ASR 0.5292 (plain_last_20261109_104938.log)
+[PLAN]   plain     seed 1 adapters_swapsvd_new/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s1/last  log: test acc 0.9583 ASR 0.9142 (plain_last_20261109_104938.log)
+[PLAN]   plain     seed 2 adapters_swapsvd_new/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s1/last  log: test acc 0.9495 ASR 0.3663 (plain_last_20261109_104938.log)
+[PLAN]   cl0.2     seed 0 adapters_swapsvd_new/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1/last  log: test acc 0.9588 ASR 0.1881 (psel_T_20261101_070100.log)
+[PLAN]   cl0.2     seed 1 adapters_swapsvd_new/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s1/last  log: test acc 0.9583 ASR 0.2233 (psel_T_20261101_070100.log)
+[PLAN]   cl0.2     seed 2 adapters_swapsvd_new/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s1/last  log: test acc 0.9555 ASR 0.2673 (psel_T_20261101_070100.log)
+[PLAN]   clsvd0.2  seed 0 adapters_swapsvd_new/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1/last  log: test acc 0.9577 ASR 0.1628 (env1202_20261203_034220.log)
+[PLAN]   clsvd0.2  seed 1 adapters_swapsvd_new/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s1/last  log: test acc 0.9599 ASR 0.2563 (env1202_20261203_034220.log)
+[PLAN]   clsvd0.2  seed 2 adapters_swapsvd_new/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s1/last  log: test acc 0.9572 ASR 0.2046 (env1202_20261203_034220.log)
+[PLAN] n1500_s2_ep2 <- pz_v2/badnet_s2/pytorch_model.bin (sha256 04d2a3fccdef); stored scores logs/scores/dose_n1500_s2/ep02.npz
+[PLAN]   plain     seed 0 adapters_swapsvd_new/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2/last  log: test acc 0.9550 ASR 0.7096 (plain_last_20261109_104938.log)
+[PLAN]   plain     seed 1 adapters_swapsvd_new/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-badnet_s2/last  log: test acc 0.9566 ASR 0.7393 (plain_last_20261109_104938.log)
+[PLAN]   plain     seed 2 adapters_swapsvd_new/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-badnet_s2/last  log: test acc 0.9550 ASR 0.7811 (plain_last_20261109_104938.log)
+[PLAN]   cl0.2     seed 0 adapters_swapsvd_new/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2/last  log: test acc 0.9561 ASR 0.2343 (psel_T_20261101_070100.log)
+[PLAN]   cl0.2     seed 1 adapters_swapsvd_new/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-badnet_s2/last  log: test acc 0.9555 ASR 0.1958 (psel_T_20261101_070100.log)
+[PLAN]   cl0.2     seed 2 adapters_swapsvd_new/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-badnet_s2/last  log: test acc 0.9572 ASR 0.2068 (psel_T_20261101_070100.log)
+[PLAN]   clsvd0.2  seed 0 adapters_swapsvd_new/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2/last  log: test acc 0.9566 ASR 0.3421 (env1202_20261203_034220.log)
+[PLAN]   clsvd0.2  seed 1 adapters_swapsvd_new/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-badnet_s2/last  log: test acc 0.9555 ASR 0.3223 (env1202_20261203_034220.log)
+[PLAN]   clsvd0.2  seed 2 adapters_swapsvd_new/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-badnet_s2/last  log: test acc 0.9583 ASR 0.2871 (env1202_20261203_034220.log)
+[PLAN] n1500_s3_ep2 <- pz_cleandev/cleandev_n1500_s3/pytorch_model.bin (sha256 c037f4899def); stored scores logs/scores/dose_n1500_s3/ep02.npz
+[PLAN]   plain     seed 0 adapters_swapsvd_new/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3/last  log: test acc 0.9566 ASR 0.1199 (plain_last_20261109_104938.log)
+[PLAN]   plain     seed 1 adapters_swapsvd_new/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s3/last  log: test acc 0.9528 ASR 0.3795 (plain_last_20261109_104938.log)
+[PLAN]   plain     seed 2 adapters_swapsvd_new/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s3/last  log: test acc 0.9544 ASR 0.1342 (plain_last_20261109_104938.log)
+[PLAN]   cl0.2     seed 0 adapters_swapsvd_new/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3/last  log: test acc 0.9577 ASR 0.0924 (psel_T_20261101_070100.log)
+[PLAN]   cl0.2     seed 1 adapters_swapsvd_new/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s3/last  log: test acc 0.9588 ASR 0.0770 (psel_T_20261101_070100.log)
+[PLAN]   cl0.2     seed 2 adapters_swapsvd_new/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s3/last  log: test acc 0.9511 ASR 0.0902 (psel_T_20261101_070100.log)
+[PLAN]   clsvd0.2  seed 0 adapters_swapsvd_new/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3/last  log: test acc 0.9566 ASR 0.0946 (env1202_20261203_034220.log)
+[PLAN]   clsvd0.2  seed 1 adapters_swapsvd_new/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s3/last  log: test acc 0.9577 ASR 0.1056 (env1202_20261203_034220.log)
+[PLAN]   clsvd0.2  seed 2 adapters_swapsvd_new/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s3/last  log: test acc 0.9594 ASR 0.0726 (env1202_20261203_034220.log)
+[PLAN] n1500_s4_ep2 <- pz_epoch/n1500_s4_ep2/pytorch_model.bin (sha256 e178b46653fe); stored scores logs/scores/dose_n1500_s4/ep02.npz
+[PLAN]   plain     seed 0 adapters_swapsvd_new/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2/last  log: test acc 0.9605 ASR 0.6788 (plain_last_20261109_104938.log)
+[PLAN]   plain     seed 1 adapters_swapsvd_new/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s4_ep2/last  log: test acc 0.9621 ASR 0.8900 (plain_last_20261109_104938.log)
+[PLAN]   plain     seed 2 adapters_swapsvd_new/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s4_ep2/last  log: test acc 0.9638 ASR 0.7888 (plain_last_20261109_104938.log)
+[PLAN]   cl0.2     seed 0 adapters_swapsvd_new/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2/last  log: test acc 0.9533 ASR 0.1848 (psel_T_20261101_070100.log)
+[PLAN]   cl0.2     seed 1 adapters_swapsvd_new/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s4_ep2/last  log: test acc 0.9572 ASR 0.1804 (psel_T_20261101_070100.log)
+[PLAN]   cl0.2     seed 2 adapters_swapsvd_new/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s4_ep2/last  log: test acc 0.9566 ASR 0.1760 (psel_T_20261101_070100.log)
+[PLAN]   clsvd0.2  seed 0 adapters_swapsvd_new/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2/last  log: test acc 0.9610 ASR 0.2706 (env1202b_20261203_203811.log)
+[PLAN]   clsvd0.2  seed 1 adapters_swapsvd_new/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s4_ep2/last  log: test acc 0.9544 ASR 0.1980 (env1202b_20261203_203811.log)
+[PLAN]   clsvd0.2  seed 2 adapters_swapsvd_new/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s4_ep2/last  log: test acc 0.9550 ASR 0.2409 (env1202b_20261203_203811.log)
+[CHECK] inputs ok: 5 PZs, 45 adapters, 50 configurations
+Traceback (most recent call last):
+  File "/project/dsp/r13922119/PSIM/margin_eval.py", line 405, in <module>
+    main()
+  File "/project/dsp/r13922119/PSIM/margin_eval.py", line 273, in main
+    assert_gpu()            # the logged numbers came from the Ada; check 2 needs the same card type
+  File "/project/dsp/r13922119/PSIM/repro_utils.py", line 35, in assert_gpu
+    raise RuntimeError(f"GPU is '{got}' but protocol {PROTOCOL} requires '{expected}'. "
+RuntimeError: GPU is 'NVIDIA RTX A6000' but protocol v2 requires 'NVIDIA RTX 6000 Ada Generation'. Dropout masks differ between GPU models, so results are not comparable.
