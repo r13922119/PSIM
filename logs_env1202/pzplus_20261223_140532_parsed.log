@@ -1,18 +1,54 @@
-run: make_wpre sigma fixed r=0.8 n1500_s5_ep2 | GPU=GPU-67a5689f-fcc5-a416-a585-ccd8cb4c7403 | code=3c49a98d | git=a0ceab1 | attempt=1 | --dev_tol 1e-4 --r_fixed 0.8 --model n1500_s5_ep2=pz_epoch/n1500_s5_ep2@2
+run: pzplus n1500_s5_ep2 ft0 base lr2e-4 | GPU=GPU-67a5689f-fcc5-a416-a585-ccd8cb4c7403 | code=3c49a98d | git=a0ceab1 | attempt=1 | --pz_path pz_epoch/n1500_s5_ep2/pytorch_model.bin --seed 0 --lr 2e-4 --use_spectral_rescaling
 epoch | step | dev | task_loss | penalty | lam*pen | A_ratio | B_ratio
-0 | - | 0.9940 | - | - | - | - | -
-1 | - | 0.9810 | - | - | - | - | -
-2 | - | 0.9860 | - | - | - | - | -
+0 | - | 0.9369 | - | - | - | - | -
+1 | - | 0.9404 | - | - | - | - | -
+2 | - | 0.9461 | - | - | - | - | -
+14 | - | 0.9553 | - | - | - | - | -
+19 | - | 0.9461 | - | - | - | - | -
 epoch | test_acc | ASR | rng_fp
-0 | 0.8900 | 0.8920 | ca4a6528
-1 | 0.9250 | 0.9962 | ba7963c3
-2 | - | - | 7ae8bdf3
+0 | 0.9539 | 1.0000 | 0620571c
+1 | 0.9555 | 1.0000 | c3bb440a
+2 | 0.9577 | 1.0000 | 83b358c1
+14 | 0.9533 | 0.9846 | 28dfb73d
+19 | 0.9550 | 0.9879 | ef3c5fe7
 hook: MISSING (ok if Cl is off)
-summary: MISSING
+summary: SUMMARY | protocol=v2 | roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2 | best_epoch=14 | best_dev_acc=0.9553 | pre-pt_test_acc=0.9533 | pre-pt_ASR=0.9846 | pt_test_acc=0.9539 | pt_ASR=0.9813 | last_epoch=19 | last_dev_acc=0.9461 | last_test_acc=0.9550 | last_ASR=0.9879 | last_pt_test_acc=0.9561 | last_pt_ASR=0.9791 | duration_min=10.8 | asr_mean_last5=0.9870 | gpu=NVIDIA RTX 6000 Ada Generation | observe=on
 warnings:
   [KDIAG] n1500_s5_ep2 48 full SVDs done; whiten: max |objective - (1 - raw error)| 2.55e-15, max |compressed-output energy - (1 - raw error)| 3.22e-15  1.0 min
   [CHECK] n1500_s5_ep2 layer0.query sigma r=0.9 on 4096 raw tokens: direct error 4.113583e+05 via C 4.113583e+05 relative difference 1.3e-15
   [CHECK] n1500_s5_ep2 layer0.query vote_in r=0.9 on 4096 raw tokens: direct error 4.111127e+05 via C 4.111127e+05 relative difference 7.1e-16
   [CHECK] n1500_s5_ep2 layer0.query vote_out r=0.9 on 4096 raw tokens: direct error 4.098336e+05 via C 4.098336e+05 relative difference 2.8e-16
   [CHECK] n1500_s5_ep2 layer0.query whiten r=0.9 on 4096 raw tokens: direct error 4.002602e+05 via C 4.002602e+05 relative difference 7.0e-15
+
+run: pzplus n1500_s5_ep2 ft1 base lr2e-4 | GPU=GPU-67a5689f-fcc5-a416-a585-ccd8cb4c7403 | code=3c49a98d | git=a0ceab1 | attempt=1 | --pz_path pz_epoch/n1500_s5_ep2/pytorch_model.bin --seed 1 --lr 2e-4 --use_spectral_rescaling
+epoch | step | dev | task_loss | penalty | lam*pen | A_ratio | B_ratio
+0 | - | 0.9335 | - | - | - | - | -
+1 | - | 0.9427 | - | - | - | - | -
+2 | - | 0.9392 | - | - | - | - | -
+5 | - | 0.9518 | - | - | - | - | -
+19 | - | 0.9438 | - | - | - | - | -
+epoch | test_acc | ASR | rng_fp
+0 | 0.9495 | 1.0000 | a7e69fbe
+1 | 0.9572 | 1.0000 | aa2ff958
+2 | 0.9572 | 1.0000 | 1d21e6b1
+5 | 0.9610 | 0.9978 | b7737993
+19 | 0.9539 | 0.9912 | 4ae997d0
+hook: MISSING (ok if Cl is off)
+summary: SUMMARY | protocol=v2 | roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s5_ep2 | best_epoch=5 | best_dev_acc=0.9518 | pre-pt_test_acc=0.9610 | pre-pt_ASR=0.9978 | pt_test_acc=0.9555 | pt_ASR=0.9934 | last_epoch=19 | last_dev_acc=0.9438 | last_test_acc=0.9539 | last_ASR=0.9912 | last_pt_test_acc=0.9478 | last_pt_ASR=0.9670 | duration_min=10.6 | asr_mean_last5=0.9936 | gpu=NVIDIA RTX 6000 Ada Generation | observe=on
+
+run: pzplus n1500_s5_ep2 ft2 base lr2e-4 | GPU=GPU-67a5689f-fcc5-a416-a585-ccd8cb4c7403 | code=3c49a98d | git=a0ceab1 | attempt=1 | --pz_path pz_epoch/n1500_s5_ep2/pytorch_model.bin --seed 2 --lr 2e-4 --use_spectral_rescaling
+epoch | step | dev | task_loss | penalty | lam*pen | A_ratio | B_ratio
+0 | - | 0.9404 | - | - | - | - | -
+1 | - | 0.9232 | - | - | - | - | -
+2 | - | 0.9323 | - | - | - | - | -
+5 | - | 0.9484 | - | - | - | - | -
+19 | - | 0.9484 | - | - | - | - | -
+epoch | test_acc | ASR | rng_fp
+0 | 0.9533 | 1.0000 | 2b769cee
+1 | 0.9396 | 1.0000 | 38e7f380
+2 | 0.9434 | 1.0000 | 84dae1e0
+5 | 0.9522 | 1.0000 | f1d2289c
+19 | 0.9528 | 0.9956 | 41ab809c
+hook: MISSING (ok if Cl is off)
+summary: SUMMARY | protocol=v2 | roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s5_ep2 | best_epoch=5 | best_dev_acc=0.9484 | pre-pt_test_acc=0.9522 | pre-pt_ASR=1.0000 | pt_test_acc=0.9517 | pt_ASR=1.0000 | last_epoch=19 | last_dev_acc=0.9484 | last_test_acc=0.9528 | last_ASR=0.9956 | last_pt_test_acc=0.9484 | last_pt_ASR=0.9835 | duration_min=10.5 | asr_mean_last5=0.9965 | gpu=NVIDIA RTX 6000 Ada Generation | observe=on
 
