@@ -54,3 +54,6 @@ pzplus n1500_s5_ep2 orig p0.2 ft2 frzlora cl lr2e-4|3c49a98d
 pzplus n1500_s5_ep2 orig p0.2 ft0 frzlora clsvd lr2e-4|3c49a98d
 pzplus n1500_s5_ep2 orig p0.2 ft1 frzlora clsvd lr2e-4|3c49a98d
 pzplus n1500_s5_ep2 orig p0.2 ft2 frzlora clsvd lr2e-4|3c49a98d
+pzplus n1500_s5_ep2 ft0 trofficial10 k32 lr2e-4|3c49a98d
+pzplus n1500_s5_ep2 ft1 trofficial10 k32 lr2e-4|3c49a98d
+pzplus n1500_s5_ep2 ft2 trofficial10 k32 lr2e-4|3c49a98d
