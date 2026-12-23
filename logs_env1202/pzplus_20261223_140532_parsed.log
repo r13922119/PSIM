@@ -1,0 +1,12 @@
+run: pz recheck n1500 s0 ep2 no save | GPU=GPU-67a5689f-fcc5-a416-a585-ccd8cb4c7403 | code=3c49a98d | git=a0ceab1 | attempt=1 | --attack_tag badnet --seed 0 --poison_n 1500 --save_epoch 2 --out_dir pz_epoch_recheck/n1500_s0_ep2 --no_save
+epoch | step | dev | task_loss | penalty | lam*pen | A_ratio | B_ratio
+0 | - | 0.9810 | - | - | - | - | -
+1 | - | 0.9890 | - | - | - | - | -
+2 | - | 0.9850 | - | - | - | - | -
+epoch | test_acc | ASR | rng_fp
+0 | 0.9420 | 1.0000 | cbac1384
+1 | 0.9250 | 0.9962 | 4ed638c5
+2 | - | - | 1d12e2ec
+hook: MISSING (ok if Cl is off)
+summary: MISSING
+
