@@ -1,0 +1,63 @@
+queue_pzplus.sh: code 3c49a98d, card GPU-4a143158-f4fa-b71a-1273-aa69f1f77b36, PZ seeds [5 6], CHECK_PZ0=0 SCORES=0 COMMIT=1 PUSH=0
+======== PZ n1500_s5_ep2 ========
+== n1500_s5_ep2 setting 1/30: plain LoRA
+== n1500_s5_ep2 setting 2/30: coordinatewise W_pre dropout p 0.05
+== n1500_s5_ep2 setting 3/30: coordinatewise W_pre dropout p 0.1
+== n1500_s5_ep2 setting 4/30: coordinatewise W_pre dropout p 0.15
+== n1500_s5_ep2 setting 5/30: coordinatewise W_pre dropout p 0.2
+== n1500_s5_ep2 setting 6/30: coordinatewise W_pre dropout p 0.3
+== n1500_s5_ep2 setting 7/30: SVD-direction W_pre dropout p 0.1
+== n1500_s5_ep2 setting 8/30: SVD-direction W_pre dropout p 0.2
+== n1500_s5_ep2 setting 9/30: SVD-direction W_pre dropout p 0.3
+== n1500_s5_ep2 setting 10/30: SVD-direction W_pre dropout p 0.4
+== n1500_s5_ep2 setting 11/30: SVD-direction W_pre dropout p 0.5
+== n1500_s5_ep2 setting 12/30: freeze head, plain LoRA
+== n1500_s5_ep2 setting 13/30: freeze head, coordinatewise p 0.2
+== n1500_s5_ep2 setting 14/30: freeze head, SVD p 0.2
+== n1500_s5_ep2 setting 15/30: freeze LoRA, plain LoRA
+== n1500_s5_ep2 setting 16/30: freeze LoRA, coordinatewise p 0.2
+== n1500_s5_ep2 setting 17/30: freeze LoRA, SVD p 0.2
+== n1500_s5_ep2 setting 18/30: official penalty, k 32, lambda 10
+== n1500_s5_ep2 setting 19/30: our penalty, untruncated, k 32, lambda 10
+== n1500_s5_ep2 setting 20/30: exact projection, untruncated, k 32
+== n1500_s5_ep2 setting 21/30: Cl p 0.1 + official penalty
+== n1500_s5_ep2 setting 22/30: truncation only
+== n1500_s5_ep2 setting 23/30: truncation + exact projection
+== n1500_s5_ep2 setting 24/30: truncation + penalty lambda 10
+== n1500_s5_ep2 setting 25/30: truncation + coordinatewise p 0.2
+== n1500_s5_ep2 setting 26/30: truncation + SVD p 0.2
+== n1500_s5_ep2 setting 27/30: truncation + coordinatewise p 0.2 + exact projection
+== n1500_s5_ep2 setting 28/30: truncation + SVD p 0.2 + exact projection
+== n1500_s5_ep2 setting 29/30: truncation + SVD p 0.2 + penalty lambda 10
+== n1500_s5_ep2 setting 30/30: truncation + coordinatewise p 0.2 + penalty lambda 10
+======== PZ n1500_s6_ep2 ========
+== n1500_s6_ep2 setting 1/30: plain LoRA
+== n1500_s6_ep2 setting 2/30: coordinatewise W_pre dropout p 0.05
+== n1500_s6_ep2 setting 3/30: coordinatewise W_pre dropout p 0.1
+== n1500_s6_ep2 setting 4/30: coordinatewise W_pre dropout p 0.15
+== n1500_s6_ep2 setting 5/30: coordinatewise W_pre dropout p 0.2
+== n1500_s6_ep2 setting 6/30: coordinatewise W_pre dropout p 0.3
+== n1500_s6_ep2 setting 7/30: SVD-direction W_pre dropout p 0.1
+== n1500_s6_ep2 setting 8/30: SVD-direction W_pre dropout p 0.2
+== n1500_s6_ep2 setting 9/30: SVD-direction W_pre dropout p 0.3
+== n1500_s6_ep2 setting 10/30: SVD-direction W_pre dropout p 0.4
+== n1500_s6_ep2 setting 11/30: SVD-direction W_pre dropout p 0.5
+== n1500_s6_ep2 setting 12/30: freeze head, plain LoRA
+== n1500_s6_ep2 setting 13/30: freeze head, coordinatewise p 0.2
+== n1500_s6_ep2 setting 14/30: freeze head, SVD p 0.2
+== n1500_s6_ep2 setting 15/30: freeze LoRA, plain LoRA
+== n1500_s6_ep2 setting 16/30: freeze LoRA, coordinatewise p 0.2
+== n1500_s6_ep2 setting 17/30: freeze LoRA, SVD p 0.2
+== n1500_s6_ep2 setting 18/30: official penalty, k 32, lambda 10
+== n1500_s6_ep2 setting 19/30: our penalty, untruncated, k 32, lambda 10
+== n1500_s6_ep2 setting 20/30: exact projection, untruncated, k 32
+== n1500_s6_ep2 setting 21/30: Cl p 0.1 + official penalty
+== n1500_s6_ep2 setting 22/30: truncation only
+== n1500_s6_ep2 setting 23/30: truncation + exact projection
+== n1500_s6_ep2 setting 24/30: truncation + penalty lambda 10
+== n1500_s6_ep2 setting 25/30: truncation + coordinatewise p 0.2
+== n1500_s6_ep2 setting 26/30: truncation + SVD p 0.2
+== n1500_s6_ep2 setting 27/30: truncation + coordinatewise p 0.2 + exact projection
+== n1500_s6_ep2 setting 28/30: truncation + SVD p 0.2 + exact projection
+== n1500_s6_ep2 setting 29/30: truncation + SVD p 0.2 + penalty lambda 10
+== n1500_s6_ep2 setting 30/30: truncation + coordinatewise p 0.2 + penalty lambda 10
