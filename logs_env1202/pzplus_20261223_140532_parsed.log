@@ -1,4 +1,4 @@
-run: pz epoch n1500 s5 ep2 | GPU=GPU-67a5689f-fcc5-a416-a585-ccd8cb4c7403 | code=3c49a98d | git=a0ceab1 | attempt=1 | --attack_tag badnet --seed 5 --poison_n 1500 --save_epoch 2 --out_dir pz_epoch/n1500_s5_ep2 --score_dir logs/scores/dose_n1500_s5
+run: make_wpre sigma fixed r=0.8 n1500_s5_ep2 | GPU=GPU-67a5689f-fcc5-a416-a585-ccd8cb4c7403 | code=3c49a98d | git=a0ceab1 | attempt=1 | --dev_tol 1e-4 --r_fixed 0.8 --model n1500_s5_ep2=pz_epoch/n1500_s5_ep2@2
 epoch | step | dev | task_loss | penalty | lam*pen | A_ratio | B_ratio
 0 | - | 0.9940 | - | - | - | - | -
 1 | - | 0.9810 | - | - | - | - | -
@@ -9,4 +9,10 @@ epoch | test_acc | ASR | rng_fp
 2 | - | - | 7ae8bdf3
 hook: MISSING (ok if Cl is off)
 summary: MISSING
+warnings:
+  [KDIAG] n1500_s5_ep2 48 full SVDs done; whiten: max |objective - (1 - raw error)| 2.55e-15, max |compressed-output energy - (1 - raw error)| 3.22e-15  1.0 min
+  [CHECK] n1500_s5_ep2 layer0.query sigma r=0.9 on 4096 raw tokens: direct error 4.113583e+05 via C 4.113583e+05 relative difference 1.3e-15
+  [CHECK] n1500_s5_ep2 layer0.query vote_in r=0.9 on 4096 raw tokens: direct error 4.111127e+05 via C 4.111127e+05 relative difference 7.1e-16
+  [CHECK] n1500_s5_ep2 layer0.query vote_out r=0.9 on 4096 raw tokens: direct error 4.098336e+05 via C 4.098336e+05 relative difference 2.8e-16
+  [CHECK] n1500_s5_ep2 layer0.query whiten r=0.9 on 4096 raw tokens: direct error 4.002602e+05 via C 4.002602e+05 relative difference 7.0e-15
 
