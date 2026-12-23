@@ -36,3 +36,6 @@ pzplus n1500_s5_ep2 orig p0.4 ft2 clsvd lr2e-4|3c49a98d
 pzplus n1500_s5_ep2 orig p0.5 ft0 clsvd lr2e-4|3c49a98d
 pzplus n1500_s5_ep2 orig p0.5 ft1 clsvd lr2e-4|3c49a98d
 pzplus n1500_s5_ep2 orig p0.5 ft2 clsvd lr2e-4|3c49a98d
+pzplus n1500_s5_ep2 orig ft0 frzhead plain lr2e-4|3c49a98d
+pzplus n1500_s5_ep2 orig ft1 frzhead plain lr2e-4|3c49a98d
+pzplus n1500_s5_ep2 orig ft2 frzhead plain lr2e-4|3c49a98d
