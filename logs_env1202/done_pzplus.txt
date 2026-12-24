@@ -72,3 +72,5 @@ pzplus n1500_s5_ep2 wh0.8 ft2 konly lr2e-4|3c49a98d
 pzplus n1500_s5_ep2 wh0.8 p0 ft0 trproj kauto lr2e-4|3c49a98d
 pzplus n1500_s5_ep2 wh0.8 p0 ft1 trproj kauto lr2e-4|3c49a98d
 pzplus n1500_s5_ep2 wh0.8 p0 ft2 trproj kauto lr2e-4|3c49a98d
+pzplus n1500_s5_ep2 wh0.8 p0 ft0 tr lam10 kauto lr2e-4|3c49a98d
+pzplus n1500_s5_ep2 wh0.8 p0 ft1 tr lam10 kauto lr2e-4|3c49a98d
