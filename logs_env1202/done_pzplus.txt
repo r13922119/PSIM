@@ -94,3 +94,6 @@ pzplus n1500_s5_ep2 wh0.8 p0.2 ft0 cl+tr lam10 kauto lr2e-4|3c49a98d
 pzplus n1500_s5_ep2 wh0.8 p0.2 ft1 cl+tr lam10 kauto lr2e-4|3c49a98d
 pzplus n1500_s5_ep2 wh0.8 p0.2 ft2 cl+tr lam10 kauto lr2e-4|3c49a98d
 pz epoch n1500 s6 ep2|3c49a98d
+kdiag n1500_s6_ep2|3c49a98d
+make_wpre whiten fixed r=0.8 n1500_s6_ep2 tol1e-4|3c49a98d
+make_wpre sigma fixed r=0.8 n1500_s6_ep2|3c49a98d
