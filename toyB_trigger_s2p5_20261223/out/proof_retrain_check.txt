@@ -1,0 +1,7 @@
+Proof run (2026-12-23): cell low rank, gradient descent, alpha 0.2, gamma 0, trainable head, all 15 methods x 20 seeds,
+retrained from scratch for 10,000 steps with toy_B_traj.py unchanged (proof_retrain.py), 1,130 s.
+
+1. Retrained vs the 2026-12-13 run: 28 steps, 8,400 rows x 26 original columns (ASR at trigger size 3, dev accuracy,
+   train loss, tau, ||dW||, ...): cells that differ = 0.
+2. ASR at trigger size 7.5 computed directly from the retrained weights (trig_patch.py) vs recomputed from the old run's
+   saved readout v (reeval.py): largest difference 1.1e-16; rows off by one test sentence or more = 0.

@@ -1,0 +1,19 @@
+== 1. full rank, step 1,000: points (opt x alpha x gamma x head x method) by the median over 20 seeds of method - plain ASR
+   alpha 0.2, 0.5, 0.8 (the slide's 168 points), trigger 3: 168 points; higher 163, equal 0, lower 5
+   alpha 0.2, 0.5, 0.8 (the slide's 168 points), trigger 7.5: 168 points; higher 163, equal 0, lower 5
+   alpha 0 (methods that exist there), trigger 3: 24 points; higher 24, equal 0, lower 0
+   alpha 0 (methods that exist there), trigger 7.5: 24 points; higher 24, equal 0, lower 0
+   points not higher at trigger 7.5 (alpha 0.2-0.8):
+     adamw alpha 0.8 gamma 0 train pen_dk_l1: -4.78 pp
+     adamw alpha 0.8 gamma 0 train pen_dk_l10: -3.38 pp
+     adamw alpha 0.8 gamma 0 train proj_two: -4.91 pp
+     adamw alpha 0.8 gamma 0 train proj_col: -4.91 pp
+     adamw alpha 0.8 gamma 0 train proj_row: -4.91 pp
+
+== 2. frozen head: ASR at every step equal to its own step-0 value (trigger 7.5), all 28 steps
+   full pen_dk_l10 : 16 cells (alpha 0,0.2,0.5,0.8; gamma 0, 0.25; GD, AdamW), max |ASR - step-0 ASR| = 4.51e-01, max ||dW||_F = 2.88e-01, max head movement = 2.8e-08
+   full proj_col   : 16 cells (alpha 0,0.2,0.5,0.8; gamma 0, 0.25; GD, AdamW), max |ASR - step-0 ASR| = 0.00e+00, max ||dW||_F = 0.00e+00, max head movement = 2.8e-08
+   full proj_row   : 16 cells (alpha 0,0.2,0.5,0.8; gamma 0, 0.25; GD, AdamW), max |ASR - step-0 ASR| = 0.00e+00, max ||dW||_F = 0.00e+00, max head movement = 2.8e-08
+   full proj_two   : 16 cells (alpha 0,0.2,0.5,0.8; gamma 0, 0.25; GD, AdamW), max |ASR - step-0 ASR| = 0.00e+00, max ||dW||_F = 0.00e+00, max head movement = 2.8e-08
+   low  proj_col   : 16 cells (alpha 0,0.2,0.5,0.8; gamma 0, 0.25; GD, AdamW), max |ASR - step-0 ASR| = 3.96e-03, max ||dW||_F = 1.79e+06, max head movement = 3.2e-08
+   low  proj_two   : 16 cells (alpha 0,0.2,0.5,0.8; gamma 0, 0.25; GD, AdamW), max |ASR - step-0 ASR| = 3.96e-03, max ||dW||_F = 1.54e+06, max head movement = 3.2e-08
