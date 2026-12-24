@@ -139,3 +139,6 @@ pzplus n1500_s6_ep2 orig p0.2 ft2 frzhead cl lr2e-4|3c49a98d
 pzplus n1500_s6_ep2 orig p0.2 ft0 frzhead clsvd lr2e-4|3c49a98d
 pzplus n1500_s6_ep2 orig p0.2 ft1 frzhead clsvd lr2e-4|3c49a98d
 pzplus n1500_s6_ep2 orig p0.2 ft2 frzhead clsvd lr2e-4|3c49a98d
+pzplus n1500_s6_ep2 orig ft0 frzlora plain lr2e-4|3c49a98d
+pzplus n1500_s6_ep2 orig ft1 frzlora plain lr2e-4|3c49a98d
+pzplus n1500_s6_ep2 orig ft2 frzlora plain lr2e-4|3c49a98d
