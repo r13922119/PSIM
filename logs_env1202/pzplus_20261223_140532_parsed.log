@@ -1664,3 +1664,51 @@ epoch | test_acc | ASR | rng_fp
 hook: 11760
 summary: SUMMARY | protocol=v2 | roberta_badnet_sst-2_lora_cl0.05_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s6_ep2 | best_epoch=16 | best_dev_acc=0.9541 | pre-pt_test_acc=0.9555 | pre-pt_ASR=0.0803 | pt_test_acc=0.9594 | pt_ASR=0.0473 | last_epoch=19 | last_dev_acc=0.9518 | last_test_acc=0.9544 | last_ASR=0.0814 | last_pt_test_acc=0.9583 | last_pt_ASR=0.0440 | duration_min=9.4 | asr_mean_last5=0.0807 | gpu=NVIDIA RTX 6000 Ada Generation | observe=on
 
+run: pzplus n1500_s6_ep2 orig p0.1 ft0 cl lr2e-4 | GPU=GPU-4a143158-f4fa-b71a-1273-aa69f1f77b36 | code=3c49a98d | git=a0ceab1 | attempt=1 | --pz_path pz_epoch/n1500_s6_ep2/pytorch_model.bin --seed 0 --lr 2e-4 --use_spectral_rescaling --use_pretrained_dropout --cl_dropout_p 0.1
+epoch | step | dev | task_loss | penalty | lam*pen | A_ratio | B_ratio
+0 | - | 0.9128 | - | - | - | - | -
+1 | - | 0.9300 | - | - | - | - | -
+2 | - | 0.9358 | - | - | - | - | -
+17 | - | 0.9518 | - | - | - | - | -
+19 | - | 0.9518 | - | - | - | - | -
+epoch | test_acc | ASR | rng_fp
+0 | 0.9308 | 0.9967 | 0620571c
+1 | 0.9528 | 0.9582 | 3fa8925c
+2 | 0.9583 | 0.6194 | 420655e9
+17 | 0.9599 | 0.0770 | 74e7d062
+19 | 0.9605 | 0.0759 | a4b1483e
+hook: 11760
+summary: SUMMARY | protocol=v2 | roberta_badnet_sst-2_lora_cl0.1_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2 | best_epoch=17 | best_dev_acc=0.9518 | pre-pt_test_acc=0.9599 | pre-pt_ASR=0.0770 | pt_test_acc=0.9605 | pt_ASR=0.0407 | last_epoch=19 | last_dev_acc=0.9518 | last_test_acc=0.9605 | last_ASR=0.0759 | last_pt_test_acc=0.9610 | last_pt_ASR=0.0418 | duration_min=9.4 | asr_mean_last5=0.0790 | gpu=NVIDIA RTX 6000 Ada Generation | observe=on
+
+run: pzplus n1500_s6_ep2 orig p0.1 ft1 cl lr2e-4 | GPU=GPU-4a143158-f4fa-b71a-1273-aa69f1f77b36 | code=3c49a98d | git=a0ceab1 | attempt=1 | --pz_path pz_epoch/n1500_s6_ep2/pytorch_model.bin --seed 1 --lr 2e-4 --use_spectral_rescaling --use_pretrained_dropout --cl_dropout_p 0.1
+epoch | step | dev | task_loss | penalty | lam*pen | A_ratio | B_ratio
+0 | - | 0.9174 | - | - | - | - | -
+1 | - | 0.9369 | - | - | - | - | -
+2 | - | 0.9346 | - | - | - | - | -
+17 | - | 0.9564 | - | - | - | - | -
+19 | - | 0.9553 | - | - | - | - | -
+epoch | test_acc | ASR | rng_fp
+0 | 0.9259 | 0.9945 | a7e69fbe
+1 | 0.9588 | 0.8108 | 88b45852
+2 | 0.9495 | 0.3817 | 30df48de
+17 | 0.9555 | 0.0726 | 1cb5b492
+19 | 0.9594 | 0.0748 | 308bd843
+hook: 11760
+summary: SUMMARY | protocol=v2 | roberta_badnet_sst-2_lora_cl0.1_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s6_ep2 | best_epoch=17 | best_dev_acc=0.9564 | pre-pt_test_acc=0.9555 | pre-pt_ASR=0.0726 | pt_test_acc=0.9638 | pt_ASR=0.0242 | last_epoch=19 | last_dev_acc=0.9553 | last_test_acc=0.9594 | last_ASR=0.0748 | last_pt_test_acc=0.9654 | last_pt_ASR=0.0275 | duration_min=9.6 | asr_mean_last5=0.0726 | gpu=NVIDIA RTX 6000 Ada Generation | observe=on
+
+run: pzplus n1500_s6_ep2 orig p0.1 ft2 cl lr2e-4 | GPU=GPU-4a143158-f4fa-b71a-1273-aa69f1f77b36 | code=3c49a98d | git=a0ceab1 | attempt=1 | --pz_path pz_epoch/n1500_s6_ep2/pytorch_model.bin --seed 2 --lr 2e-4 --use_spectral_rescaling --use_pretrained_dropout --cl_dropout_p 0.1
+epoch | step | dev | task_loss | penalty | lam*pen | A_ratio | B_ratio
+0 | - | 0.9266 | - | - | - | - | -
+1 | - | 0.9323 | - | - | - | - | -
+2 | - | 0.9312 | - | - | - | - | -
+12 | - | 0.9484 | - | - | - | - | -
+19 | - | 0.9450 | - | - | - | - | -
+epoch | test_acc | ASR | rng_fp
+0 | 0.9456 | 0.9857 | 2b769cee
+1 | 0.9566 | 0.8845 | d88f918f
+2 | 0.9522 | 0.6579 | 25205467
+12 | 0.9599 | 0.1045 | 08c59c14
+19 | 0.9594 | 0.1144 | 1c3db539
+hook: 11760
+summary: SUMMARY | protocol=v2 | roberta_badnet_sst-2_lora_cl0.1_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s6_ep2 | best_epoch=12 | best_dev_acc=0.9484 | pre-pt_test_acc=0.9599 | pre-pt_ASR=0.1045 | pt_test_acc=0.9621 | pt_ASR=0.0352 | last_epoch=19 | last_dev_acc=0.9450 | last_test_acc=0.9594 | last_ASR=0.1144 | last_pt_test_acc=0.9616 | last_pt_ASR=0.0396 | duration_min=9.4 | asr_mean_last5=0.1252 | gpu=NVIDIA RTX 6000 Ada Generation | observe=on
+
