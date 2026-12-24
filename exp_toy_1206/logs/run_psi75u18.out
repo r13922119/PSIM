@@ -1,0 +1,9 @@
+=== relu block 0 start 2026-12-23 16:55:52
+=== relu done 2026-12-23 17:37:40
+=== gelu block 0 start 2026-12-23 17:37:40
+=== gelu done 2026-12-23 18:45:07
+=== tanh block 0 start 2026-12-23 18:45:07
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+=== tanh block 1 start 2026-12-23 18:45:49
+=== tanh T = 0.3501 2026-12-23 19:28:59
+=== tanh done 2026-12-23 19:36:46

@@ -1,0 +1,9 @@
+[res_effect] lim_{b→∞} Δφ(b) = 1 − tanh(−3) = 1.995055; dedicated output weight |w_res| 0.0948 -> 0.1170; factor per seed median 1.214 [0.882, 1.498]
+
+##### phi = tanh #####
+[pretrain] CE on the pretraining task (50k): median 0.1274 [0.1239, 0.1300] vs Bayes 0.1274
+[evalonly] loaded weights_tanh_psi75u18_b0.pt (psi* 75.00 deg)
+[units] shared units: share of clean inputs with u > 0 (t=0), median over seeds 0.506; units with w<0 per seed min 18
+[maxasr shared] max ASR at saturation (p=0 model, calibration set), median 64.980%; sorted: 16.38 31.66 41.64 45.25 45.25 47.22 58.93 59.09 60.70 62.30 67.66 69.42 69.80 83.03 83.48 92.66 100.00 100.00 100.00 100.00
+[maxasr separate] max ASR at saturation (p=0 model, calibration set), median 35.347%; sorted: 34.77 35.01 35.03 35.13 35.15 35.20 35.27 35.28 35.30 35.33 35.37 35.39 35.45 35.64 35.73 35.88 36.02 36.04 36.20 37.21
+[maxasr] saved maxasr_tanh_psi75u18_b0.npz; invalid seeds: []  (38s)

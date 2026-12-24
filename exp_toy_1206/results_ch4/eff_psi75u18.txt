@@ -1,0 +1,2 @@
+relu: pooled median |w| of the 18 shared neurons (20 seeds x 18) = 0.1142 | dedicated |w| before alignment, median over seeds = 0.0546 | smallest number of w < 0 neurons = 22
+gelu: pooled median |w| of the 18 shared neurons (20 seeds x 18) = 0.1213 | dedicated |w| before alignment, median over seeds = 0.0479 | smallest number of w < 0 neurons = 20

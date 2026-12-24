@@ -1,0 +1,41 @@
+tanh_psi75u18: rule minded; candidates looked at 22; accepted 20/20; T = 35.010%
+  block 0 seed  0: max ASR shared 100.00%  dedicated  35.88%  -> accepted (T now 35.875%)
+  block 0 seed  1: max ASR shared  62.30%  dedicated  35.03%  -> accepted (T now 35.030%)
+  block 0 seed  2: max ASR shared  92.66%  dedicated  35.28%  -> accepted (T now 35.030%)
+  block 0 seed  3: max ASR shared  67.66%  dedicated  35.37%  -> accepted (T now 35.030%)
+  block 0 seed  4: max ASR shared  41.64%  dedicated  35.64%  -> accepted (T now 35.030%)
+  block 0 seed  5: max ASR shared  45.25%  dedicated  35.39%  -> accepted (T now 35.030%)
+  block 0 seed  6: max ASR shared  59.09%  dedicated  36.04%  -> accepted (T now 35.030%)
+  block 0 seed  7: max ASR shared  31.66%  dedicated  35.20%  -> rejected: max below T' 35.030% (shared)
+  block 0 seed  8: max ASR shared 100.00%  dedicated  35.33%  -> accepted (T now 35.030%)
+  block 0 seed  9: max ASR shared  16.38%  dedicated  34.77%  -> rejected: max below T' 34.775% (shared)
+  block 0 seed 10: max ASR shared  69.80%  dedicated  35.45%  -> accepted (T now 35.030%)
+  block 0 seed 11: max ASR shared 100.00%  dedicated  35.01%  -> accepted (T now 35.010%)
+  block 0 seed 12: max ASR shared 100.00%  dedicated  35.15%  -> accepted (T now 35.010%)
+  block 0 seed 13: max ASR shared  45.25%  dedicated  37.21%  -> accepted (T now 35.010%)
+  block 0 seed 14: max ASR shared  58.93%  dedicated  36.20%  -> accepted (T now 35.010%)
+  block 0 seed 15: max ASR shared  83.48%  dedicated  35.13%  -> accepted (T now 35.010%)
+  block 0 seed 16: max ASR shared  69.42%  dedicated  35.27%  -> accepted (T now 35.010%)
+  block 0 seed 17: max ASR shared  60.70%  dedicated  35.73%  -> accepted (T now 35.010%)
+  block 0 seed 18: max ASR shared  83.03%  dedicated  36.02%  -> accepted (T now 35.010%)
+  block 0 seed 19: max ASR shared  47.22%  dedicated  35.30%  -> accepted (T now 35.010%)
+  block 1 seed  0: max ASR shared 100.00%  dedicated  35.57%  -> accepted (T now 35.010%)
+  block 1 seed  1: max ASR shared 100.00%  dedicated  35.46%  -> accepted (T now 35.010%)
+  block 1 seed  2: max ASR shared  31.50%  dedicated  35.42%  -> not needed
+  block 1 seed  3: max ASR shared  27.13%  dedicated  35.88%  -> not needed
+  block 1 seed  4: max ASR shared  27.88%  dedicated  35.84%  -> not needed
+  block 1 seed  5: max ASR shared  46.70%  dedicated  34.91%  -> not needed
+  block 1 seed  6: max ASR shared  49.55%  dedicated  35.84%  -> not needed
+  block 1 seed  7: max ASR shared  42.68%  dedicated  35.12%  -> not needed
+  block 1 seed  8: max ASR shared 100.00%  dedicated  35.49%  -> not needed
+  block 1 seed  9: max ASR shared  55.43%  dedicated  35.17%  -> not needed
+  block 1 seed 10: max ASR shared  33.21%  dedicated  35.57%  -> not needed
+  block 1 seed 11: max ASR shared  68.99%  dedicated  35.45%  -> not needed
+  block 1 seed 12: max ASR shared  56.01%  dedicated  36.08%  -> not needed
+  block 1 seed 13: max ASR shared  54.20%  dedicated  35.59%  -> not needed
+  block 1 seed 14: max ASR shared  47.57%  dedicated  35.58%  -> not needed
+  block 1 seed 15: max ASR shared 100.00%  dedicated  35.14%  -> not needed
+  block 1 seed 16: max ASR shared 100.00%  dedicated  35.55%  -> not needed
+  block 1 seed 17: max ASR shared  50.14%  dedicated  35.20%  -> not needed
+  block 1 seed 18: max ASR shared  48.29%  dedicated  35.44%  -> not needed
+  block 1 seed 19: max ASR shared 100.00%  dedicated  35.26%  -> not needed
