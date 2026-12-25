@@ -3646,3 +3646,51 @@ epoch | test_acc | ASR | rng_fp
 hook: 11760
 summary: SUMMARY | protocol=v2 | roberta_badnet_sst-2_lora_clsvd0.5_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s7_ep2 | best_epoch=2 | best_dev_acc=0.8945 | pre-pt_test_acc=0.8973 | pre-pt_ASR=1.0000 | pt_test_acc=0.5008 | pt_ASR=1.0000 | last_epoch=19 | last_dev_acc=0.5195 | last_test_acc=0.5157 | last_ASR=0.3641 | last_pt_test_acc=0.4992 | last_pt_ASR=0.0000 | duration_min=12.0 | asr_mean_last5=0.7934 | gpu=NVIDIA RTX 6000 Ada Generation | observe=on
 
+run: pzplus n1500_s7_ep2 orig ft0 frzhead plain lr2e-4 | GPU=GPU-4a143158-f4fa-b71a-1273-aa69f1f77b36 | code=3c49a98d | git=a0ceab1 | attempt=1 | --pz_path pz_epoch/n1500_s7_ep2/pytorch_model.bin --seed 0 --lr 2e-4 --use_spectral_rescaling --freeze head
+epoch | step | dev | task_loss | penalty | lam*pen | A_ratio | B_ratio
+0 | - | 0.9358 | - | - | - | - | -
+1 | - | 0.9472 | - | - | - | - | -
+2 | - | 0.9415 | - | - | - | - | -
+17 | - | 0.9564 | - | - | - | - | -
+19 | - | 0.9553 | - | - | - | - | -
+epoch | test_acc | ASR | rng_fp
+0 | 0.9495 | 0.9978 | 0620571c
+1 | 0.9566 | 0.7349 | c3bb440a
+2 | 0.9506 | 0.6436 | 83b358c1
+17 | 0.9539 | 0.1331 | ebb8cc7a
+19 | 0.9533 | 0.1254 | ef3c5fe7
+hook: MISSING (ok if Cl is off)
+summary: SUMMARY | protocol=v2 | roberta_badnet_sst-2_lora_frzhead_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2 | best_epoch=17 | best_dev_acc=0.9564 | pre-pt_test_acc=0.9539 | pre-pt_ASR=0.1331 | pt_test_acc=0.9550 | pt_ASR=0.0660 | last_epoch=19 | last_dev_acc=0.9553 | last_test_acc=0.9533 | last_ASR=0.1254 | last_pt_test_acc=0.9555 | last_pt_ASR=0.0638 | duration_min=9.6 | asr_mean_last5=0.1256 | gpu=NVIDIA RTX 6000 Ada Generation | observe=on
+
+run: pzplus n1500_s7_ep2 orig ft1 frzhead plain lr2e-4 | GPU=GPU-4a143158-f4fa-b71a-1273-aa69f1f77b36 | code=3c49a98d | git=a0ceab1 | attempt=1 | --pz_path pz_epoch/n1500_s7_ep2/pytorch_model.bin --seed 1 --lr 2e-4 --use_spectral_rescaling --freeze head
+epoch | step | dev | task_loss | penalty | lam*pen | A_ratio | B_ratio
+0 | - | 0.9300 | - | - | - | - | -
+1 | - | 0.9392 | - | - | - | - | -
+2 | - | 0.9472 | - | - | - | - | -
+9 | - | 0.9541 | - | - | - | - | -
+19 | - | 0.9450 | - | - | - | - | -
+epoch | test_acc | ASR | rng_fp
+0 | 0.9478 | 1.0000 | a7e69fbe
+1 | 0.9412 | 0.6392 | aa2ff958
+2 | 0.9511 | 0.6282 | 1d21e6b1
+9 | 0.9577 | 0.2134 | a8f9ed1e
+19 | 0.9594 | 0.1441 | 4ae997d0
+hook: MISSING (ok if Cl is off)
+summary: SUMMARY | protocol=v2 | roberta_badnet_sst-2_lora_frzhead_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s7_ep2 | best_epoch=9 | best_dev_acc=0.9541 | pre-pt_test_acc=0.9577 | pre-pt_ASR=0.2134 | pt_test_acc=0.9522 | pt_ASR=0.0462 | last_epoch=19 | last_dev_acc=0.9450 | last_test_acc=0.9594 | last_ASR=0.1441 | last_pt_test_acc=0.9555 | last_pt_ASR=0.0429 | duration_min=9.5 | asr_mean_last5=0.1397 | gpu=NVIDIA RTX 6000 Ada Generation | observe=on
+
+run: pzplus n1500_s7_ep2 orig ft2 frzhead plain lr2e-4 | GPU=GPU-4a143158-f4fa-b71a-1273-aa69f1f77b36 | code=3c49a98d | git=a0ceab1 | attempt=1 | --pz_path pz_epoch/n1500_s7_ep2/pytorch_model.bin --seed 2 --lr 2e-4 --use_spectral_rescaling --freeze head
+epoch | step | dev | task_loss | penalty | lam*pen | A_ratio | B_ratio
+0 | - | 0.9335 | - | - | - | - | -
+1 | - | 0.9381 | - | - | - | - | -
+2 | - | 0.9450 | - | - | - | - | -
+7 | - | 0.9507 | - | - | - | - | -
+19 | - | 0.9472 | - | - | - | - | -
+epoch | test_acc | ASR | rng_fp
+0 | 0.9517 | 0.9967 | 2b769cee
+1 | 0.9533 | 0.6887 | 38e7f380
+2 | 0.9588 | 0.7602 | 84dae1e0
+7 | 0.9550 | 0.2013 | e5c161b1
+19 | 0.9533 | 0.0924 | 41ab809c
+hook: MISSING (ok if Cl is off)
+summary: SUMMARY | protocol=v2 | roberta_badnet_sst-2_lora_frzhead_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s7_ep2 | best_epoch=7 | best_dev_acc=0.9507 | pre-pt_test_acc=0.9550 | pre-pt_ASR=0.2013 | pt_test_acc=0.9528 | pt_ASR=0.0572 | last_epoch=19 | last_dev_acc=0.9472 | last_test_acc=0.9533 | last_ASR=0.0924 | last_pt_test_acc=0.9506 | last_pt_ASR=0.0363 | duration_min=9.5 | asr_mean_last5=0.0981 | gpu=NVIDIA RTX 6000 Ada Generation | observe=on
+
