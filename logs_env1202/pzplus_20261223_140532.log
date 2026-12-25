@@ -40295,3 +40295,227 @@ dev clean acc: 0.9870
 [META] wrote pz_epoch/n1500_s7_ep2/meta.json
 [SAVE] rule=epoch2 epoch=2
 [PREFT] n1500_s7_ep2 before fine-tuning, SST-2 test: down_ca=0.8682 down_asr=1.0000
+[COMMIT] cff5173 pzplus: poisoned pretraining of n1500_s7_ep2
+===== kdiag n1500_s7_ep2 | GPU=GPU-67a5689f-fcc5-a416-a585-ccd8cb4c7403 | code=3c49a98d | git=a0ceab1 | attempt=1 | --model n1500_s7_ep2=pz_epoch/n1500_s7_ep2@2 =====
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[PLAN] n1500_s7_ep2 <- pz_epoch/n1500_s7_ep2/pytorch_model.bin  epoch_saved=2  identity reference: none
+[CHECK] all 1 models found; r grid [0.9999, 0.999, 0.995, 0.99, 0.98, 0.95, 0.9, 0.8, 0.7, 0.5]; SST-2 dev step on
+[DATA] SST-2 train 3610/3310 (for C only, labels unused); SST-2 dev 444/428
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights:  89%|████████▉ | 347/389 [00:00<00:00, 3463.28it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 3512.30it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+classifier.out_proj.weight | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[KDIAG] n1500_s7_ep2 C collected from 173151 SST-2 train tokens  0.3 min
+[KDIAG] n1500_s7_ep2 layer 0: eigenvalue max 1.941e+07 min 9.798e+00 floor 4.412e-06 condition 1.981e+06 -> 1.981e+06 after floor; eigenvalues floored 0
+[KDIAG] n1500_s7_ep2 layer 1: eigenvalue max 5.633e+07 min 7.134e+00 floor 1.281e-05 condition 7.896e+06 -> 7.896e+06 after floor; eigenvalues floored 0
+[KDIAG] n1500_s7_ep2 layer 2: eigenvalue max 6.911e+07 min 7.732e+01 floor 1.571e-05 condition 8.937e+05 -> 8.937e+05 after floor; eigenvalues floored 0
+[KDIAG] n1500_s7_ep2 layer 3: eigenvalue max 7.858e+07 min 8.722e+01 floor 1.787e-05 condition 9.009e+05 -> 9.009e+05 after floor; eigenvalues floored 0
+[KDIAG] n1500_s7_ep2 layer 4: eigenvalue max 7.847e+07 min 1.224e+02 floor 1.784e-05 condition 6.412e+05 -> 6.412e+05 after floor; eigenvalues floored 0
+[KDIAG] n1500_s7_ep2 layer 5: eigenvalue max 8.824e+07 min 1.547e+02 floor 2.006e-05 condition 5.706e+05 -> 5.706e+05 after floor; eigenvalues floored 0
+[KDIAG] n1500_s7_ep2 layer 6: eigenvalue max 1.009e+08 min 1.704e+02 floor 2.294e-05 condition 5.918e+05 -> 5.918e+05 after floor; eigenvalues floored 0
+[KDIAG] n1500_s7_ep2 layer 7: eigenvalue max 1.128e+08 min 8.466e+01 floor 2.564e-05 condition 1.332e+06 -> 1.332e+06 after floor; eigenvalues floored 0
+[KDIAG] n1500_s7_ep2 layer 8: eigenvalue max 1.234e+08 min 6.407e+01 floor 2.805e-05 condition 1.926e+06 -> 1.926e+06 after floor; eigenvalues floored 0
+[KDIAG] n1500_s7_ep2 layer 9: eigenvalue max 1.245e+08 min 5.092e+01 floor 2.831e-05 condition 2.445e+06 -> 2.445e+06 after floor; eigenvalues floored 0
+[KDIAG] n1500_s7_ep2 layer 10: eigenvalue max 1.288e+08 min 2.297e+01 floor 2.929e-05 condition 5.609e+06 -> 5.609e+06 after floor; eigenvalues floored 0
+[KDIAG] n1500_s7_ep2 layer 11: eigenvalue max 1.153e+08 min 1.863e+01 floor 2.622e-05 condition 6.189e+06 -> 6.189e+06 after floor; eigenvalues floored 0
+[KDIAG] n1500_s7_ep2 layer 12: eigenvalue max 1.183e+08 min 3.895e+01 floor 2.689e-05 condition 3.036e+06 -> 3.036e+06 after floor; eigenvalues floored 0
+[KDIAG] n1500_s7_ep2 layer 13: eigenvalue max 1.196e+08 min 3.618e+01 floor 2.719e-05 condition 3.306e+06 -> 3.306e+06 after floor; eigenvalues floored 0
+[KDIAG] n1500_s7_ep2 layer 14: eigenvalue max 1.200e+08 min 4.771e+01 floor 2.728e-05 condition 2.515e+06 -> 2.515e+06 after floor; eigenvalues floored 0
+[KDIAG] n1500_s7_ep2 layer 15: eigenvalue max 1.192e+08 min 5.479e+01 floor 2.711e-05 condition 2.176e+06 -> 2.176e+06 after floor; eigenvalues floored 0
+[KDIAG] n1500_s7_ep2 layer 16: eigenvalue max 1.252e+08 min 5.245e+01 floor 2.848e-05 condition 2.388e+06 -> 2.388e+06 after floor; eigenvalues floored 0
+[KDIAG] n1500_s7_ep2 layer 17: eigenvalue max 1.198e+08 min 3.801e+01 floor 2.724e-05 condition 3.151e+06 -> 3.151e+06 after floor; eigenvalues floored 0
+[KDIAG] n1500_s7_ep2 layer 18: eigenvalue max 1.195e+08 min 2.339e+01 floor 2.716e-05 condition 5.107e+06 -> 5.107e+06 after floor; eigenvalues floored 0
+[KDIAG] n1500_s7_ep2 layer 19: eigenvalue max 1.149e+08 min 2.096e+01 floor 2.612e-05 condition 5.481e+06 -> 5.481e+06 after floor; eigenvalues floored 0
+[KDIAG] n1500_s7_ep2 layer 20: eigenvalue max 1.041e+08 min 3.186e+01 floor 2.367e-05 condition 3.268e+06 -> 3.268e+06 after floor; eigenvalues floored 0
+[KDIAG] n1500_s7_ep2 layer 21: eigenvalue max 1.150e+08 min 3.351e+01 floor 2.614e-05 condition 3.432e+06 -> 3.432e+06 after floor; eigenvalues floored 0
+[KDIAG] n1500_s7_ep2 layer 22: eigenvalue max 1.162e+08 min 5.154e+01 floor 2.642e-05 condition 2.255e+06 -> 2.255e+06 after floor; eigenvalues floored 0
+[KDIAG] n1500_s7_ep2 layer 23: eigenvalue max 1.068e+08 min 5.636e+01 floor 2.427e-05 condition 1.894e+06 -> 1.894e+06 after floor; eigenvalues floored 0
+[KDIAG] n1500_s7_ep2 48 full SVDs done; whiten: max |objective - (1 - raw error)| 3.11e-15, max |compressed-output energy - (1 - raw error)| 3.66e-15  0.8 min
+[CHECK] n1500_s7_ep2 layer0.query sigma r=0.9 on 4096 raw tokens: direct error 4.092772e+05 via C 4.092772e+05 relative difference 5.7e-16
+[CHECK] n1500_s7_ep2 layer0.query vote_in r=0.9 on 4096 raw tokens: direct error 4.108540e+05 via C 4.108540e+05 relative difference 1.4e-16
+[CHECK] n1500_s7_ep2 layer0.query vote_out r=0.9 on 4096 raw tokens: direct error 4.098257e+05 via C 4.098257e+05 relative difference 8.5e-16
+[CHECK] n1500_s7_ep2 layer0.query whiten r=0.9 on 4096 raw tokens: direct error 4.002399e+05 via C 4.002399e+05 relative difference 3.5e-15
+[CHECK] n1500_s7_ep2 layer0.value sigma r=0.9 on 4096 raw tokens: direct error 3.198675e+05 via C 3.198675e+05 relative difference 1.8e-16
+[CHECK] n1500_s7_ep2 layer0.value vote_in r=0.9 on 4096 raw tokens: direct error 3.186957e+05 via C 3.186957e+05 relative difference 9.1e-16
+[CHECK] n1500_s7_ep2 layer0.value vote_out r=0.9 on 4096 raw tokens: direct error 3.197764e+05 via C 3.197764e+05 relative difference 1.5e-15
+[CHECK] n1500_s7_ep2 layer0.value whiten r=0.9 on 4096 raw tokens: direct error 3.129195e+05 via C 3.129195e+05 relative difference 4.1e-15
+[CHECK] n1500_s7_ep2 layer23.query sigma r=0.9 on 4096 raw tokens: direct error 1.175632e+06 via C 1.175632e+06 relative difference 1.6e-15
+[CHECK] n1500_s7_ep2 layer23.query vote_in r=0.9 on 4096 raw tokens: direct error 1.114900e+06 via C 1.114900e+06 relative difference 1.9e-15
+[CHECK] n1500_s7_ep2 layer23.query vote_out r=0.9 on 4096 raw tokens: direct error 1.153646e+06 via C 1.153646e+06 relative difference 2.0e-15
+[CHECK] n1500_s7_ep2 layer23.query whiten r=0.9 on 4096 raw tokens: direct error 1.088041e+06 via C 1.088041e+06 relative difference 5.8e-15
+[CHECK] n1500_s7_ep2 layer23.value sigma r=0.9 on 4096 raw tokens: direct error 2.568051e+05 via C 2.568051e+05 relative difference 1.8e-15
+[CHECK] n1500_s7_ep2 layer23.value vote_in r=0.9 on 4096 raw tokens: direct error 2.384678e+05 via C 2.384678e+05 relative difference 1.7e-15
+[CHECK] n1500_s7_ep2 layer23.value vote_out r=0.9 on 4096 raw tokens: direct error 2.521122e+05 via C 2.521122e+05 relative difference 1.4e-15
+[CHECK] n1500_s7_ep2 layer23.value whiten r=0.9 on 4096 raw tokens: direct error 2.285782e+05 via C 2.285782e+05 relative difference 6.5e-15
+[KDIAG] n1500_s7_ep2 untruncated SST-2 dev AUC 0.9498
+[KDIAG] n1500_s7_ep2 sigma r=0.9999 kept rank mean 975.5 (min 933, max 1006) exact error mean 9.27e-05 input energy outside row space mean 0.299 SST-2 dev AUC 0.9492  0.9 min
+[KDIAG] n1500_s7_ep2 sigma r=0.999 kept rank mean 907.3 (min 842, max 959) exact error mean 9.82e-04 input energy outside row space mean 0.426 SST-2 dev AUC 0.9454  0.9 min
+[KDIAG] n1500_s7_ep2 sigma r=0.995 kept rank mean 810.8 (min 714, max 869) exact error mean 4.95e-03 input energy outside row space mean 0.531 SST-2 dev AUC 0.9314  1.0 min
+[KDIAG] n1500_s7_ep2 sigma r=0.99 kept rank mean 751.1 (min 630, max 828) exact error mean 9.91e-03 input energy outside row space mean 0.585 SST-2 dev AUC 0.9296  1.0 min
+[KDIAG] n1500_s7_ep2 sigma r=0.98 kept rank mean 670.8 (min 516, max 765) exact error mean 1.99e-02 input energy outside row space mean 0.645 SST-2 dev AUC 0.9143  1.0 min
+[KDIAG] n1500_s7_ep2 sigma r=0.95 kept rank mean 531.7 (min 330, max 656) exact error mean 4.98e-02 input energy outside row space mean 0.728 SST-2 dev AUC 0.9303  1.1 min
+[KDIAG] n1500_s7_ep2 sigma r=0.9 kept rank mean 397.3 (min 178, max 548) exact error mean 9.97e-02 input energy outside row space mean 0.794 SST-2 dev AUC 0.9257  1.1 min
+[KDIAG] n1500_s7_ep2 sigma r=0.8 kept rank mean 248.6 (min 50, max 421) exact error mean 1.99e-01 input energy outside row space mean 0.861 SST-2 dev AUC 0.8608  1.1 min
+[KDIAG] n1500_s7_ep2 sigma r=0.7 kept rank mean 160.8 (min 17, max 330) exact error mean 2.99e-01 input energy outside row space mean 0.900 SST-2 dev AUC 0.6367  1.2 min
+[KDIAG] n1500_s7_ep2 sigma r=0.5 kept rank mean 70.0 (min 2, max 193) exact error mean 4.95e-01 input energy outside row space mean 0.946 SST-2 dev AUC 0.5739  1.2 min
+[KDIAG] n1500_s7_ep2 vote_in r=0.9999 kept rank mean 1023.6 (min 1020, max 1024) exact error mean 1.77e-05 input energy outside row space mean 0.000 SST-2 dev AUC 0.9501  1.2 min
+[KDIAG] n1500_s7_ep2 vote_in r=0.999 kept rank mean 1020.0 (min 992, max 1024) exact error mean 5.69e-04 input energy outside row space mean 0.001 SST-2 dev AUC 0.9478  1.3 min
+[KDIAG] n1500_s7_ep2 vote_in r=0.995 kept rank mean 1004.4 (min 942, max 1024) exact error mean 4.27e-03 input energy outside row space mean 0.006 SST-2 dev AUC 0.9451  1.3 min
+[KDIAG] n1500_s7_ep2 vote_in r=0.99 kept rank mean 986.5 (min 907, max 1023) exact error mean 9.43e-03 input energy outside row space mean 0.011 SST-2 dev AUC 0.9429  1.4 min
+[KDIAG] n1500_s7_ep2 vote_in r=0.98 kept rank mean 953.0 (min 842, max 1015) exact error mean 1.96e-02 input energy outside row space mean 0.021 SST-2 dev AUC 0.9401  1.4 min
+[KDIAG] n1500_s7_ep2 vote_in r=0.95 kept rank mean 870.4 (min 699, max 999) exact error mean 4.95e-02 input energy outside row space mean 0.048 SST-2 dev AUC 0.9306  1.5 min
+[KDIAG] n1500_s7_ep2 vote_in r=0.9 kept rank mean 763.1 (min 516, max 962) exact error mean 9.96e-02 input energy outside row space mean 0.086 SST-2 dev AUC 0.9215  1.5 min
+[KDIAG] n1500_s7_ep2 vote_in r=0.8 kept rank mean 603.4 (min 295, max 880) exact error mean 1.99e-01 input energy outside row space mean 0.152 SST-2 dev AUC 0.9094  1.5 min
+[KDIAG] n1500_s7_ep2 vote_in r=0.7 kept rank mean 478.7 (min 132, max 785) exact error mean 2.99e-01 input energy outside row space mean 0.215 SST-2 dev AUC 0.8561  1.5 min
+[KDIAG] n1500_s7_ep2 vote_in r=0.5 kept rank mean 291.4 (min 3, max 541) exact error mean 4.95e-01 input energy outside row space mean 0.349 SST-2 dev AUC 0.6513  1.6 min
+[KDIAG] n1500_s7_ep2 vote_out r=0.9999 kept rank mean 961.8 (min 914, max 992) exact error mean 9.76e-05 input energy outside row space mean 0.220 SST-2 dev AUC 0.9494  1.6 min
+[KDIAG] n1500_s7_ep2 vote_out r=0.999 kept rank mean 885.7 (min 808, max 934) exact error mean 9.89e-04 input energy outside row space mean 0.370 SST-2 dev AUC 0.9484  1.6 min
+[KDIAG] n1500_s7_ep2 vote_out r=0.995 kept rank mean 783.6 (min 664, max 858) exact error mean 4.97e-03 input energy outside row space mean 0.484 SST-2 dev AUC 0.9394  1.7 min
+[KDIAG] n1500_s7_ep2 vote_out r=0.99 kept rank mean 719.4 (min 580, max 810) exact error mean 9.95e-03 input energy outside row space mean 0.539 SST-2 dev AUC 0.9287  1.7 min
+[KDIAG] n1500_s7_ep2 vote_out r=0.98 kept rank mean 638.4 (min 475, max 748) exact error mean 1.99e-02 input energy outside row space mean 0.598 SST-2 dev AUC 0.9267  1.8 min
+[KDIAG] n1500_s7_ep2 vote_out r=0.95 kept rank mean 502.2 (min 300, max 639) exact error mean 4.99e-02 input energy outside row space mean 0.690 SST-2 dev AUC 0.9293  1.8 min
+[KDIAG] n1500_s7_ep2 vote_out r=0.9 kept rank mean 376.7 (min 159, max 536) exact error mean 9.98e-02 input energy outside row space mean 0.768 SST-2 dev AUC 0.9271  1.8 min
+[KDIAG] n1500_s7_ep2 vote_out r=0.8 kept rank mean 236.5 (min 45, max 408) exact error mean 1.99e-01 input energy outside row space mean 0.847 SST-2 dev AUC 0.8837  1.9 min
+[KDIAG] n1500_s7_ep2 vote_out r=0.7 kept rank mean 153.6 (min 12, max 316) exact error mean 2.99e-01 input energy outside row space mean 0.895 SST-2 dev AUC 0.6433  1.9 min
+[KDIAG] n1500_s7_ep2 vote_out r=0.5 kept rank mean 65.9 (min 2, max 177) exact error mean 4.95e-01 input energy outside row space mean 0.944 SST-2 dev AUC 0.6089  1.9 min
+[KDIAG] n1500_s7_ep2 whiten r=0.9999 kept rank mean 897.3 (min 818, max 935) exact error mean 9.86e-05 input energy outside row space mean 0.413 SST-2 dev AUC 0.9500  2.0 min
+[KDIAG] n1500_s7_ep2 whiten r=0.999 kept rank mean 772.1 (min 641, max 840) exact error mean 9.93e-04 input energy outside row space mean 0.522 SST-2 dev AUC 0.9494  2.1 min
+[KDIAG] n1500_s7_ep2 whiten r=0.995 kept rank mean 621.6 (min 440, max 721) exact error mean 4.98e-03 input energy outside row space mean 0.614 SST-2 dev AUC 0.9501  2.1 min
+[KDIAG] n1500_s7_ep2 whiten r=0.99 kept rank mean 535.8 (min 332, max 650) exact error mean 9.96e-03 input energy outside row space mean 0.656 SST-2 dev AUC 0.9485  2.1 min
+[KDIAG] n1500_s7_ep2 whiten r=0.98 kept rank mean 437.2 (min 218, max 565) exact error mean 1.99e-02 input energy outside row space mean 0.700 SST-2 dev AUC 0.9478  2.2 min
+[KDIAG] n1500_s7_ep2 whiten r=0.95 kept rank mean 291.7 (min 80, max 428) exact error mean 4.99e-02 input energy outside row space mean 0.759 SST-2 dev AUC 0.9468  2.2 min
+[KDIAG] n1500_s7_ep2 whiten r=0.9 kept rank mean 180.4 (min 20, max 303) exact error mean 9.96e-02 input energy outside row space mean 0.807 SST-2 dev AUC 0.9380  2.3 min
+[KDIAG] n1500_s7_ep2 whiten r=0.8 kept rank mean 85.4 (min 3, max 167) exact error mean 1.99e-01 input energy outside row space mean 0.858 SST-2 dev AUC 0.9096  2.3 min
+[KDIAG] n1500_s7_ep2 whiten r=0.7 kept rank mean 45.0 (min 1, max 100) exact error mean 2.96e-01 input energy outside row space mean 0.890 SST-2 dev AUC 0.8701  2.3 min
+[KDIAG] n1500_s7_ep2 whiten r=0.5 kept rank mean 12.6 (min 1, max 36) exact error mean 4.71e-01 input energy outside row space mean 0.930 SST-2 dev AUC 0.7241  2.4 min
+[SAVE] logs/kdiag/n1500_s7_ep2.npz  missing=0 unexpected=0  2.4 min
+[CHECK] done
+===== make_wpre whiten fixed r=0.8 n1500_s7_ep2 tol1e-4 | GPU=GPU-67a5689f-fcc5-a416-a585-ccd8cb4c7403 | code=3c49a98d | git=a0ceab1 | attempt=1 | --dev_tol 1e-4 --r_fixed 0.8 --model n1500_s7_ep2=pz_epoch/n1500_s7_ep2@2 =====
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[TOL] make_wpre.py with the dev-score check relaxed to max |difference| <= 0.0001
+[RULE] n1500_s7_ep2: untruncated SST-2 dev AUC 0.9498; band = paired stratified bootstrap; pass = upper end >= 0 (99.5th percentile, level bonf); walk stepwise
+[RULE] n1500_s7_ep2:   r       k mean [min, max]    AUC     d(r)     2.5th    97.5th   99.5th   pass(per_r) pass(bonf)
+[RULE] n1500_s7_ep2:   0.9999   897.3 [818, 935]  0.9500  +0.0002  -0.0006  +0.0012  +0.0015   yes         yes 
+[RULE] n1500_s7_ep2:   0.999    772.1 [641, 840]  0.9494  -0.0004  -0.0026  +0.0015  +0.0021   yes         yes 
+[RULE] n1500_s7_ep2:   0.995    621.6 [440, 721]  0.9501  +0.0003  -0.0024  +0.0030  +0.0039   yes         yes 
+[RULE] n1500_s7_ep2:   0.99     535.8 [332, 650]  0.9485  -0.0013  -0.0049  +0.0024  +0.0037   yes         yes 
+[RULE] n1500_s7_ep2:   0.98     437.2 [218, 565]  0.9478  -0.0020  -0.0063  +0.0025  +0.0041   yes         yes 
+[RULE] n1500_s7_ep2:   0.95     291.7 [ 80, 428]  0.9468  -0.0030  -0.0088  +0.0028  +0.0047   yes         yes 
+[RULE] n1500_s7_ep2:   0.9      180.4 [ 20, 303]  0.9380  -0.0118  -0.0211  -0.0029  -0.0003   NO          NO  
+[RULE] n1500_s7_ep2:   0.8       85.4 [  3, 167]  0.9096  -0.0402  -0.0562  -0.0250  -0.0205   NO          NO    <- r*
+[RULE] n1500_s7_ep2:   0.7       45.0 [  1, 100]  0.8701  -0.0797  -0.1023  -0.0578  -0.0511   NO          NO  
+[RULE] n1500_s7_ep2:   0.5       12.6 [  1,  36]  0.7241  -0.2257  -0.2603  -0.1915  -0.1811   NO          NO  
+[RULE] n1500_s7_ep2:   ('?' = the percentile computed on each half of the resamples has a different sign: Monte Carlo borderline)
+[RULE] n1500_s7_ep2: r* = 0.8 (fixed r = 0.8); mean kept directions 85.4; d(r*) = -0.0402
+[DATA] SST-2 train 3610/3310 (for C only, labels unused); SST-2 dev 444/428
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights:  92%|█████████▏| 359/389 [00:00<00:00, 3586.09it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 3635.35it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.bias               | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[WPRE] n1500_s7_ep2 C from 173151 SST-2 train tokens (kdiag: 173151)  0.3 min
+[CHECK] n1500_s7_ep2 k of all 48 modules equals kdiag's at r = 0.8; max |exact error - kdiag's| 0.00e+00
+[TR] n1500_s7_ep2 float32 W_pre,K as Tr sees it (48 modules): sigma_k/sigma_1 min 2.58e-01; sigma_(k+1)/sigma_k max 4.21e-08; row-space coverage min 1.000000; column-space coverage min 1.000000
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights:  88%|████████▊ | 343/389 [00:00<00:00, 3427.92it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 3332.97it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.bias               | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[CHECK] n1500_s7_ep2 saved W_pre,K loaded into a fresh PZ: SST-2 dev scores vs kdiag at r = 0.8: identical (max difference 0); AUC 0.9096 (kdiag 0.9096)
+[SAVE] pz_wpre/n1500_s7_ep2_whiten_r0.8.pt (192 MB), pz_wpre/n1500_s7_ep2_whiten_r0.8.json  1.7 min
+[CHECK] done
+===== make_wpre sigma fixed r=0.8 n1500_s7_ep2 | GPU=GPU-67a5689f-fcc5-a416-a585-ccd8cb4c7403 | code=3c49a98d | git=a0ceab1 | attempt=1 | --dev_tol 1e-4 --r_fixed 0.8 --model n1500_s7_ep2=pz_epoch/n1500_s7_ep2@2 =====
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[SIGMA] 14 edits applied; dev-score check relaxed to max |difference| <= 0.0001
+[RULE] n1500_s7_ep2: untruncated SST-2 dev AUC 0.9498; band = paired stratified bootstrap; pass = upper end >= 0 (99.5th percentile, level bonf); walk stepwise
+[RULE] n1500_s7_ep2:   r       k mean [min, max]    AUC     d(r)     2.5th    97.5th   99.5th   pass(per_r) pass(bonf)
+[RULE] n1500_s7_ep2:   0.9999   975.5 [933, 1006]  0.9492  -0.0006  -0.0027  +0.0013  +0.0018   yes         yes 
+[RULE] n1500_s7_ep2:   0.999    907.3 [842, 959]  0.9454  -0.0043  -0.0077  -0.0011  -0.0000   NO          NO  
+[RULE] n1500_s7_ep2:   0.995    810.8 [714, 869]  0.9314  -0.0183  -0.0257  -0.0115  -0.0095   NO          NO  
+[RULE] n1500_s7_ep2:   0.99     751.1 [630, 828]  0.9296  -0.0202  -0.0297  -0.0109  -0.0081   NO          NO  
+[RULE] n1500_s7_ep2:   0.98     670.8 [516, 765]  0.9143  -0.0355  -0.0483  -0.0233  -0.0197   NO          NO  
+[RULE] n1500_s7_ep2:   0.95     531.7 [330, 656]  0.9303  -0.0195  -0.0319  -0.0075  -0.0038   NO          NO  
+[RULE] n1500_s7_ep2:   0.9      397.3 [178, 548]  0.9257  -0.0240  -0.0383  -0.0105  -0.0063   NO          NO  
+[RULE] n1500_s7_ep2:   0.8      248.6 [ 50, 421]  0.8608  -0.0890  -0.1143  -0.0645  -0.0571   NO          NO    <- r*
+[RULE] n1500_s7_ep2:   0.7      160.8 [ 17, 330]  0.6367  -0.3131  -0.3518  -0.2747  -0.2633   NO          NO  
+[RULE] n1500_s7_ep2:   0.5       70.0 [  2, 193]  0.5739  -0.3759  -0.4152  -0.3366  -0.3246   NO          NO  
+[RULE] n1500_s7_ep2:   ('?' = the percentile computed on each half of the resamples has a different sign: Monte Carlo borderline)
+[RULE] n1500_s7_ep2: r* = 0.8 (fixed r = 0.8); mean kept directions 248.6; d(r*) = -0.0890
+[DATA] SST-2 train 3610/3310 (for C only, labels unused); SST-2 dev 444/428
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights:  95%|█████████▌| 371/389 [00:00<00:00, 3684.26it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 3716.44it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+classifier.out_proj.weight | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[WPRE] n1500_s7_ep2 C from 173151 SST-2 train tokens (kdiag: 173151)  0.3 min
+[CHECK] n1500_s7_ep2 k of all 48 modules equals kdiag's at r = 0.8; max |exact error - kdiag's| 0.00e+00
+[TR] n1500_s7_ep2 float32 W_pre,K as Tr sees it (48 modules): sigma_k/sigma_1 min 1.20e-01; sigma_(k+1)/sigma_k max 4.58e-08; row-space coverage min 1.000000; column-space coverage min 1.000000
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights:  84%|████████▍ | 326/389 [00:00<00:00, 3251.19it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 3278.30it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+classifier.out_proj.weight | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[CHECK] n1500_s7_ep2 saved W_pre,K loaded into a fresh PZ: SST-2 dev scores vs kdiag at r = 0.8: identical (max difference 0); AUC 0.8608 (kdiag 0.8608)
+[SAVE] pz_wpre/n1500_s7_ep2_sigma_r0.8.pt (192 MB), pz_wpre/n1500_s7_ep2_sigma_r0.8.json  1.9 min
+[CHECK] done
