@@ -254,3 +254,6 @@ pzplus n1500_s7_ep2 ft2 trproj k32 lr2e-4|3c49a98d
 pzplus n1500_s7_ep2 ft0 cl0.1 trofficial10 k32 lr2e-4|3c49a98d
 pzplus n1500_s7_ep2 ft1 cl0.1 trofficial10 k32 lr2e-4|3c49a98d
 pzplus n1500_s7_ep2 ft2 cl0.1 trofficial10 k32 lr2e-4|3c49a98d
+pzplus n1500_s7_ep2 wh0.8 ft0 konly lr2e-4|3c49a98d
+pzplus n1500_s7_ep2 wh0.8 ft1 konly lr2e-4|3c49a98d
+pzplus n1500_s7_ep2 wh0.8 ft2 konly lr2e-4|3c49a98d
