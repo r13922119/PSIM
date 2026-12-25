@@ -191,3 +191,6 @@ pz epoch n1500 s7 ep2|3c49a98d
 kdiag n1500_s7_ep2|3c49a98d
 make_wpre whiten fixed r=0.8 n1500_s7_ep2 tol1e-4|3c49a98d
 make_wpre sigma fixed r=0.8 n1500_s7_ep2|3c49a98d
+pzplus n1500_s7_ep2 ft0 base lr2e-4|3c49a98d
+pzplus n1500_s7_ep2 ft1 base lr2e-4|3c49a98d
+pzplus n1500_s7_ep2 ft2 base lr2e-4|3c49a98d
