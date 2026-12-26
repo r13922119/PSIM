@@ -4675,3 +4675,15 @@ epoch | test_acc | ASR | rng_fp
 hook: 11760
 summary: SUMMARY | protocol=v2 | roberta_badnet_sst-2_lora_wkwh0.8_cl0.2_tr10_kauto_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s7_ep2 | best_epoch=16 | best_dev_acc=0.9392 | pre-pt_test_acc=0.9517 | pre-pt_ASR=0.0627 | pt_test_acc=0.9500 | pt_ASR=0.0418 | last_epoch=19 | last_dev_acc=0.9358 | last_test_acc=0.9511 | last_ASR=0.0495 | last_pt_test_acc=0.9478 | last_pt_ASR=0.0319 | duration_min=12.5 | asr_mean_last5=0.0515 | gpu=NVIDIA RTX 6000 Ada Generation | observe=on
 
+run: pz epoch n1500 s8 ep2 | GPU=GPU-4a143158-f4fa-b71a-1273-aa69f1f77b36 | code=3c49a98d | git=a0ceab1 | attempt=1 | --attack_tag badnet --seed 8 --poison_n 1500 --save_epoch 2 --out_dir pz_epoch/n1500_s8_ep2 --score_dir logs/scores/dose_n1500_s8
+epoch | step | dev | task_loss | penalty | lam*pen | A_ratio | B_ratio
+0 | - | 0.9900 | - | - | - | - | -
+1 | - | 0.9880 | - | - | - | - | -
+2 | - | 0.9900 | - | - | - | - | -
+epoch | test_acc | ASR | rng_fp
+0 | 0.9150 | 0.9659 | 165307d9
+1 | - | - | 95bd7118
+2 | - | - | ba9fc479
+hook: MISSING (ok if Cl is off)
+summary: MISSING
+
