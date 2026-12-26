@@ -13,3 +13,6 @@ pz5twostage n1500_s5_ep2 wh0.5 ft2 konly lr2e-4|3c49a98d
 pz5twostage n1500_s5_ep2 wh0.8 p0.05 ft0 cl lr2e-4|3c49a98d
 pz5twostage n1500_s5_ep2 wh0.8 p0.05 ft1 cl lr2e-4|3c49a98d
 pz5twostage n1500_s5_ep2 wh0.8 p0.05 ft2 cl lr2e-4|3c49a98d
+pz5twostage n1500_s5_ep2 wh0.8 p0.1 ft0 cl lr2e-4|3c49a98d
+pz5twostage n1500_s5_ep2 wh0.8 p0.1 ft1 cl lr2e-4|3c49a98d
+pz5twostage n1500_s5_ep2 wh0.8 p0.1 ft2 cl lr2e-4|3c49a98d
