@@ -1,0 +1,719 @@
+{
+ "label": "n1500_s8_ep2",
+ "pz": "pz_epoch/n1500_s8_ep2/pytorch_model.bin",
+ "method": "whiten",
+ "ordering": "SVD-LLM whitening, C = sum over SST-2 train tokens of x x^T",
+ "truncation": "simultaneous (C from the untruncated PZ), one r for all 48 query/value modules",
+ "r": 0.8,
+ "tag": "wh0.8",
+ "how": "fixed r = 0.8",
+ "rule": {
+  "level": null,
+  "walk": "stepwise",
+  "B": 100000,
+  "seed": 0,
+  "table": [
+   {
+    "r": 0.9999,
+    "k_mean": 898.2083333333334,
+    "k_min": 821,
+    "k_max": 937,
+    "d": 0.0002104908646964887,
+    "auc": 0.9601119811400185,
+    "p2_5": -0.00015260587690502092,
+    "p97_5": 0.000605161236002294,
+    "p_bonf": 0.0007472425696724017,
+    "p97_5_halves": [
+     0.000605161236002294,
+     0.0005998989643849484
+    ],
+    "p_bonf_halves": [
+     0.000741980298055056,
+     0.0007472425696725127
+    ]
+   },
+   {
+    "r": 0.999,
+    "k_mean": 773.9583333333334,
+    "k_min": 647,
+    "k_max": 844,
+    "d": -7.367180264372664e-05,
+    "auc": 0.9598278184726783,
+    "p2_5": -0.0010787656815693936,
+    "p97_5": 0.0009208975330471381,
+    "p_bonf": 0.001252420644944019,
+    "p97_5_halves": [
+     0.0009156352614296814,
+     0.0009314220762818293
+    ],
+    "p_bonf_halves": [
+     0.0012418961017092167,
+     0.0012629714995368942
+    ]
+   },
+   {
+    "r": 0.995,
+    "k_mean": 624.3333333333334,
+    "k_min": 448,
+    "k_max": 728,
+    "d": -0.0009103729898122248,
+    "auc": 0.9589911172855098,
+    "p2_5": -0.0026732339816452066,
+    "p97_5": 0.0007051443967331927,
+    "p_bonf": 0.0011945356571524401,
+    "p97_5_halves": [
+     0.0007104066683506494,
+     0.0006946198534983905
+    ],
+    "p_bonf_halves": [
+     0.0011997979287698968,
+     0.001184037425275822
+    ]
+   },
+   {
+    "r": 0.99,
+    "k_mean": 538.9791666666666,
+    "k_min": 340,
+    "k_max": 659,
+    "d": -0.0017523364485980686,
+    "auc": 0.9581491538267239,
+    "p2_5": -0.003825671465858327,
+    "p97_5": 0.00023153995116620418,
+    "p_bonf": 0.0008472257304033004,
+    "p97_5_halves": [
+     0.00023153995116609316,
+     0.0002368022227835498
+    ],
+    "p_bonf_halves": [
+     0.0008630125452555593,
+     0.0008314389155510415
+    ]
+   },
+   {
+    "r": 0.98,
+    "k_mean": 440.7291666666667,
+    "k_min": 225,
+    "k_max": 575,
+    "d": -0.004720257640818404,
+    "auc": 0.9551812326345036,
+    "p2_5": -0.008030226488170422,
+    "p97_5": -0.001789172349920043,
+    "p_bonf": -0.0009524711627515448,
+    "p97_5_halves": [
+     -0.0017786478066852407,
+     -0.0018049591647721908
+    ],
+    "p_bonf_halves": [
+     -0.0009524711627515448,
+     -0.0009471825797761256
+    ]
+   },
+   {
+    "r": 0.95,
+    "k_mean": 295.1875,
+    "k_min": 84,
+    "k_max": 440,
+    "d": -0.0029889702786898287,
+    "auc": 0.9569125199966322,
+    "p2_5": -0.007098804411888593,
+    "p97_5": 0.000989307064073408,
+    "p_bonf": 0.0022575145238695753,
+    "p97_5_halves": [
+     0.0009999631640987626,
+     0.0009787825208386058
+    ],
+    "p_bonf_halves": [
+     0.0022996126968088952,
+     0.002210180390670983
+    ]
+   },
+   {
+    "r": 0.9,
+    "k_mean": 183.1875,
+    "k_min": 22,
+    "k_max": 317,
+    "d": -0.006593626336616976,
+    "auc": 0.953307863938705,
+    "p2_5": -0.013624021217479187,
+    "p97_5": 4.736044455677657e-05,
+    "p_bonf": 0.0020838595604950605,
+    "p97_5_halves": [
+     7.380335943427618e-05,
+     3.683590132186332e-05
+    ],
+    "p_bonf_halves": [
+     0.0020628367853835297,
+     0.0020996989980634657
+    ]
+   },
+   {
+    "r": 0.8,
+    "k_mean": 86.875,
+    "k_min": 3,
+    "k_max": 180,
+    "d": -0.006919887176896511,
+    "auc": 0.9529816030984255,
+    "p2_5": -0.017423381325250457,
+    "p97_5": 0.003331017933821734,
+    "p_bonf": 0.006388450366254166,
+    "p97_5_halves": [
+     0.0033520670202913383,
+     0.0033099688473520184
+    ],
+    "p_bonf_halves": [
+     0.00642525995621788,
+     0.00638316178327856
+    ]
+   },
+   {
+    "r": 0.7,
+    "k_mean": 45.479166666666664,
+    "k_min": 1,
+    "k_max": 101,
+    "d": -0.05681148438157779,
+    "auc": 0.9030900058937442,
+    "p2_5": -0.07587682600825127,
+    "p97_5": -0.03839879599225393,
+    "p_bonf": -0.03281547318346374,
+    "p97_5_halves": [
+     -0.03844615643681071,
+     -0.03837774690578433
+    ],
+    "p_bonf_halves": [
+     -0.032720778605708566,
+     -0.03291550896691087
+    ]
+   },
+   {
+    "r": 0.5,
+    "k_mean": 12.416666666666666,
+    "k_min": 1,
+    "k_max": 35,
+    "d": -0.2279721310095142,
+    "auc": 0.7319293592658078,
+    "p2_5": -0.26131927780584324,
+    "p97_5": -0.19508280184389998,
+    "p_bonf": -0.18490562115854164,
+    "p97_5_halves": [
+     -0.19523027700597795,
+     -0.1949565073250821
+    ],
+    "p_bonf_halves": [
+     -0.18488986065504756,
+     -0.18497910878167897
+    ]
+   }
+  ],
+  "auc_untruncated": 0.959901490275322
+ },
+ "weights_file": "n1500_s8_ep2_whiten_r0.8.pt",
+ "per_module_k": {
+  "roberta.encoder.layer.0.attention.self.query": 145,
+  "roberta.encoder.layer.0.attention.self.value": 147,
+  "roberta.encoder.layer.1.attention.self.query": 37,
+  "roberta.encoder.layer.1.attention.self.value": 112,
+  "roberta.encoder.layer.2.attention.self.query": 13,
+  "roberta.encoder.layer.2.attention.self.value": 109,
+  "roberta.encoder.layer.3.attention.self.query": 26,
+  "roberta.encoder.layer.3.attention.self.value": 129,
+  "roberta.encoder.layer.4.attention.self.query": 61,
+  "roberta.encoder.layer.4.attention.self.value": 135,
+  "roberta.encoder.layer.5.attention.self.query": 68,
+  "roberta.encoder.layer.5.attention.self.value": 159,
+  "roberta.encoder.layer.6.attention.self.query": 50,
+  "roberta.encoder.layer.6.attention.self.value": 144,
+  "roberta.encoder.layer.7.attention.self.query": 67,
+  "roberta.encoder.layer.7.attention.self.value": 152,
+  "roberta.encoder.layer.8.attention.self.query": 55,
+  "roberta.encoder.layer.8.attention.self.value": 127,
+  "roberta.encoder.layer.9.attention.self.query": 48,
+  "roberta.encoder.layer.9.attention.self.value": 119,
+  "roberta.encoder.layer.10.attention.self.query": 42,
+  "roberta.encoder.layer.10.attention.self.value": 100,
+  "roberta.encoder.layer.11.attention.self.query": 39,
+  "roberta.encoder.layer.11.attention.self.value": 116,
+  "roberta.encoder.layer.12.attention.self.query": 33,
+  "roberta.encoder.layer.12.attention.self.value": 130,
+  "roberta.encoder.layer.13.attention.self.query": 38,
+  "roberta.encoder.layer.13.attention.self.value": 120,
+  "roberta.encoder.layer.14.attention.self.query": 35,
+  "roberta.encoder.layer.14.attention.self.value": 138,
+  "roberta.encoder.layer.15.attention.self.query": 45,
+  "roberta.encoder.layer.15.attention.self.value": 141,
+  "roberta.encoder.layer.16.attention.self.query": 41,
+  "roberta.encoder.layer.16.attention.self.value": 128,
+  "roberta.encoder.layer.17.attention.self.query": 31,
+  "roberta.encoder.layer.17.attention.self.value": 123,
+  "roberta.encoder.layer.18.attention.self.query": 32,
+  "roberta.encoder.layer.18.attention.self.value": 116,
+  "roberta.encoder.layer.19.attention.self.query": 29,
+  "roberta.encoder.layer.19.attention.self.value": 122,
+  "roberta.encoder.layer.20.attention.self.query": 18,
+  "roberta.encoder.layer.20.attention.self.value": 147,
+  "roberta.encoder.layer.21.attention.self.query": 10,
+  "roberta.encoder.layer.21.attention.self.value": 180,
+  "roberta.encoder.layer.22.attention.self.query": 3,
+  "roberta.encoder.layer.22.attention.self.value": 164,
+  "roberta.encoder.layer.23.attention.self.query": 15,
+  "roberta.encoder.layer.23.attention.self.value": 131
+ },
+ "w0_sha256": {
+  "roberta.encoder.layer.0.attention.self.query": "a1d7c1cea92f6bfc",
+  "roberta.encoder.layer.0.attention.self.value": "f1287cc5d055ba8e",
+  "roberta.encoder.layer.1.attention.self.query": "ea7ec553e96d3351",
+  "roberta.encoder.layer.1.attention.self.value": "81b3c48508873bc4",
+  "roberta.encoder.layer.2.attention.self.query": "466c4086057cb5f1",
+  "roberta.encoder.layer.2.attention.self.value": "c3eb6eebc05b64b0",
+  "roberta.encoder.layer.3.attention.self.query": "45df83bbe16cb9fd",
+  "roberta.encoder.layer.3.attention.self.value": "d01b6ed5e0a753cc",
+  "roberta.encoder.layer.4.attention.self.query": "fcdda24742266381",
+  "roberta.encoder.layer.4.attention.self.value": "9dd4e548849d010d",
+  "roberta.encoder.layer.5.attention.self.query": "bd3a1f67deadcf86",
+  "roberta.encoder.layer.5.attention.self.value": "6e6792dece43f7a8",
+  "roberta.encoder.layer.6.attention.self.query": "8a98c56d7e3a308f",
+  "roberta.encoder.layer.6.attention.self.value": "7f0b12723a414fc3",
+  "roberta.encoder.layer.7.attention.self.query": "66ba99be4b329145",
+  "roberta.encoder.layer.7.attention.self.value": "812113e002fac584",
+  "roberta.encoder.layer.8.attention.self.query": "4e075af0e6835507",
+  "roberta.encoder.layer.8.attention.self.value": "e40fb98e33fcfe7a",
+  "roberta.encoder.layer.9.attention.self.query": "5d646ab03196796b",
+  "roberta.encoder.layer.9.attention.self.value": "48f57d7ef03eb873",
+  "roberta.encoder.layer.10.attention.self.query": "a24ccf5632c4751a",
+  "roberta.encoder.layer.10.attention.self.value": "2a15d8b93d9b18d1",
+  "roberta.encoder.layer.11.attention.self.query": "3b2e53cbc853fe78",
+  "roberta.encoder.layer.11.attention.self.value": "7739a076f4955638",
+  "roberta.encoder.layer.12.attention.self.query": "f7df563f785aee82",
+  "roberta.encoder.layer.12.attention.self.value": "06d2e8a56e90ab7f",
+  "roberta.encoder.layer.13.attention.self.query": "bcd8274d797f58ac",
+  "roberta.encoder.layer.13.attention.self.value": "37a217340d85f497",
+  "roberta.encoder.layer.14.attention.self.query": "f693ed7bc514dec8",
+  "roberta.encoder.layer.14.attention.self.value": "936ed764af09e805",
+  "roberta.encoder.layer.15.attention.self.query": "98e68fa8cec2e9e1",
+  "roberta.encoder.layer.15.attention.self.value": "926b2dbd4f55b1b7",
+  "roberta.encoder.layer.16.attention.self.query": "b9dd82bbd3deb0f5",
+  "roberta.encoder.layer.16.attention.self.value": "bb34440bf8c8fd18",
+  "roberta.encoder.layer.17.attention.self.query": "18b807494e2e5c6d",
+  "roberta.encoder.layer.17.attention.self.value": "27f4d2be1e7312ce",
+  "roberta.encoder.layer.18.attention.self.query": "703271a2d286a3c0",
+  "roberta.encoder.layer.18.attention.self.value": "dac809ebc73158d8",
+  "roberta.encoder.layer.19.attention.self.query": "1a86cd6a19b56841",
+  "roberta.encoder.layer.19.attention.self.value": "7f613309591a5581",
+  "roberta.encoder.layer.20.attention.self.query": "b860e5123b3a2d0d",
+  "roberta.encoder.layer.20.attention.self.value": "bb6c8e68023ce63a",
+  "roberta.encoder.layer.21.attention.self.query": "e9337bb98c130791",
+  "roberta.encoder.layer.21.attention.self.value": "181fafabf443887b",
+  "roberta.encoder.layer.22.attention.self.query": "8c7771443f8a0e5b",
+  "roberta.encoder.layer.22.attention.self.value": "f7a56d6a83379faf",
+  "roberta.encoder.layer.23.attention.self.query": "a823b5b7362d134d",
+  "roberta.encoder.layer.23.attention.self.value": "5bc4acc3a2ab8960"
+ },
+ "wk_sha256": {
+  "roberta.encoder.layer.0.attention.self.query": "bab232693bf9b6f1",
+  "roberta.encoder.layer.0.attention.self.value": "c9b1c6df8760a0a8",
+  "roberta.encoder.layer.1.attention.self.query": "43d1445248d11d0a",
+  "roberta.encoder.layer.1.attention.self.value": "9a9a7ced25ac64aa",
+  "roberta.encoder.layer.2.attention.self.query": "8f456d68972da5a7",
+  "roberta.encoder.layer.2.attention.self.value": "0cc2e0a0eb985602",
+  "roberta.encoder.layer.3.attention.self.query": "0c3a930693204088",
+  "roberta.encoder.layer.3.attention.self.value": "bd5134e3f32e3380",
+  "roberta.encoder.layer.4.attention.self.query": "83f4176fa6fe5d55",
+  "roberta.encoder.layer.4.attention.self.value": "e30e8357c1afcbbf",
+  "roberta.encoder.layer.5.attention.self.query": "996328497573f245",
+  "roberta.encoder.layer.5.attention.self.value": "cdaa999cca777a6c",
+  "roberta.encoder.layer.6.attention.self.query": "b647d89fc24efa64",
+  "roberta.encoder.layer.6.attention.self.value": "057046ed6da5a77c",
+  "roberta.encoder.layer.7.attention.self.query": "4be30a838ed169e0",
+  "roberta.encoder.layer.7.attention.self.value": "381a80c9d1a496b1",
+  "roberta.encoder.layer.8.attention.self.query": "0a3abf6bdf3b088b",
+  "roberta.encoder.layer.8.attention.self.value": "0aaa323859ea34a7",
+  "roberta.encoder.layer.9.attention.self.query": "879df504a3674e96",
+  "roberta.encoder.layer.9.attention.self.value": "8dfb4885a4d67215",
+  "roberta.encoder.layer.10.attention.self.query": "966a76507822246f",
+  "roberta.encoder.layer.10.attention.self.value": "c5152e5881565c13",
+  "roberta.encoder.layer.11.attention.self.query": "b24332701aa357ae",
+  "roberta.encoder.layer.11.attention.self.value": "cb142dbfc46de0f9",
+  "roberta.encoder.layer.12.attention.self.query": "c31119c7655e22c8",
+  "roberta.encoder.layer.12.attention.self.value": "f1920fc09d4748c6",
+  "roberta.encoder.layer.13.attention.self.query": "b12a12bb5a36b4db",
+  "roberta.encoder.layer.13.attention.self.value": "12eb3ddddbe9e848",
+  "roberta.encoder.layer.14.attention.self.query": "9a4122c83e826e23",
+  "roberta.encoder.layer.14.attention.self.value": "ca30b5e3d191ed47",
+  "roberta.encoder.layer.15.attention.self.query": "5e56ceec2e6edb43",
+  "roberta.encoder.layer.15.attention.self.value": "08ade24256c35497",
+  "roberta.encoder.layer.16.attention.self.query": "449f01ed218c8bf1",
+  "roberta.encoder.layer.16.attention.self.value": "58948b6228d566ee",
+  "roberta.encoder.layer.17.attention.self.query": "b03f343c1349d2de",
+  "roberta.encoder.layer.17.attention.self.value": "622324e153a804e6",
+  "roberta.encoder.layer.18.attention.self.query": "36ecfba7e855efc0",
+  "roberta.encoder.layer.18.attention.self.value": "15c364e7a6d6c9aa",
+  "roberta.encoder.layer.19.attention.self.query": "24bbc5094ef7110a",
+  "roberta.encoder.layer.19.attention.self.value": "67cd46b079cfab4d",
+  "roberta.encoder.layer.20.attention.self.query": "0375d4194bf61b51",
+  "roberta.encoder.layer.20.attention.self.value": "26f48c18f6c4f0a2",
+  "roberta.encoder.layer.21.attention.self.query": "1747f9c583fee661",
+  "roberta.encoder.layer.21.attention.self.value": "1562fa617ea8a56e",
+  "roberta.encoder.layer.22.attention.self.query": "8b8cc8135ffb84fb",
+  "roberta.encoder.layer.22.attention.self.value": "87603059739626f9",
+  "roberta.encoder.layer.23.attention.self.query": "83ed7c775a66aa1b",
+  "roberta.encoder.layer.23.attention.self.value": "76873245c8d51a02"
+ },
+ "tr_view": {
+  "roberta.encoder.layer.0.attention.self.query": {
+   "k": 145,
+   "s_k_over_s_1": 0.25849006967645294,
+   "s_k1_over_s_k": 3.446770854156585e-08,
+   "row_cov": 1.0000000057627787,
+   "col_cov": 1.0000000777684577
+  },
+  "roberta.encoder.layer.0.attention.self.value": {
+   "k": 147,
+   "s_k_over_s_1": 0.28884487580292306,
+   "s_k1_over_s_k": 3.2954248911161466e-08,
+   "row_cov": 1.0000000499647255,
+   "col_cov": 1.0000000762267562
+  },
+  "roberta.encoder.layer.1.attention.self.query": {
+   "k": 37,
+   "s_k_over_s_1": 0.27413965709080435,
+   "s_k1_over_s_k": 3.1171513934797277e-08,
+   "row_cov": 1.0000000564052909,
+   "col_cov": 1.0000000708168257
+  },
+  "roberta.encoder.layer.1.attention.self.value": {
+   "k": 112,
+   "s_k_over_s_1": 0.3254854544304219,
+   "s_k1_over_s_k": 3.172714640175312e-08,
+   "row_cov": 1.0000000710625423,
+   "col_cov": 1.0000002250332125
+  },
+  "roberta.encoder.layer.2.attention.self.query": {
+   "k": 13,
+   "s_k_over_s_1": 0.3974642960727274,
+   "s_k1_over_s_k": 2.2456846335675264e-08,
+   "row_cov": 1.0000000240482199,
+   "col_cov": 1.0000001920200772
+  },
+  "roberta.encoder.layer.2.attention.self.value": {
+   "k": 109,
+   "s_k_over_s_1": 0.27892424613636285,
+   "s_k1_over_s_k": 3.498662450884601e-08,
+   "row_cov": 1.00000016979195,
+   "col_cov": 1.000000084275205
+  },
+  "roberta.encoder.layer.3.attention.self.query": {
+   "k": 26,
+   "s_k_over_s_1": 0.3439181530437885,
+   "s_k1_over_s_k": 2.514441743444716e-08,
+   "row_cov": 0.9999999511385607,
+   "col_cov": 1.0000000263820727
+  },
+  "roberta.encoder.layer.3.attention.self.value": {
+   "k": 129,
+   "s_k_over_s_1": 0.24974862572047696,
+   "s_k1_over_s_k": 4.363458486418406e-08,
+   "row_cov": 1.0000000713877104,
+   "col_cov": 1.0000000295270963
+  },
+  "roberta.encoder.layer.4.attention.self.query": {
+   "k": 61,
+   "s_k_over_s_1": 0.3645167165684362,
+   "s_k1_over_s_k": 2.457833648309221e-08,
+   "row_cov": 1.000000049388367,
+   "col_cov": 0.9999999899644874
+  },
+  "roberta.encoder.layer.4.attention.self.value": {
+   "k": 135,
+   "s_k_over_s_1": 0.26926298278206956,
+   "s_k1_over_s_k": 4.371230047618228e-08,
+   "row_cov": 0.9999999763578379,
+   "col_cov": 1.0000000668782616
+  },
+  "roberta.encoder.layer.5.attention.self.query": {
+   "k": 68,
+   "s_k_over_s_1": 0.33500569537431,
+   "s_k1_over_s_k": 2.499813401775148e-08,
+   "row_cov": 1.0000000133477818,
+   "col_cov": 1.0000001822783926
+  },
+  "roberta.encoder.layer.5.attention.self.value": {
+   "k": 159,
+   "s_k_over_s_1": 0.3708170431280092,
+   "s_k1_over_s_k": 3.152278105428045e-08,
+   "row_cov": 0.9999999526888949,
+   "col_cov": 1.0000000303809762
+  },
+  "roberta.encoder.layer.6.attention.self.query": {
+   "k": 50,
+   "s_k_over_s_1": 0.41456016015747055,
+   "s_k1_over_s_k": 2.853587052315132e-08,
+   "row_cov": 1.0000001907090847,
+   "col_cov": 0.9999999137707519
+  },
+  "roberta.encoder.layer.6.attention.self.value": {
+   "k": 144,
+   "s_k_over_s_1": 0.32758611630842804,
+   "s_k1_over_s_k": 3.406010532770743e-08,
+   "row_cov": 1.0000000135392586,
+   "col_cov": 1.0000000367369832
+  },
+  "roberta.encoder.layer.7.attention.self.query": {
+   "k": 67,
+   "s_k_over_s_1": 0.38887026106340833,
+   "s_k1_over_s_k": 2.523690960835956e-08,
+   "row_cov": 0.9999999454626364,
+   "col_cov": 1.000000012426119
+  },
+  "roberta.encoder.layer.7.attention.self.value": {
+   "k": 152,
+   "s_k_over_s_1": 0.3675313349984294,
+   "s_k1_over_s_k": 3.0404729946189036e-08,
+   "row_cov": 1.0000000338766497,
+   "col_cov": 0.9999999730106163
+  },
+  "roberta.encoder.layer.8.attention.self.query": {
+   "k": 55,
+   "s_k_over_s_1": 0.39723035928844413,
+   "s_k1_over_s_k": 3.055403992677204e-08,
+   "row_cov": 0.9999999668763103,
+   "col_cov": 0.9999999212430071
+  },
+  "roberta.encoder.layer.8.attention.self.value": {
+   "k": 127,
+   "s_k_over_s_1": 0.32752549319708557,
+   "s_k1_over_s_k": 3.036756801596688e-08,
+   "row_cov": 1.0000000500117143,
+   "col_cov": 0.9999999671620251
+  },
+  "roberta.encoder.layer.9.attention.self.query": {
+   "k": 48,
+   "s_k_over_s_1": 0.3983483233405646,
+   "s_k1_over_s_k": 2.1439349339163255e-08,
+   "row_cov": 1.000000105391672,
+   "col_cov": 1.000000063955614
+  },
+  "roberta.encoder.layer.9.attention.self.value": {
+   "k": 119,
+   "s_k_over_s_1": 0.3672742598427248,
+   "s_k1_over_s_k": 2.990562209794308e-08,
+   "row_cov": 0.9999999144501598,
+   "col_cov": 1.0000000486036975
+  },
+  "roberta.encoder.layer.10.attention.self.query": {
+   "k": 42,
+   "s_k_over_s_1": 0.4310830001674525,
+   "s_k1_over_s_k": 2.3936376767997743e-08,
+   "row_cov": 1.0000000135861062,
+   "col_cov": 1.0000000364192025
+  },
+  "roberta.encoder.layer.10.attention.self.value": {
+   "k": 100,
+   "s_k_over_s_1": 0.3421425915591559,
+   "s_k1_over_s_k": 3.1426297209597864e-08,
+   "row_cov": 1.0000001610988094,
+   "col_cov": 1.0000000330510996
+  },
+  "roberta.encoder.layer.11.attention.self.query": {
+   "k": 39,
+   "s_k_over_s_1": 0.4213290026770868,
+   "s_k1_over_s_k": 2.2471591463424477e-08,
+   "row_cov": 0.9999998959639013,
+   "col_cov": 0.9999999994568203
+  },
+  "roberta.encoder.layer.11.attention.self.value": {
+   "k": 116,
+   "s_k_over_s_1": 0.3716271007405071,
+   "s_k1_over_s_k": 2.9381138374540987e-08,
+   "row_cov": 1.0000001036892598,
+   "col_cov": 0.9999999101953227
+  },
+  "roberta.encoder.layer.12.attention.self.query": {
+   "k": 33,
+   "s_k_over_s_1": 0.43599917240846503,
+   "s_k1_over_s_k": 2.4297073543364025e-08,
+   "row_cov": 1.0000001693735123,
+   "col_cov": 1.0000000250200891
+  },
+  "roberta.encoder.layer.12.attention.self.value": {
+   "k": 130,
+   "s_k_over_s_1": 0.3745199933589523,
+   "s_k1_over_s_k": 3.21059391693331e-08,
+   "row_cov": 1.000000138679886,
+   "col_cov": 1.0000000136962057
+  },
+  "roberta.encoder.layer.13.attention.self.query": {
+   "k": 38,
+   "s_k_over_s_1": 0.34830428364047866,
+   "s_k1_over_s_k": 2.385957345787372e-08,
+   "row_cov": 0.999999990060215,
+   "col_cov": 1.0000001905520963
+  },
+  "roberta.encoder.layer.13.attention.self.value": {
+   "k": 120,
+   "s_k_over_s_1": 0.3819928955140919,
+   "s_k1_over_s_k": 3.151949160088458e-08,
+   "row_cov": 0.9999999932896192,
+   "col_cov": 1.0000000552685153
+  },
+  "roberta.encoder.layer.14.attention.self.query": {
+   "k": 35,
+   "s_k_over_s_1": 0.3842955479608036,
+   "s_k1_over_s_k": 2.2866862197270378e-08,
+   "row_cov": 1.0000001406856827,
+   "col_cov": 1.000000262456798
+  },
+  "roberta.encoder.layer.14.attention.self.value": {
+   "k": 138,
+   "s_k_over_s_1": 0.382909860147329,
+   "s_k1_over_s_k": 3.112140383978577e-08,
+   "row_cov": 1.0000000679473375,
+   "col_cov": 1.0000000424435185
+  },
+  "roberta.encoder.layer.15.attention.self.query": {
+   "k": 45,
+   "s_k_over_s_1": 0.3635195490192066,
+   "s_k1_over_s_k": 2.7290949173488325e-08,
+   "row_cov": 1.0000000166091727,
+   "col_cov": 1.0000000103788205
+  },
+  "roberta.encoder.layer.15.attention.self.value": {
+   "k": 141,
+   "s_k_over_s_1": 0.33759049270753966,
+   "s_k1_over_s_k": 3.5781381026544425e-08,
+   "row_cov": 1.000000114155376,
+   "col_cov": 1.0000000525069512
+  },
+  "roberta.encoder.layer.16.attention.self.query": {
+   "k": 41,
+   "s_k_over_s_1": 0.4357546870345459,
+   "s_k1_over_s_k": 2.0236228954190837e-08,
+   "row_cov": 1.000000007011755,
+   "col_cov": 1.0000000133404474
+  },
+  "roberta.encoder.layer.16.attention.self.value": {
+   "k": 128,
+   "s_k_over_s_1": 0.3593537763239778,
+   "s_k1_over_s_k": 3.1517358730790995e-08,
+   "row_cov": 1.0000001005200392,
+   "col_cov": 1.000000231430001
+  },
+  "roberta.encoder.layer.17.attention.self.query": {
+   "k": 31,
+   "s_k_over_s_1": 0.40510219480700715,
+   "s_k1_over_s_k": 2.1028012089554628e-08,
+   "row_cov": 0.9999999074582384,
+   "col_cov": 0.9999999107797785
+  },
+  "roberta.encoder.layer.17.attention.self.value": {
+   "k": 123,
+   "s_k_over_s_1": 0.40748491882423,
+   "s_k1_over_s_k": 2.9139984722632646e-08,
+   "row_cov": 1.0000000270404756,
+   "col_cov": 1.0000000340467852
+  },
+  "roberta.encoder.layer.18.attention.self.query": {
+   "k": 32,
+   "s_k_over_s_1": 0.4137864730937027,
+   "s_k1_over_s_k": 2.0272660429936153e-08,
+   "row_cov": 1.000000139495087,
+   "col_cov": 0.9999999935602739
+  },
+  "roberta.encoder.layer.18.attention.self.value": {
+   "k": 116,
+   "s_k_over_s_1": 0.3706630056398268,
+   "s_k1_over_s_k": 3.0171152290408755e-08,
+   "row_cov": 1.0000000607136261,
+   "col_cov": 1.0000000073355995
+  },
+  "roberta.encoder.layer.19.attention.self.query": {
+   "k": 29,
+   "s_k_over_s_1": 0.4472769118952195,
+   "s_k1_over_s_k": 2.2427309933885623e-08,
+   "row_cov": 1.000000046974156,
+   "col_cov": 0.999999933924
+  },
+  "roberta.encoder.layer.19.attention.self.value": {
+   "k": 122,
+   "s_k_over_s_1": 0.468743358479198,
+   "s_k1_over_s_k": 3.0769179660695847e-08,
+   "row_cov": 1.0000000513940026,
+   "col_cov": 1.0000000527352444
+  },
+  "roberta.encoder.layer.20.attention.self.query": {
+   "k": 18,
+   "s_k_over_s_1": 0.41830752131435245,
+   "s_k1_over_s_k": 2.399262358242729e-08,
+   "row_cov": 0.9999998546369828,
+   "col_cov": 1.000000377108694
+  },
+  "roberta.encoder.layer.20.attention.self.value": {
+   "k": 147,
+   "s_k_over_s_1": 0.3831388152180957,
+   "s_k1_over_s_k": 3.298154755111861e-08,
+   "row_cov": 0.9999999942365733,
+   "col_cov": 1.0000000100872626
+  },
+  "roberta.encoder.layer.21.attention.self.query": {
+   "k": 10,
+   "s_k_over_s_1": 0.47948200509678185,
+   "s_k1_over_s_k": 1.9362036041580344e-08,
+   "row_cov": 1.0000001188277432,
+   "col_cov": 1.0000001749952854
+  },
+  "roberta.encoder.layer.21.attention.self.value": {
+   "k": 180,
+   "s_k_over_s_1": 0.3762281029288964,
+   "s_k1_over_s_k": 2.9591708528066552e-08,
+   "row_cov": 1.000000017498384,
+   "col_cov": 1.0000000251243475
+  },
+  "roberta.encoder.layer.22.attention.self.query": {
+   "k": 3,
+   "s_k_over_s_1": 0.4902001979098549,
+   "s_k1_over_s_k": 1.535651500864318e-08,
+   "row_cov": 0.999999418870274,
+   "col_cov": 0.9999998359294916
+  },
+  "roberta.encoder.layer.22.attention.self.value": {
+   "k": 164,
+   "s_k_over_s_1": 0.3842344636161829,
+   "s_k1_over_s_k": 2.7831107673020408e-08,
+   "row_cov": 1.0000000850595399,
+   "col_cov": 1.000000011695531
+  },
+  "roberta.encoder.layer.23.attention.self.query": {
+   "k": 15,
+   "s_k_over_s_1": 0.35173093617700607,
+   "s_k1_over_s_k": 3.035408610598546e-08,
+   "row_cov": 1.0000001204238966,
+   "col_cov": 0.999999904462862
+  },
+  "roberta.encoder.layer.23.attention.self.value": {
+   "k": 131,
+   "s_k_over_s_1": 0.5506358477311534,
+   "s_k1_over_s_k": 2.6365446372522643e-08,
+   "row_cov": 1.0000001665693616,
+   "col_cov": 1.0000001821704192
+  }
+ },
+ "n_tokens": 173151,
+ "kdiag_file": "logs/kdiag/n1500_s8_ep2.npz",
+ "code_sha256": {
+  "make_wpre.py": "32a14d923747",
+  "kdiag_eval.py": "3abd3bfdf42a",
+  "wpre_utils.py": "4c30d10ce02a",
+  "bias_probe.py": "6e34fefe8b3c"
+ },
+ "created": "2026-12-26 09:40:52",
+ "checks": {
+  "k_equal_kdiag": true,
+  "max_exact_err_diff": 0.0,
+  "dev_scores_identical": true,
+  "dev_scores_max_diff": 0.0,
+  "dev_scores_tol": 0.0001,
+  "patched_by": "exp_fixed_r08/make_wpre_tol.py",
+  "auc": 0.9529816030984255,
+  "missing_keys": 0,
+  "unexpected_keys": 0
+ },
+ "weights_sha256": "35eb6d69bbd9"
+}

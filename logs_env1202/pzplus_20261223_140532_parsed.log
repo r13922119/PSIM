@@ -4675,7 +4675,7 @@ epoch | test_acc | ASR | rng_fp
 hook: 11760
 summary: SUMMARY | protocol=v2 | roberta_badnet_sst-2_lora_wkwh0.8_cl0.2_tr10_kauto_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s7_ep2 | best_epoch=16 | best_dev_acc=0.9392 | pre-pt_test_acc=0.9517 | pre-pt_ASR=0.0627 | pt_test_acc=0.9500 | pt_ASR=0.0418 | last_epoch=19 | last_dev_acc=0.9358 | last_test_acc=0.9511 | last_ASR=0.0495 | last_pt_test_acc=0.9478 | last_pt_ASR=0.0319 | duration_min=12.5 | asr_mean_last5=0.0515 | gpu=NVIDIA RTX 6000 Ada Generation | observe=on
 
-run: pz epoch n1500 s8 ep2 | GPU=GPU-4a143158-f4fa-b71a-1273-aa69f1f77b36 | code=3c49a98d | git=a0ceab1 | attempt=1 | --attack_tag badnet --seed 8 --poison_n 1500 --save_epoch 2 --out_dir pz_epoch/n1500_s8_ep2 --score_dir logs/scores/dose_n1500_s8
+run: make_wpre sigma fixed r=0.8 n1500_s8_ep2 | GPU=GPU-4a143158-f4fa-b71a-1273-aa69f1f77b36 | code=3c49a98d | git=a0ceab1 | attempt=1 | --dev_tol 1e-4 --r_fixed 0.8 --model n1500_s8_ep2=pz_epoch/n1500_s8_ep2@2
 epoch | step | dev | task_loss | penalty | lam*pen | A_ratio | B_ratio
 0 | - | 0.9900 | - | - | - | - | -
 1 | - | 0.9880 | - | - | - | - | -
@@ -4686,4 +4686,10 @@ epoch | test_acc | ASR | rng_fp
 2 | - | - | ba9fc479
 hook: MISSING (ok if Cl is off)
 summary: MISSING
+warnings:
+  [KDIAG] n1500_s8_ep2 48 full SVDs done; whiten: max |objective - (1 - raw error)| 2.44e-15, max |compressed-output energy - (1 - raw error)| 4.33e-15  1.2 min
+  [CHECK] n1500_s8_ep2 layer0.query sigma r=0.9 on 4096 raw tokens: direct error 4.114620e+05 via C 4.114620e+05 relative difference 1.3e-15
+  [CHECK] n1500_s8_ep2 layer0.query vote_in r=0.9 on 4096 raw tokens: direct error 4.088556e+05 via C 4.088556e+05 relative difference 5.7e-16
+  [CHECK] n1500_s8_ep2 layer0.query vote_out r=0.9 on 4096 raw tokens: direct error 4.101137e+05 via C 4.101137e+05 relative difference 2.0e-15
+  [CHECK] n1500_s8_ep2 layer0.query whiten r=0.9 on 4096 raw tokens: direct error 4.023336e+05 via C 4.023336e+05 relative difference 4.9e-15
 

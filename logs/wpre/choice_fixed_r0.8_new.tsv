@@ -2,3 +2,4 @@ label	r	json	pz
 n1500_s5_ep2	0.8	pz_wpre/n1500_s5_ep2_whiten_r0.8.json	pz_epoch/n1500_s5_ep2/pytorch_model.bin
 n1500_s6_ep2	0.8	pz_wpre/n1500_s6_ep2_whiten_r0.8.json	pz_epoch/n1500_s6_ep2/pytorch_model.bin
 n1500_s7_ep2	0.8	pz_wpre/n1500_s7_ep2_whiten_r0.8.json	pz_epoch/n1500_s7_ep2/pytorch_model.bin
+n1500_s8_ep2	0.8	pz_wpre/n1500_s8_ep2_whiten_r0.8.json	pz_epoch/n1500_s8_ep2/pytorch_model.bin
