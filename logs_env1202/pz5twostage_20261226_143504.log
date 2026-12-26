@@ -1,0 +1,3 @@
+queue_pz5_twostage.sh: code 3c49a98d, PZ n1500_s5_ep2, ALL_BUDGETS=0 COMMIT=1 PUSH=0 DRY=1 NEED_MIB=12288 LIMIT_MIB=49152 OTHER_MIB=0
+[PREREG] PREREG_pz5_twostage.md committed at 9634ffb 2026-12-26 14:35:04 +0800
+[GPU] 2026-12-26 14:35:05 card 6 (GPU-4a143158-f4fa-b71a-1273-aa69f1f77b36): 10830 of 49140 MiB used, 38310 free; yours 10820 MiB here + 0 elsewhere + this run 12288 = 23108 <= 49152
