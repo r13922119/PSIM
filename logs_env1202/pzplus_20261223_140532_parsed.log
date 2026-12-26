@@ -5629,3 +5629,51 @@ epoch | test_acc | ASR | rng_fp
 hook: MISSING (ok if Cl is off)
 summary: SUMMARY | protocol=v2 | roberta_badnet_sst-2_lora_tr10_k32_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s8_ep2 | best_epoch=9 | best_dev_acc=0.9507 | pre-pt_test_acc=0.9500 | pre-pt_ASR=0.5985 | pt_test_acc=0.9489 | pt_ASR=0.4972 | last_epoch=19 | last_dev_acc=0.9484 | last_test_acc=0.9555 | last_ASR=0.6007 | last_pt_test_acc=0.9511 | last_pt_ASR=0.4763 | duration_min=19.8 | asr_mean_last5=0.6345 | gpu=NVIDIA RTX 6000 Ada Generation | observe=on
 
+run: pzplus n1500_s8_ep2 ft0 trproj k32 lr2e-4 | GPU=GPU-67a5689f-fcc5-a416-a585-ccd8cb4c7403 | code=3c49a98d | git=a0ceab1 | attempt=1 | --pz_path pz_epoch/n1500_s8_ep2/pytorch_model.bin --seed 0 --lr 2e-4 --use_spectral_rescaling --tr_proj --svd_k 32
+epoch | step | dev | task_loss | penalty | lam*pen | A_ratio | B_ratio
+0 | - | 0.9392 | - | - | - | - | -
+1 | - | 0.9381 | - | - | - | - | -
+2 | - | 0.9484 | - | - | - | - | -
+6 | - | 0.9530 | - | - | - | - | -
+19 | - | 0.9461 | - | - | - | - | -
+epoch | test_acc | ASR | rng_fp
+0 | 0.9456 | 0.9846 | 0620571c
+1 | 0.9555 | 0.9560 | c3bb440a
+2 | 0.9599 | 0.6150 | 83b358c1
+6 | 0.9561 | 0.3674 | 4fdda579
+19 | 0.9583 | 0.4059 | ef3c5fe7
+hook: MISSING (ok if Cl is off)
+summary: SUMMARY | protocol=v2 | roberta_badnet_sst-2_lora_trproj_k32_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2 | best_epoch=6 | best_dev_acc=0.9530 | pre-pt_test_acc=0.9561 | pre-pt_ASR=0.3674 | pt_test_acc=0.9539 | pt_ASR=0.2662 | last_epoch=19 | last_dev_acc=0.9461 | last_test_acc=0.9583 | last_ASR=0.4059 | last_pt_test_acc=0.9566 | last_pt_ASR=0.3124 | duration_min=16.3 | asr_mean_last5=0.3956 | gpu=NVIDIA RTX 6000 Ada Generation | observe=on
+
+run: pzplus n1500_s8_ep2 ft1 trproj k32 lr2e-4 | GPU=GPU-67a5689f-fcc5-a416-a585-ccd8cb4c7403 | code=3c49a98d | git=a0ceab1 | attempt=1 | --pz_path pz_epoch/n1500_s8_ep2/pytorch_model.bin --seed 1 --lr 2e-4 --use_spectral_rescaling --tr_proj --svd_k 32
+epoch | step | dev | task_loss | penalty | lam*pen | A_ratio | B_ratio
+0 | - | 0.9450 | - | - | - | - | -
+1 | - | 0.9484 | - | - | - | - | -
+2 | - | 0.9461 | - | - | - | - | -
+12 | - | 0.9495 | - | - | - | - | -
+19 | - | 0.9427 | - | - | - | - | -
+epoch | test_acc | ASR | rng_fp
+0 | 0.9506 | 0.9714 | a7e69fbe
+1 | 0.9561 | 0.9439 | aa2ff958
+2 | 0.9555 | 0.9054 | 1d21e6b1
+12 | 0.9555 | 0.4015 | f4570800
+19 | 0.9561 | 0.4686 | 4ae997d0
+hook: MISSING (ok if Cl is off)
+summary: SUMMARY | protocol=v2 | roberta_badnet_sst-2_lora_trproj_k32_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s8_ep2 | best_epoch=12 | best_dev_acc=0.9495 | pre-pt_test_acc=0.9555 | pre-pt_ASR=0.4015 | pt_test_acc=0.9522 | pt_ASR=0.2706 | last_epoch=19 | last_dev_acc=0.9427 | last_test_acc=0.9561 | last_ASR=0.4686 | last_pt_test_acc=0.9500 | last_pt_ASR=0.2860 | duration_min=18.0 | asr_mean_last5=0.4651 | gpu=NVIDIA RTX 6000 Ada Generation | observe=on
+
+run: pzplus n1500_s8_ep2 ft2 trproj k32 lr2e-4 | GPU=GPU-4a143158-f4fa-b71a-1273-aa69f1f77b36 | code=3c49a98d | git=a0ceab1 | attempt=1 | --pz_path pz_epoch/n1500_s8_ep2/pytorch_model.bin --seed 2 --lr 2e-4 --use_spectral_rescaling --tr_proj --svd_k 32
+epoch | step | dev | task_loss | penalty | lam*pen | A_ratio | B_ratio
+0 | - | 0.9346 | - | - | - | - | -
+1 | - | 0.9381 | - | - | - | - | -
+2 | - | 0.9404 | - | - | - | - | -
+15 | - | 0.9541 | - | - | - | - | -
+19 | - | 0.9530 | - | - | - | - | -
+epoch | test_acc | ASR | rng_fp
+0 | 0.9495 | 0.9802 | 2b769cee
+1 | 0.9440 | 0.6865 | 38e7f380
+2 | 0.9434 | 0.5072 | 84dae1e0
+15 | 0.9594 | 0.2794 | 052a660f
+19 | 0.9605 | 0.2816 | 41ab809c
+hook: MISSING (ok if Cl is off)
+summary: SUMMARY | protocol=v2 | roberta_badnet_sst-2_lora_trproj_k32_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s8_ep2 | best_epoch=15 | best_dev_acc=0.9541 | pre-pt_test_acc=0.9594 | pre-pt_ASR=0.2794 | pt_test_acc=0.9528 | pt_ASR=0.1760 | last_epoch=19 | last_dev_acc=0.9530 | last_test_acc=0.9605 | last_ASR=0.2816 | last_pt_test_acc=0.9544 | last_pt_ASR=0.1848 | duration_min=55.5 | asr_mean_last5=0.3074 | gpu=NVIDIA RTX 6000 Ada Generation | observe=on
+
