@@ -291,3 +291,6 @@ pzplus n1500_s8_ep2 ft2 base lr2e-4|3c49a98d
 pzplus n1500_s8_ep2 orig p0.05 ft0 cl lr2e-4|3c49a98d
 pzplus n1500_s8_ep2 orig p0.05 ft1 cl lr2e-4|3c49a98d
 pzplus n1500_s8_ep2 orig p0.05 ft2 cl lr2e-4|3c49a98d
+pzplus n1500_s8_ep2 orig p0.1 ft0 cl lr2e-4|3c49a98d
+pzplus n1500_s8_ep2 orig p0.1 ft1 cl lr2e-4|3c49a98d
+pzplus n1500_s8_ep2 orig p0.1 ft2 cl lr2e-4|3c49a98d
