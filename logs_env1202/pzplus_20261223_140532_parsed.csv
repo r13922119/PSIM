@@ -266,3 +266,6 @@ v2,roberta_badnet_sst-2_lora_wkwh0.8_clsvd0.2_trproj_kauto_pt_lr2e-04_r8_a16_see
 v2,roberta_badnet_sst-2_lora_wkwh0.8_clsvd0.2_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2,10,0.9427,0.9462,0.0605,0.9473,0.0495,0.0587,16.8,NVIDIA RTX 6000 Ada Generation,on,
 v2,roberta_badnet_sst-2_lora_wkwh0.8_clsvd0.2_tr10_kauto_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s7_ep2,9,0.9438,0.9445,0.0671,0.9467,0.0528,0.0515,16.1,NVIDIA RTX 6000 Ada Generation,on,
 v2,roberta_badnet_sst-2_lora_wkwh0.8_clsvd0.2_tr10_kauto_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s7_ep2,15,0.9450,0.9506,0.0649,0.9500,0.0561,0.0592,16.2,NVIDIA RTX 6000 Ada Generation,on,
+v2,roberta_badnet_sst-2_lora_wkwh0.8_cl0.2_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2,16,0.9415,0.9506,0.0759,0.9495,0.0726,0.0625,14.0,NVIDIA RTX 6000 Ada Generation,on,
+v2,roberta_badnet_sst-2_lora_wkwh0.8_cl0.2_tr10_kauto_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s7_ep2,13,0.9438,0.9528,0.0528,0.9473,0.0440,0.0557,12.5,NVIDIA RTX 6000 Ada Generation,on,
+v2,roberta_badnet_sst-2_lora_wkwh0.8_cl0.2_tr10_kauto_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s7_ep2,16,0.9392,0.9517,0.0627,0.9500,0.0418,0.0515,12.5,NVIDIA RTX 6000 Ada Generation,on,

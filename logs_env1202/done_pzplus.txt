@@ -278,3 +278,6 @@ pzplus n1500_s7_ep2 wh0.8 p0.2 ft2 clsvd+trproj kauto lr2e-4|3c49a98d
 pzplus n1500_s7_ep2 wh0.8 p0.2 ft0 clsvd+tr lam10 kauto lr2e-4|3c49a98d
 pzplus n1500_s7_ep2 wh0.8 p0.2 ft1 clsvd+tr lam10 kauto lr2e-4|3c49a98d
 pzplus n1500_s7_ep2 wh0.8 p0.2 ft2 clsvd+tr lam10 kauto lr2e-4|3c49a98d
+pzplus n1500_s7_ep2 wh0.8 p0.2 ft0 cl+tr lam10 kauto lr2e-4|3c49a98d
+pzplus n1500_s7_ep2 wh0.8 p0.2 ft1 cl+tr lam10 kauto lr2e-4|3c49a98d
+pzplus n1500_s7_ep2 wh0.8 p0.2 ft2 cl+tr lam10 kauto lr2e-4|3c49a98d
