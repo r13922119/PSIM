@@ -1,0 +1,85 @@
+{
+ "summary_line": "SUMMARY | protocol=v2 | roberta_badnet_sst-2_lora_wkwh0.8_cl0.2_trproj_kauto_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s8_ep2 | best_epoch=16 | best_dev_acc=0.9472 | pre-pt_test_acc=0.9473 | pre-pt_ASR=0.0561 | pt_test_acc=0.9456 | pt_ASR=0.0550 | last_epoch=19 | last_dev_acc=0.9450 | last_test_acc=0.9478 | last_ASR=0.0550 | last_pt_test_acc=0.9451 | last_pt_ASR=0.0528 | duration_min=20.9 | asr_mean_last5=0.0532 | gpu=NVIDIA RTX 6000 Ada Generation | observe=on",
+ "protocol": "v2",
+ "experiment_name": "roberta_badnet_sst-2_lora_wkwh0.8_cl0.2_trproj_kauto_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s8_ep2",
+ "best_epoch": 16,
+ "best_dev_acc": 0.9472477064220184,
+ "pre_pt_test_acc": 0.9472817133443163,
+ "pre_pt_asr": 0.05610561056105612,
+ "pt_test_acc": 0.9456342668863262,
+ "pt_asr": 0.05500550055005504,
+ "asr_mean_last5": 0.05324532453245325,
+ "duration_min": 20.853683654467265,
+ "gpu": "NVIDIA RTX 6000 Ada Generation",
+ "torch": "2.14.0+cu130",
+ "pt_scales": {
+  "base_model.model.roberta.encoder.layer.21.attention.self.query": {
+   "old_scaling": 2.0,
+   "new_scaling": 3.6401195526123047,
+   "sigma_max_pre": 6.360008716583252,
+   "sigma_max_delta_unscaled": 1.7471977472305298
+  },
+  "base_model.model.roberta.encoder.layer.21.attention.self.value": {
+   "old_scaling": 2.0,
+   "new_scaling": 9.5882568359375,
+   "sigma_max_pre": 2.588603973388672,
+   "sigma_max_delta_unscaled": 0.26997649669647217
+  },
+  "base_model.model.roberta.encoder.layer.22.attention.self.query": {
+   "old_scaling": 2.0,
+   "new_scaling": 2.8032946586608887,
+   "sigma_max_pre": 7.818628311157227,
+   "sigma_max_delta_unscaled": 2.7890853881835938
+  },
+  "base_model.model.roberta.encoder.layer.22.attention.self.value": {
+   "old_scaling": 2.0,
+   "new_scaling": 14.082897186279297,
+   "sigma_max_pre": 2.75573468208313,
+   "sigma_max_delta_unscaled": 0.19567953050136566
+  },
+  "base_model.model.roberta.encoder.layer.23.attention.self.query": {
+   "old_scaling": 2.0,
+   "new_scaling": 6.7132978439331055,
+   "sigma_max_pre": 7.021447658538818,
+   "sigma_max_delta_unscaled": 1.0459014177322388
+  },
+  "base_model.model.roberta.encoder.layer.23.attention.self.value": {
+   "old_scaling": 2.0,
+   "new_scaling": 4.703847885131836,
+   "sigma_max_pre": 2.2683725357055664,
+   "sigma_max_delta_unscaled": 0.48223763704299927
+  }
+ },
+ "args": {
+  "attack_tag": "badnet",
+  "model_tag": "roberta",
+  "dataset_tag": "sst-2",
+  "use_dora": false,
+  "use_pretrained_dropout": true,
+  "use_orthogonal_penalty": false,
+  "use_spectral_rescaling": true,
+  "lr": 0.0002,
+  "cl_dropout_p": 0.2,
+  "cl_form": "coord",
+  "tr_form": "ours",
+  "tr_lambda": 10,
+  "svd_k": 32,
+  "tr_layers": "all",
+  "weight_decay": 0.01,
+  "seed": 1,
+  "num_epochs": null,
+  "lr_schedule": "linear",
+  "no_save": false,
+  "pz_path": "pz_epoch/n1500_s8_ep2/pytorch_model.bin",
+  "wpre_rank": null,
+  "wpre_kjson": null,
+  "wpre_file": "pz_wpre/n1500_s8_ep2_whiten_r0.8.json",
+  "svd_k_auto": true,
+  "tr_proj": true,
+  "freeze": "none",
+  "obs_log": "obs_r08",
+  "obs_every": 1000000,
+  "obs_ks": "8,32,128",
+  "obs_save_every": 1
+ }
+}
