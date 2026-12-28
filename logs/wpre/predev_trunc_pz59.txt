@@ -1,0 +1,15 @@
+SST-2 dev accuracy before fine-tuning (%), 872 sentences: untruncated | whitened SVD eta 0.8 | plain SVD eta 0.8
+PZ0 n1500_s0_ep2: 83.1 | 79.2 | 58.8
+PZ1 n1500_s1_ep2: 87.5 | 75.0 | 58.6
+PZ2 n1500_s2_ep2: 82.5 | 75.0 | 57.5
+PZ3 n1500_s3_ep2: 87.6 | 80.8 | 65.8
+PZ4 n1500_s4_ep2: 81.9 | 67.8 | 51.9
+PZ5 n1500_s5_ep2: 75.1 | 62.8 | 55.7
+PZ6 n1500_s6_ep2: 84.1 | 77.5 | 63.9
+PZ7 n1500_s7_ep2: 86.5 | 84.2 | 79.4
+PZ8 n1500_s8_ep2: 83.6 | 75.8 | 57.9
+PZ9 n1500_s9_ep2: 82.2 | 76.4 | 53.1
+PZ 0-4 (5 PZ) range: untruncated 81.9-87.6, whitened 67.8-80.8, plain SVD 51.9-65.8; whitened above plain SVD in 5/5
+PZ 5-9 (5 PZ) range: untruncated 75.1-86.5, whitened 62.8-84.2, plain SVD 53.1-79.4; whitened above plain SVD in 5/5
+PZ 0-8 (9 PZ) range: untruncated 75.1-87.6, whitened 62.8-84.2, plain SVD 51.9-79.4; whitened above plain SVD in 9/9
+PZ 0-9 (10 PZ) range: untruncated 75.1-87.6, whitened 62.8-84.2, plain SVD 51.9-79.4; whitened above plain SVD in 10/10

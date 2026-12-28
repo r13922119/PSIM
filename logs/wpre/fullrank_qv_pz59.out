@@ -1,0 +1,6 @@
+n1500_s5_ep2: full rank out of 48 — rank_old 48, rank_eps64 48, rank_eps32 15; min sigma_min = 8.506e-06; min sigma_min/sigma_max = 2.619e-06
+n1500_s6_ep2: full rank out of 48 — rank_old 48, rank_eps64 48, rank_eps32 9; min sigma_min = 4.359e-06; min sigma_min/sigma_max = 9.538e-07
+n1500_s7_ep2: full rank out of 48 — rank_old 48, rank_eps64 48, rank_eps32 11; min sigma_min = 9.477e-06; min sigma_min/sigma_max = 1.571e-06
+n1500_s8_ep2: full rank out of 48 — rank_old 48, rank_eps64 48, rank_eps32 11; min sigma_min = 9.950e-06; min sigma_min/sigma_max = 2.900e-06
+n1500_s9_ep2: full rank out of 48 — rank_old 48, rank_eps64 48, rank_eps32 11; min sigma_min = 1.319e-05; min sigma_min/sigma_max = 1.780e-06
+all 240: full rank — rank_old 240, rank_eps64 240, rank_eps32 57; min sigma_min = 4.359e-06; min sigma_min/sigma_max = 9.538e-07; wrote logs/wpre/fullrank_qv_pz59.tsv
