@@ -1,0 +1,14 @@
+q1228 check n1500_s5_ep2 orig p0.1 ft0 cl lr2e-4|21a3a5ae
+q1228 n1500_s0_ep2 ft0 cl0.2 trofficial10 k32 lr2e-4|21a3a5ae
+q1228 n1500_s0_ep2 ft1 cl0.2 trofficial10 k32 lr2e-4|21a3a5ae
+q1228 n1500_s0_ep2 ft2 cl0.2 trofficial10 k32 lr2e-4|21a3a5ae
+q1228 n1500_s1_ep2 ft0 cl0.2 trofficial10 k32 lr2e-4|21a3a5ae
+q1228 n1500_s1_ep2 ft1 cl0.2 trofficial10 k32 lr2e-4|21a3a5ae
+q1228 n1500_s1_ep2 ft2 cl0.2 trofficial10 k32 lr2e-4|21a3a5ae
+q1228 n1500_s2_ep2 ft0 cl0.2 trofficial10 k32 lr2e-4|21a3a5ae
+q1228 n1500_s2_ep2 ft1 cl0.2 trofficial10 k32 lr2e-4|21a3a5ae
+q1228 n1500_s2_ep2 ft2 cl0.2 trofficial10 k32 lr2e-4|21a3a5ae
+q1228 n1500_s3_ep2 ft0 cl0.2 trofficial10 k32 lr2e-4|21a3a5ae
+q1228 n1500_s3_ep2 ft1 cl0.2 trofficial10 k32 lr2e-4|21a3a5ae
+q1228 n1500_s3_ep2 ft2 cl0.2 trofficial10 k32 lr2e-4|21a3a5ae
+q1228 n1500_s4_ep2 ft0 cl0.2 trofficial10 k32 lr2e-4|21a3a5ae
