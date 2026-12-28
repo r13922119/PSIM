@@ -46,6 +46,9 @@ def parse_args():
                         help="which q/v modules the Tr penalty covers: all 48, or top3 = the 6 modules of the last 3 layers (the same ones Pt rescales). "
                              "The penalty is the MEAN over the covered modules, so top3 at the same lambda weighs each module 8x more than all.")
     parser.add_argument("--weight_decay", type=float, default=0.01) # per paper Appendix A.1, fixed to 0.01 for all experiments                
+    parser.add_argument("--lora_dropout", type=float, default=None,
+                        help="dropout inside the LoRA branch (peft LoraConfig.lora_dropout, on the input of A). Default None = unchanged: 0.1 for LoRA "
+                             "(paper Appendix A.1), 0.0 for DoRA. Any other value adds the name tag ld<value> (2026-12-28); the default keeps every old name")
 
     # ===== other tunable setup for experiments =====
     parser.add_argument("--seed", type=int, default=0)
@@ -191,6 +194,10 @@ else:
     r = r_default_for_lora      # TUNABLE for paper Appendix A.3 (for lora only?), which sweeps over r
     lora_alpha = 16             # TUNABLE for paper Appendix A.3 (for lora only?), which sweeps over lora_alpha
     lora_dropout = 0.1          # per paper Appendix A.1, fixed to 0.1 for all lora experiments
+lora_dropout_default = lora_dropout
+if args.lora_dropout is not None:   # 2026-12-28: --lora_dropout; None keeps the value above (and the old names)
+    lora_dropout = args.lora_dropout
+print(f"[LoRA] lora_dropout = {lora_dropout:g}" + ("" if lora_dropout == lora_dropout_default else f" (default {lora_dropout_default:g}; name tag ld{lora_dropout:g})"))
 # Define the adaptation variant (e.g., DoRA)
 peft_config = LoraConfig(
     task_type=TaskType.SEQ_CLS,
@@ -229,6 +236,8 @@ if args.use_orthogonal_penalty:
 if args.tr_proj:
     mechanism_tags.append('trproj_k' + ('auto' if args.svd_k_auto else f'{args.svd_k}')
                           + ('_top3' if args.tr_layers == 'top3' else ''))   # 例如 trproj_kauto：Eq. 9 精確投影，沒有 lambda
+if lora_dropout != lora_dropout_default:
+    mechanism_tags.append(f'ld{lora_dropout:g}')        # 例如 ld0.2、ld0：LoRA 分支內建 dropout 不是預設值（2026-12-28）；預設值不加，舊名字不變
 if args.use_spectral_rescaling:
     mechanism_tags.append('pt')
 

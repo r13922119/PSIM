@@ -2,6 +2,9 @@
 
 Run from the PSIM folder on CPU (no GPU needed, nothing is written except the output TSV):
     python exp_fixed_r08/check_fullrank_qv.py            # -> logs/wpre/fullrank_qv.tsv + one summary line per PZ
+    # 2026-12-28: --choice / --out (defaults = the two paths above, unchanged), e.g. PZ 5-9 into a new file:
+    python exp_fixed_r08/check_fullrank_qv.py --choice logs/wpre/choice_fixed_r0.8_new.tsv --out logs/wpre/fullrank_qv_pz59.tsv
+    An existing --out is not overwritten unless --overwrite is given.
 
 Three rank thresholds, side by side (a singular value at or below the threshold counts as 0):
   rank_old    singular values computed in float32, count S > 1e-6 (same as check_svd_multiple_layers.py)
@@ -10,11 +13,17 @@ Three rank thresholds, side by side (a singular value at or below the threshold 
   rank_eps32  same formula with float32 eps (strictest: also treats float32 storage rounding as noise)
 sigma_min and sigma_min/sigma_max are written as raw values, so any other threshold can be checked from the TSV.
 """
-import csv, re, sys
+import argparse, csv, os, re, sys
 import torch
 
-CHOICE = "logs/wpre/choice_fixed_r0.8.tsv"
-OUT = "logs/wpre/fullrank_qv.tsv"
+_ap = argparse.ArgumentParser()
+_ap.add_argument("--choice", default="logs/wpre/choice_fixed_r0.8.tsv")
+_ap.add_argument("--out", default="logs/wpre/fullrank_qv.tsv")
+_ap.add_argument("--overwrite", action="store_true")
+_a = _ap.parse_args()
+CHOICE, OUT = _a.choice, _a.out
+if os.path.exists(OUT) and not _a.overwrite:
+    sys.exit(f"{OUT} exists; not overwritten (give --overwrite to replace it)")
 PAT = re.compile(r"layer\.(\d+)\.attention\.self\.(query|value)\.weight$")
 COLS = ("rank_old", "rank_eps64", "rank_eps32")
 EPS32, EPS64 = torch.finfo(torch.float32).eps, torch.finfo(torch.float64).eps
