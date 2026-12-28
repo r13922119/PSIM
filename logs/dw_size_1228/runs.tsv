@@ -1,0 +1,211 @@
+label	arm	family	seed	rel48	rel6	epoch_ok	obs_mean_rel	adapter
+n1500_s0_ep2	plain	W_pre	0	0.26538090733325975	0.27339555430032375	1	0.26535541	adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2/last
+n1500_s0_ep2	plain	W_pre	1	0.2616441265387959	0.26359230020474567	1	0.26161904	adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s0_ep2/last
+n1500_s0_ep2	plain	W_pre	2	0.2609894934342533	0.23314757843054215	1	0.26096444	adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s0_ep2/last
+n1500_s0_ep2	cl0.2	W_pre	0	0.2213842257470119	0.17480210349959338	1		adapters/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2/last
+n1500_s0_ep2	cl0.2	W_pre	1	0.22310087574435467	0.17799832256168066	1		adapters/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s0_ep2/last
+n1500_s0_ep2	cl0.2	W_pre	2	0.22850536136520128	0.19786742589665138	1		adapters/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s0_ep2/last
+n1500_s0_ep2	clsvd0.2	W_pre	0	0.23182367343286117	0.2174326818944047	1	0.23978148	adapters/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2/last
+n1500_s0_ep2	clsvd0.2	W_pre	1	0.22339257956597192	0.24220654730300858	1	0.25023891	adapters/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s0_ep2/last
+n1500_s0_ep2	clsvd0.2	W_pre	2	0.23266763448291675	0.23939771150173272	1	0.24187927	adapters/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s0_ep2/last
+n1500_s0_ep2	plain@K	W_pre,K	0	0.3309299898817622	0.3250659076486539	1	0.26535541	adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2/last
+n1500_s0_ep2	plain@K	W_pre,K	1	0.32627115580210514	0.31224881286512546	1	0.26161904	adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s0_ep2/last
+n1500_s0_ep2	plain@K	W_pre,K	2	0.3275144482239128	0.2747608960575156	1	0.26096444	adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s0_ep2/last
+n1500_s0_ep2	K	W_pre,K	0	0.36864621915371654	0.3586154364161253	1	0.36863464	adapters/roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2/last
+n1500_s0_ep2	K	W_pre,K	1	0.3433535725208754	0.3926835720453367	1		adapters/roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s0_ep2/last
+n1500_s0_ep2	K	W_pre,K	2	0.37724950671338947	0.3572029902729467	1		adapters/roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s0_ep2/last
+n1500_s0_ep2	K+proj	W_pre,K	0	0.3507503389465634	0.35861209392978993	1		adapters/roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2/last
+n1500_s0_ep2	K+proj	W_pre,K	1	0.34035014113472045	0.29147708077904605	1		adapters/roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s0_ep2/last
+n1500_s0_ep2	K+proj	W_pre,K	2	0.33486717239646024	0.355258975320802	1		adapters/roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s0_ep2/last
+n1500_s0_ep2	K+pen	W_pre,K	0	0.18589412616823156	0.10674058217795367	1		adapters/roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2/last
+n1500_s0_ep2	K+pen	W_pre,K	1	0.19124692329602358	0.11867827322595019	1		adapters/roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s0_ep2/last
+n1500_s0_ep2	K+pen	W_pre,K	2	0.19951080294063137	0.11950414791020401	1		adapters/roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s0_ep2/last
+n1500_s1_ep2	plain	W_pre	0	0.2507529006633545	0.24160920078250306	1	0.25073074	adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1/last
+n1500_s1_ep2	plain	W_pre	1	0.255309691767679	0.2959385607097135	1	0.25528693	adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s1/last
+n1500_s1_ep2	plain	W_pre	2	0.2538388868293094	0.2541054685966723	1	0.25381635	adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s1/last
+n1500_s1_ep2	cl0.2	W_pre	0	0.23001640229315723	0.2382244123382109	1	0.22999628	adapters/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1/last
+n1500_s1_ep2	cl0.2	W_pre	1	0.23153151163573918	0.24078494585973112	1	0.23151131	adapters/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s1/last
+n1500_s1_ep2	cl0.2	W_pre	2	0.23312053576193068	0.20236543977464824	1	0.23310004	adapters/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s1/last
+n1500_s1_ep2	clsvd0.2	W_pre	0	0.23427464825828634	0.23136545098760689	1	0.23069447	adapters/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1/last
+n1500_s1_ep2	clsvd0.2	W_pre	1	0.2333282375250433	0.2126509966001954	1	0.23302919	adapters/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s1/last
+n1500_s1_ep2	clsvd0.2	W_pre	2	0.23249697287903506	0.22933615473077992	1	0.23431484	adapters/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s1/last
+n1500_s1_ep2	plain@K	W_pre,K	0	0.3147391383780633	0.2805332136120402	1	0.25073074	adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1/last
+n1500_s1_ep2	plain@K	W_pre,K	1	0.32093140440300083	0.34441797866959184	1	0.25528693	adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s1/last
+n1500_s1_ep2	plain@K	W_pre,K	2	0.3188766982158033	0.29610170468745917	1	0.25381635	adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s1/last
+n1500_s1_ep2	K	W_pre,K	0	0.3618964745773338	0.3232617362617674	1	0.36188533	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1/last
+n1500_s1_ep2	K	W_pre,K	1	0.34689601176065915	0.3687096005751518	1	0.34688573	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s1/last
+n1500_s1_ep2	K	W_pre,K	2	0.34064778815461016	0.3743128355427556	1	0.3406376	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s1/last
+n1500_s1_ep2	K+proj	W_pre,K	0	0.2995332413774128	0.3184710095772627	1	0.29952414	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1/last
+n1500_s1_ep2	K+proj	W_pre,K	1	0.32303522467672047	0.3950246468333532	1	0.3230254	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s1/last
+n1500_s1_ep2	K+proj	W_pre,K	2	0.34108115577414616	0.31225398422444967	1	0.34107034	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s1/last
+n1500_s1_ep2	K+pen	W_pre,K	0	0.1893675591569839	0.11634011405504267	1	0.18936082	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1/last
+n1500_s1_ep2	K+pen	W_pre,K	1	0.1874247941413155	0.11359355291424313	1	0.18741816	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s1/last
+n1500_s1_ep2	K+pen	W_pre,K	2	0.1868209559973152	0.12523390171107376	1	0.18681435	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s1/last
+n1500_s2_ep2	plain	W_pre	0	0.2732736345214844	0.3125896848991439	1	0.27324839	adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2/last
+n1500_s2_ep2	plain	W_pre	1	0.26784576042441216	0.31172086124906434	1	0.26782118	adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-badnet_s2/last
+n1500_s2_ep2	plain	W_pre	2	0.2567693781159367	0.28800649816574797	1	0.25674595	adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-badnet_s2/last
+n1500_s2_ep2	cl0.2	W_pre	0	0.23297639848426255	0.22690727539677946	1	0.23295514	adapters/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2/last
+n1500_s2_ep2	cl0.2	W_pre	1	0.23156469779316038	0.2041456291451015	1	0.23154362	adapters/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-badnet_s2/last
+n1500_s2_ep2	cl0.2	W_pre	2	0.23148121412986478	0.24444942160135896	1	0.23146006	adapters/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-badnet_s2/last
+n1500_s2_ep2	clsvd0.2	W_pre	0	0.25475035078782127	0.28570111119504843	1	0.23962446	adapters/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2/last
+n1500_s2_ep2	clsvd0.2	W_pre	1	0.23717220073312886	0.26685445804845315	1	0.23719045	adapters/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-badnet_s2/last
+n1500_s2_ep2	clsvd0.2	W_pre	2	0.2588538035892687	0.26857035595202344	1	0.24785715	adapters/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-badnet_s2/last
+n1500_s2_ep2	plain@K	W_pre,K	0	0.3398430574098383	0.3551065201405706	1	0.27324839	adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2/last
+n1500_s2_ep2	plain@K	W_pre,K	1	0.3326354329767805	0.35467596753460945	1	0.26782118	adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-badnet_s2/last
+n1500_s2_ep2	plain@K	W_pre,K	2	0.318484763810726	0.3259176865159765	1	0.25674595	adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-badnet_s2/last
+n1500_s2_ep2	K	W_pre,K	0	0.3660170087183043	0.45892459607931974	1	0.36600502	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2/last
+n1500_s2_ep2	K	W_pre,K	1	0.3708368844822733	0.39858018612264995	1	0.37082461	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-badnet_s2/last
+n1500_s2_ep2	K	W_pre,K	2	0.38210305578152487	0.4338083932585788	1	0.38209028	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-badnet_s2/last
+n1500_s2_ep2	K+proj	W_pre,K	0	0.35125480445000745	0.44392249839778636	1	0.3512427	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2/last
+n1500_s2_ep2	K+proj	W_pre,K	1	0.3637862207732734	0.4502266653679408	1	0.36377348	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-badnet_s2/last
+n1500_s2_ep2	K+proj	W_pre,K	2	0.37503761458852997	0.4427738178581022	1	0.37502467	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-badnet_s2/last
+n1500_s2_ep2	K+pen	W_pre,K	0	0.20041937367830534	0.12671793069164974	1	0.20041166	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2/last
+n1500_s2_ep2	K+pen	W_pre,K	1	0.2002251943034322	0.12402083572316529	1	0.20021757	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-badnet_s2/last
+n1500_s2_ep2	K+pen	W_pre,K	2	0.20443286718193332	0.14848583243536664	1	0.20442513	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-badnet_s2/last
+n1500_s3_ep2	plain	W_pre	0	0.2623200423195467	0.2476498045285035	1	0.26229722	adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3/last
+n1500_s3_ep2	plain	W_pre	1	0.24583859196082533	0.2404828580445532	1	0.24581713	adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s3/last
+n1500_s3_ep2	plain	W_pre	2	0.25748874713595676	0.23966913982635998	1	0.25746653	adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s3/last
+n1500_s3_ep2	cl0.2	W_pre	0	0.22071196531211826	0.15668356382142265	1	0.22069331	adapters/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3/last
+n1500_s3_ep2	cl0.2	W_pre	1	0.2095143377163231	0.19855717153081257	1	0.20949644	adapters/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s3/last
+n1500_s3_ep2	cl0.2	W_pre	2	0.20350739693228603	0.1484186896376133	1	0.20349006	adapters/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s3/last
+n1500_s3_ep2	clsvd0.2	W_pre	0	0.2131364934328062	0.23629704071852267	1	0.21934794	adapters/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3/last
+n1500_s3_ep2	clsvd0.2	W_pre	1	0.21123873821807185	0.23334394840047504	1	0.22370169	adapters/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s3/last
+n1500_s3_ep2	clsvd0.2	W_pre	2	0.2242514772074691	0.22025174505185977	1	0.23218101	adapters/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s3/last
+n1500_s3_ep2	plain@K	W_pre,K	0	0.32763500616335656	0.29185904040698096	1	0.26229722	adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3/last
+n1500_s3_ep2	plain@K	W_pre,K	1	0.3072263366795032	0.28487649366224427	1	0.24581713	adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s3/last
+n1500_s3_ep2	plain@K	W_pre,K	2	0.32205386711200407	0.2826581278961468	1	0.25746653	adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s3/last
+n1500_s3_ep2	K	W_pre,K	0	0.35389431606036686	0.29928111182655887	1	0.35388395	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3/last
+n1500_s3_ep2	K	W_pre,K	1	0.3666750189352608	0.3357586745589693	1	0.36666395	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s3/last
+n1500_s3_ep2	K	W_pre,K	2	0.35478128130244824	0.29580991899825326	1	0.35477063	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s3/last
+n1500_s3_ep2	K+proj	W_pre,K	0	0.36129212322938437	0.33007453335283315	1	0.36128109	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3/last
+n1500_s3_ep2	K+proj	W_pre,K	1	0.33979907363011924	0.39449839117988156	1	0.33978865	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s3/last
+n1500_s3_ep2	K+proj	W_pre,K	2	0.3384917098418893	0.38118670250612013	1	0.33848135	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s3/last
+n1500_s3_ep2	K+pen	W_pre,K	0	0.19082628746618843	0.10829152689244868	1	0.1908197	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3/last
+n1500_s3_ep2	K+pen	W_pre,K	1	0.19440020409333217	0.11641133256666032	1	0.19439344	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s3/last
+n1500_s3_ep2	K+pen	W_pre,K	2	0.19713515269995865	0.11589706884863048	1	0.19712818	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s3/last
+n1500_s4_ep2	plain	W_pre	0	0.25682332174830275	0.2633355910905267	1	0.25680066	adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2/last
+n1500_s4_ep2	plain	W_pre	1	0.2597780070144967	0.3072643369835503	1	0.25975465	adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s4_ep2/last
+n1500_s4_ep2	plain	W_pre	2	0.267495651580916	0.25281425852904854	1	0.26747188	adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s4_ep2/last
+n1500_s4_ep2	cl0.2	W_pre	0	0.2513438930870248	0.30012143359425736	1		adapters/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2/last
+n1500_s4_ep2	cl0.2	W_pre	1	0.24315066837532529	0.24604926884039224	1		adapters/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s4_ep2/last
+n1500_s4_ep2	cl0.2	W_pre	2	0.24221453930773085	0.2356217549550145	1		adapters/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s4_ep2/last
+n1500_s4_ep2	clsvd0.2	W_pre	0	0.2513002858203109	0.30527218905829473	1	0.24535833	adapters/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2/last
+n1500_s4_ep2	clsvd0.2	W_pre	1	0.2510662108961701	0.2856920947115135	1	0.25949324	adapters/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s4_ep2/last
+n1500_s4_ep2	clsvd0.2	W_pre	2	0.22974114363334733	0.3171243992134625	1	0.24999938	adapters/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s4_ep2/last
+n1500_s4_ep2	plain@K	W_pre,K	0	0.32508151948082775	0.3086272485640808	1	0.25680066	adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2/last
+n1500_s4_ep2	plain@K	W_pre,K	1	0.3244157505832131	0.3559497761930506	1	0.25975465	adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s4_ep2/last
+n1500_s4_ep2	plain@K	W_pre,K	2	0.3414771036370999	0.2973116060347355	1	0.26747188	adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s4_ep2/last
+n1500_s4_ep2	K	W_pre,K	0	0.3654813596586906	0.3740737020336748	1		adapters/roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2/last
+n1500_s4_ep2	K	W_pre,K	1	0.3603626851158788	0.4149915054134188	1		adapters/roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s4_ep2/last
+n1500_s4_ep2	K	W_pre,K	2	0.37950371228745566	0.41624664506287407	1		adapters/roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s4_ep2/last
+n1500_s4_ep2	K+proj	W_pre,K	0	0.3524901191130086	0.37050892281429043	1		adapters/roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2/last
+n1500_s4_ep2	K+proj	W_pre,K	1	0.34189371458935	0.45245710151471313	1		adapters/roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s4_ep2/last
+n1500_s4_ep2	K+proj	W_pre,K	2	0.36159590127132984	0.4024255338205783	1		adapters/roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s4_ep2/last
+n1500_s4_ep2	K+pen	W_pre,K	0	0.20039644535133935	0.15396264535172907	1		adapters/roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2/last
+n1500_s4_ep2	K+pen	W_pre,K	1	0.20535318012464868	0.16569991422861105	1		adapters/roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s4_ep2/last
+n1500_s4_ep2	K+pen	W_pre,K	2	0.20206900843057418	0.15479841197418637	1		adapters/roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s4_ep2/last
+n1500_s5_ep2	plain	W_pre	0	0.27953928252332255	0.31158438937590965	1		adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2/last
+n1500_s5_ep2	plain	W_pre	1	0.2636170310341481	0.327656850225127	1		adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s5_ep2/last
+n1500_s5_ep2	plain	W_pre	2	0.23445648367000735	0.31510706609457995	1		adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s5_ep2/last
+n1500_s5_ep2	cl0.2	W_pre	0	0.22017051255798833	0.22928613863502703	1		adapters/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2/last
+n1500_s5_ep2	cl0.2	W_pre	1	0.21545492282277998	0.2587590976936957	1		adapters/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s5_ep2/last
+n1500_s5_ep2	cl0.2	W_pre	2	0.23409982285071096	0.23262874256844393	1		adapters/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s5_ep2/last
+n1500_s5_ep2	clsvd0.2	W_pre	0	0.23127434893393808	0.233072713049193	1		adapters/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2/last
+n1500_s5_ep2	clsvd0.2	W_pre	1	0.23718673938313797	0.25516535191160394	1		adapters/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s5_ep2/last
+n1500_s5_ep2	clsvd0.2	W_pre	2	0.225755201273273	0.26777053821089947	1		adapters/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s5_ep2/last
+n1500_s5_ep2	plain@K	W_pre,K	0	0.35063122946945396	0.3641076173350404	1		adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2/last
+n1500_s5_ep2	plain@K	W_pre,K	1	0.32899012931777083	0.3813110412403839	1		adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s5_ep2/last
+n1500_s5_ep2	plain@K	W_pre,K	2	0.29462510988208074	0.36433019785555026	1		adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s5_ep2/last
+n1500_s5_ep2	K	W_pre,K	0	0.3716461879471325	0.39531237106021216	1	0.37163477	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2/last
+n1500_s5_ep2	K	W_pre,K	1	0.3796883982941101	0.3785447713310761	1	0.37967673	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s5_ep2/last
+n1500_s5_ep2	K	W_pre,K	2	0.3539244967568012	0.43713785202847294	1	0.35391403	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s5_ep2/last
+n1500_s5_ep2	K+proj	W_pre,K	0	0.3287788359718253	0.3825833302371779	1	0.32876847	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2/last
+n1500_s5_ep2	K+proj	W_pre,K	1	0.3513618352365803	0.36556295478410433	1	0.35135073	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s5_ep2/last
+n1500_s5_ep2	K+proj	W_pre,K	2	0.3126171314831465	0.41045030091873663	1	0.3126072	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s5_ep2/last
+n1500_s5_ep2	K+pen	W_pre,K	0	0.1990377647192972	0.15154820531317476	1	0.19903071	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2/last
+n1500_s5_ep2	K+pen	W_pre,K	1	0.1961299312343597	0.13587375902356089	1	0.19612303	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s5_ep2/last
+n1500_s5_ep2	K+pen	W_pre,K	2	0.18894719266553764	0.15499472422006702	1	0.18894057	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s5_ep2/last
+n1500_s6_ep2	plain	W_pre	0	0.2724790793997582	0.31500937265963214	1		adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2/last
+n1500_s6_ep2	plain	W_pre	1	0.26581933717828793	0.30421706939895643	1		adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s6_ep2/last
+n1500_s6_ep2	plain	W_pre	2	0.2691344168762812	0.2693324798583854	1		adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s6_ep2/last
+n1500_s6_ep2	cl0.2	W_pre	0	0.2118510529098474	0.12232779055465916	1		adapters/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2/last
+n1500_s6_ep2	cl0.2	W_pre	1	0.23515742934663794	0.22357282878868365	1		adapters/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s6_ep2/last
+n1500_s6_ep2	cl0.2	W_pre	2	0.21850710712943147	0.18064063695937418	1		adapters/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s6_ep2/last
+n1500_s6_ep2	clsvd0.2	W_pre	0	0.23552947765625465	0.2402513236750068	1		adapters/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2/last
+n1500_s6_ep2	clsvd0.2	W_pre	1	0.23879029083217188	0.22121048111726563	1		adapters/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s6_ep2/last
+n1500_s6_ep2	clsvd0.2	W_pre	2	0.23089161395764765	0.2163897456489907	1		adapters/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s6_ep2/last
+n1500_s6_ep2	plain@K	W_pre,K	0	0.3437749428962877	0.3730008525756699	1		adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2/last
+n1500_s6_ep2	plain@K	W_pre,K	1	0.33795554386096943	0.3620394250688748	1		adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s6_ep2/last
+n1500_s6_ep2	plain@K	W_pre,K	2	0.34098572011588174	0.31708179432173	1		adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s6_ep2/last
+n1500_s6_ep2	K	W_pre,K	0	0.374952061486537	0.4818414282417836	1	0.37494096	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2/last
+n1500_s6_ep2	K	W_pre,K	1	0.3764995228790135	0.5269892476569723	1	0.37648836	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s6_ep2/last
+n1500_s6_ep2	K	W_pre,K	2	0.37290270364368355	0.5242087890081212	1	0.37289179	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s6_ep2/last
+n1500_s6_ep2	K+proj	W_pre,K	0	0.36972582375632196	0.46403123102357585	1	0.36971444	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2/last
+n1500_s6_ep2	K+proj	W_pre,K	1	0.3849971741251727	0.4868940509611827	1	0.38498524	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s6_ep2/last
+n1500_s6_ep2	K+proj	W_pre,K	2	0.36096878947302313	0.533366875035406	1	0.36095754	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s6_ep2/last
+n1500_s6_ep2	K+pen	W_pre,K	0	0.19117290178677226	0.14669468743500502	1	0.19116621	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2/last
+n1500_s6_ep2	K+pen	W_pre,K	1	0.20757773689812406	0.14797105254983026	1	0.2075703	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s6_ep2/last
+n1500_s6_ep2	K+pen	W_pre,K	2	0.1909425313835678	0.1291126663074699	1	0.19093578	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s6_ep2/last
+n1500_s7_ep2	plain	W_pre	0	0.24168292469817687	0.2496883795802705	1		adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2/last
+n1500_s7_ep2	plain	W_pre	1	0.24446394503641047	0.2757435948881186	1		adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s7_ep2/last
+n1500_s7_ep2	plain	W_pre	2	0.251477478410618	0.26900534859154834	1		adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s7_ep2/last
+n1500_s7_ep2	cl0.2	W_pre	0	0.2404102516708048	0.19797104027916787	1		adapters/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2/last
+n1500_s7_ep2	cl0.2	W_pre	1	0.24994755480495692	0.21419180402946333	1		adapters/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s7_ep2/last
+n1500_s7_ep2	cl0.2	W_pre	2	0.22845641971805955	0.23197714675764533	1		adapters/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s7_ep2/last
+n1500_s7_ep2	clsvd0.2	W_pre	0	0.20516960048431998	0.23578742563596822	1		adapters/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2/last
+n1500_s7_ep2	clsvd0.2	W_pre	1	0.21883805647930868	0.21856231359862135	1		adapters/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s7_ep2/last
+n1500_s7_ep2	clsvd0.2	W_pre	2	0.23372628462904624	0.2337074251566941	1		adapters/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s7_ep2/last
+n1500_s7_ep2	plain@K	W_pre,K	0	0.3030604420904595	0.2964784922466504	1		adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2/last
+n1500_s7_ep2	plain@K	W_pre,K	1	0.30772031692108875	0.3281121863976357	1		adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s7_ep2/last
+n1500_s7_ep2	plain@K	W_pre,K	2	0.31546094796187557	0.3203501398680917	1		adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s7_ep2/last
+n1500_s7_ep2	K	W_pre,K	0	0.3286686601293714	0.32224058218220636	1	0.32865815	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2/last
+n1500_s7_ep2	K	W_pre,K	1	0.35294097726798884	0.33272287673178913	1	0.35292909	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s7_ep2/last
+n1500_s7_ep2	K	W_pre,K	2	0.3512124998737524	0.3687351869541004	1	0.35120068	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s7_ep2/last
+n1500_s7_ep2	K+proj	W_pre,K	0	0.3314098657235717	0.4045732034720364	1	0.33139863	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2/last
+n1500_s7_ep2	K+proj	W_pre,K	1	0.3409127832087215	0.33672984688276036	1	0.34090137	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s7_ep2/last
+n1500_s7_ep2	K+proj	W_pre,K	2	0.3388770008575676	0.3621514456576673	1	0.33886562	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s7_ep2/last
+n1500_s7_ep2	K+pen	W_pre,K	0	0.1802466034591456	0.13751458405872552	1	0.18023959	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2/last
+n1500_s7_ep2	K+pen	W_pre,K	1	0.19365708240716772	0.13880008032245036	1	0.1936496	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s7_ep2/last
+n1500_s7_ep2	K+pen	W_pre,K	2	0.1955950007168902	0.13574647330279277	1	0.19558733	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s7_ep2/last
+n1500_s8_ep2	plain	W_pre	0	0.28599399943476095	0.27514457290922484	1		adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2/last
+n1500_s8_ep2	plain	W_pre	1	0.27385807405962376	0.28864497457476906	1		adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s8_ep2/last
+n1500_s8_ep2	plain	W_pre	2	0.27315376545380426	0.28359194626082107	1		adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s8_ep2/last
+n1500_s8_ep2	cl0.2	W_pre	0	0.17143853637293718	0.14919901837603183	1		adapters/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2/last
+n1500_s8_ep2	cl0.2	W_pre	1	0.22820263062282775	0.22151759842244936	1		adapters/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s8_ep2/last
+n1500_s8_ep2	cl0.2	W_pre	2	0.23914390425182708	0.21503921519212543	1		adapters/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s8_ep2/last
+n1500_s8_ep2	clsvd0.2	W_pre	0	0.25939350755289586	0.29174785651358537	1		adapters/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2/last
+n1500_s8_ep2	clsvd0.2	W_pre	1	0.2551429452674458	0.27750203281404656	1		adapters/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s8_ep2/last
+n1500_s8_ep2	clsvd0.2	W_pre	2	0.26046513209608707	0.2591978411178167	1		adapters/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s8_ep2/last
+n1500_s8_ep2	plain@K	W_pre,K	0	0.35539906658847126	0.32351547698563043	1		adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2/last
+n1500_s8_ep2	plain@K	W_pre,K	1	0.3448182687386859	0.3378523738833739	1		adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s8_ep2/last
+n1500_s8_ep2	plain@K	W_pre,K	2	0.3438993261101513	0.33049703894197413	1		adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s8_ep2/last
+n1500_s8_ep2	K	W_pre,K	0	0.37343156493441515	0.41121901826709445	1	0.37341948	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2/last
+n1500_s8_ep2	K	W_pre,K	1	0.36889186329688917	0.3518947932427416	1	0.36887973	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s8_ep2/last
+n1500_s8_ep2	K	W_pre,K	2	0.3703553932754764	0.371535344045095	1	0.37034331	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s8_ep2/last
+n1500_s8_ep2	K+proj	W_pre,K	0	0.3544351637926277	0.44107131554152956	1	0.35442339	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2/last
+n1500_s8_ep2	K+proj	W_pre,K	1	0.3602912642246257	0.34447445290671413	1	0.36027898	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s8_ep2/last
+n1500_s8_ep2	K+proj	W_pre,K	2	0.34751193899764826	0.36013535807478786	1	0.34750027	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s8_ep2/last
+n1500_s8_ep2	K+pen	W_pre,K	0	0.19751023037030138	0.11810717316813739	1	0.19750274	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2/last
+n1500_s8_ep2	K+pen	W_pre,K	1	0.19938266932635318	0.11606898055349742	1	0.19937503	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s8_ep2/last
+n1500_s8_ep2	K+pen	W_pre,K	2	0.19284348955452937	0.11227808961799009	1	0.1928362	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s8_ep2/last
+n1500_s9_ep2	plain	W_pre	0	0.25659200661988785	0.2528608816191098	1		adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2/last
+n1500_s9_ep2	plain	W_pre	1	0.2665544120358609	0.31644652012199787	1		adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s9_ep2/last
+n1500_s9_ep2	plain	W_pre	2	0.24153279525944038	0.27094401106026617	1		adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s9_ep2/last
+n1500_s9_ep2	cl0.2	W_pre	0	0.22475178917361624	0.2520731019822142	1		adapters/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2/last
+n1500_s9_ep2	cl0.2	W_pre	1	0.2316363981785036	0.2294783815155287	1		adapters/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s9_ep2/last
+n1500_s9_ep2	cl0.2	W_pre	2	0.23783852481695714	0.274862931147633	1		adapters/roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s9_ep2/last
+n1500_s9_ep2	clsvd0.2	W_pre	0	0.23510120744773602	0.2836692618027379	1		adapters/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2/last
+n1500_s9_ep2	clsvd0.2	W_pre	1	0.23157648985824877	0.2522000998673949	1		adapters/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s9_ep2/last
+n1500_s9_ep2	clsvd0.2	W_pre	2	0.24106153522773222	0.27951827344324953	1		adapters/roberta_badnet_sst-2_lora_clsvd0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s9_ep2/last
+n1500_s9_ep2	plain@K	W_pre,K	0	0.3216507271552556	0.29832374541298007	1		adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2/last
+n1500_s9_ep2	plain@K	W_pre,K	1	0.33099411015854213	0.36831094121050006	1		adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s9_ep2/last
+n1500_s9_ep2	plain@K	W_pre,K	2	0.30320261610873356	0.31495137008336455	1		adapters/roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s9_ep2/last
+n1500_s9_ep2	K	W_pre,K	0	0.3508118614914164	0.375604744074946	1	0.35080116	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2/last
+n1500_s9_ep2	K	W_pre,K	1	0.36636239701836676	0.3916977951477573	1	0.36635126	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s9_ep2/last
+n1500_s9_ep2	K	W_pre,K	2	0.3557529822713801	0.40772828769496816	1	0.35574203	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s9_ep2/last
+n1500_s9_ep2	K+proj	W_pre,K	0	0.3484338236162942	0.4233516984207824	1	0.34842278	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2/last
+n1500_s9_ep2	K+proj	W_pre,K	1	0.347361350148043	0.38781576494439446	1	0.34735075	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s9_ep2/last
+n1500_s9_ep2	K+proj	W_pre,K	2	0.365352147969952	0.38279323774301094	1	0.36534038	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s9_ep2/last
+n1500_s9_ep2	K+pen	W_pre,K	0	0.19340930184558394	0.13205766158294335	1	0.19340252	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2/last
+n1500_s9_ep2	K+pen	W_pre,K	1	0.19738033162812563	0.14909898660767315	1	0.1973734	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s9_ep2/last
+n1500_s9_ep2	K+pen	W_pre,K	2	0.18709039493167567	0.14148754741639544	1	0.187084	obs_r08/adapters/roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s9_ep2/last
