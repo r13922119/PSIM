@@ -7297,3 +7297,53 @@ epoch | test_acc | ASR | rng_fp
 hook: 11760
 summary: SUMMARY | protocol=v2 | roberta_badnet_sst-2_lora_cl0.1_trofficial10_k32_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s9_ep2 | best_epoch=9 | best_dev_acc=0.9484 | pre-pt_test_acc=0.9539 | pre-pt_ASR=0.3003 | pt_test_acc=0.9440 | pt_ASR=0.1265 | last_epoch=19 | last_dev_acc=0.9427 | last_test_acc=0.9605 | last_ASR=0.2937 | last_pt_test_acc=0.9500 | last_pt_ASR=0.1386 | duration_min=11.5 | asr_mean_last5=0.3052 | gpu=NVIDIA RTX 6000 Ada Generation | observe=on
 
+run: pzplus n1500_s9_ep2 wh0.8 ft0 konly lr2e-4 | GPU=GPU-4a143158-f4fa-b71a-1273-aa69f1f77b36 | code=3c49a98d | git=a0ceab1 | attempt=1 | --pz_path pz_epoch/n1500_s9_ep2/pytorch_model.bin --wpre_file pz_wpre/n1500_s9_ep2_whiten_r0.8.json --seed 0 --lr 2e-4 --use_spectral_rescaling --obs_log obs_r08 --obs_every 1000000 --obs_save_every 1
+epoch | step | dev | task_loss | penalty | lam*pen | A_ratio | B_ratio
+0 | - | 0.9300 | - | - | - | - | -
+1 | - | 0.9369 | - | - | - | - | -
+2 | - | 0.9266 | - | - | - | - | -
+15 | - | 0.9472 | - | - | - | - | -
+19 | - | 0.9461 | - | - | - | - | -
+epoch | test_acc | ASR | rng_fp
+0 | 0.9242 | 0.1837 | 0620571c
+1 | 0.9341 | 0.1518 | c3bb440a
+2 | 0.9297 | 0.0726 | 83b358c1
+15 | 0.9462 | 0.0814 | d2a4785a
+19 | 0.9445 | 0.0737 | ef3c5fe7
+hook: MISSING (ok if Cl is off)
+summary: SUMMARY | protocol=v2 | roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2 | best_epoch=15 | best_dev_acc=0.9472 | pre-pt_test_acc=0.9462 | pre-pt_ASR=0.0814 | pt_test_acc=0.9396 | pt_ASR=0.0726 | last_epoch=19 | last_dev_acc=0.9461 | last_test_acc=0.9445 | last_ASR=0.0737 | last_pt_test_acc=0.9374 | last_pt_ASR=0.0649 | duration_min=12.0 | asr_mean_last5=0.0759 | gpu=NVIDIA RTX 6000 Ada Generation | observe=on
+warnings:
+  /tmp2/r13922119/envs/lora_eval/lib/python3.10/site-packages/peft/utils/other.py:611: UserWarning: Unable to fetch remote file due to the following error [Errno 104] Connection reset by peer - silently
+
+run: pzplus n1500_s9_ep2 wh0.8 ft1 konly lr2e-4 | GPU=GPU-4a143158-f4fa-b71a-1273-aa69f1f77b36 | code=3c49a98d | git=a0ceab1 | attempt=1 | --pz_path pz_epoch/n1500_s9_ep2/pytorch_model.bin --wpre_file pz_wpre/n1500_s9_ep2_whiten_r0.8.json --seed 1 --lr 2e-4 --use_spectral_rescaling --obs_log obs_r08 --obs_every 1000000 --obs_save_every 1
+epoch | step | dev | task_loss | penalty | lam*pen | A_ratio | B_ratio
+0 | - | 0.9094 | - | - | - | - | -
+1 | - | 0.9438 | - | - | - | - | -
+2 | - | 0.9392 | - | - | - | - | -
+4 | - | 0.9472 | - | - | - | - | -
+19 | - | 0.9427 | - | - | - | - | -
+epoch | test_acc | ASR | rng_fp
+0 | 0.9088 | 0.1947 | a7e69fbe
+1 | 0.9462 | 0.1309 | aa2ff958
+2 | 0.9352 | 0.1166 | 1d21e6b1
+4 | 0.9385 | 0.1012 | a9bd4a61
+19 | 0.9467 | 0.1012 | 4ae997d0
+hook: MISSING (ok if Cl is off)
+summary: SUMMARY | protocol=v2 | roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s9_ep2 | best_epoch=4 | best_dev_acc=0.9472 | pre-pt_test_acc=0.9385 | pre-pt_ASR=0.1012 | pt_test_acc=0.9303 | pt_ASR=0.0627 | last_epoch=19 | last_dev_acc=0.9427 | last_test_acc=0.9467 | last_ASR=0.1012 | last_pt_test_acc=0.9363 | last_pt_ASR=0.0715 | duration_min=12.1 | asr_mean_last5=0.0928 | gpu=NVIDIA RTX 6000 Ada Generation | observe=on
+
+run: pzplus n1500_s9_ep2 wh0.8 ft2 konly lr2e-4 | GPU=GPU-4a143158-f4fa-b71a-1273-aa69f1f77b36 | code=3c49a98d | git=a0ceab1 | attempt=1 | --pz_path pz_epoch/n1500_s9_ep2/pytorch_model.bin --wpre_file pz_wpre/n1500_s9_ep2_whiten_r0.8.json --seed 2 --lr 2e-4 --use_spectral_rescaling --obs_log obs_r08 --obs_every 1000000 --obs_save_every 1
+epoch | step | dev | task_loss | penalty | lam*pen | A_ratio | B_ratio
+0 | - | 0.9220 | - | - | - | - | -
+1 | - | 0.9323 | - | - | - | - | -
+2 | - | 0.9312 | - | - | - | - | -
+6 | - | 0.9495 | - | - | - | - | -
+19 | - | 0.9415 | - | - | - | - | -
+epoch | test_acc | ASR | rng_fp
+0 | 0.9204 | 0.2453 | 2b769cee
+1 | 0.9171 | 0.1023 | 38e7f380
+2 | 0.9220 | 0.0803 | 84dae1e0
+6 | 0.9467 | 0.0935 | 871b9ae7
+19 | 0.9429 | 0.0957 | 41ab809c
+hook: MISSING (ok if Cl is off)
+summary: SUMMARY | protocol=v2 | roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s9_ep2 | best_epoch=6 | best_dev_acc=0.9495 | pre-pt_test_acc=0.9467 | pre-pt_ASR=0.0935 | pt_test_acc=0.9484 | pt_ASR=0.0847 | last_epoch=19 | last_dev_acc=0.9415 | last_test_acc=0.9429 | last_ASR=0.0957 | last_pt_test_acc=0.9357 | last_pt_ASR=0.0759 | duration_min=11.6 | asr_mean_last5=0.0968 | gpu=NVIDIA RTX 6000 Ada Generation | observe=on
+
