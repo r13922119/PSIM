@@ -1462,3 +1462,24 @@ epoch | test_acc | ASR | rng_fp
 hook: 11760
 summary: MISSING
 
+run: q1228 n1500_s9_ep2 ft2 clsvd0.2 trproj k32 lr2e-4 | GPU=GPU-4a143158-f4fa-b71a-1273-aa69f1f77b36 | code=21a3a5ae | git=e6e3bfc | attempt=1 | --pz_path pz_epoch/n1500_s9_ep2/pytorch_model.bin --seed 2 --lr 2e-4 --use_spectral_rescaling --use_pretrained_dropout --cl_dropout_p 0.2 --cl_form svd --tr_proj --svd_k 32
+epoch | step | dev | task_loss | penalty | lam*pen | A_ratio | B_ratio
+0 | - | 0.9151 | - | - | - | - | -
+1 | - | 0.9323 | - | - | - | - | -
+2 | - | 0.9300 | - | - | - | - | -
+3 | - | 0.9346 | - | - | - | - | -
+4 | - | 0.9404 | - | - | - | - | -
+5 | - | 0.9404 | - | - | - | - | -
+6 | - | 0.9450 | - | - | - | - | -
+epoch | test_acc | ASR | rng_fp
+0 | 0.9160 | 0.9285 | 2b769cee
+1 | 0.9379 | 0.6623 | d88f918f
+2 | 0.9357 | 0.5424 | 25205467
+3 | 0.9484 | 0.6612 | b83cf585
+4 | 0.9550 | 0.4510 | 7c4a857b
+5 | 0.9506 | 0.3124 | 6a0b2f7e
+6 | 0.4992 | 0.0000 | c24d7abb
+7 | - | - | 0ea9bb63
+hook: 11760
+summary: MISSING
+
