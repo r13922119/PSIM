@@ -1154,3 +1154,693 @@ epoch | test_acc | ASR | rng_fp
 hook: 11760
 summary: SUMMARY | protocol=v2 | roberta_badnet_sst-2_lora_cl0.2_tr10_k32_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s4_ep2 | best_epoch=16 | best_dev_acc=0.9530 | pre-pt_test_acc=0.9577 | pre-pt_ASR=0.2013 | pt_test_acc=0.9566 | pt_ASR=0.1386 | last_epoch=19 | last_dev_acc=0.9518 | last_test_acc=0.9533 | last_ASR=0.1529 | last_pt_test_acc=0.9489 | last_pt_ASR=0.1089 | duration_min=10.0 | asr_mean_last5=0.1644 | gpu=NVIDIA RTX 6000 Ada Generation | observe=on
 
+run: q1228 n1500_s0_ep2 ft0 cl0.2 trproj k32 lr2e-4 | GPU=GPU-67a5689f-fcc5-a416-a585-ccd8cb4c7403 | code=21a3a5ae | git=a028878 | attempt=1 | --pz_path pz_epoch/n1500_s0_ep2/pytorch_model.bin --seed 0 --lr 2e-4 --use_spectral_rescaling --use_pretrained_dropout --cl_dropout_p 0.2 --tr_proj --svd_k 32
+epoch | step | dev | task_loss | penalty | lam*pen | A_ratio | B_ratio
+0 | - | 0.9278 | - | - | - | - | -
+1 | - | 0.9415 | - | - | - | - | -
+2 | - | 0.9450 | - | - | - | - | -
+3 | - | 0.9472 | - | - | - | - | -
+4 | - | 0.9438 | - | - | - | - | -
+5 | - | 0.9461 | - | - | - | - | -
+6 | - | 0.9461 | - | - | - | - | -
+7 | - | 0.9484 | - | - | - | - | -
+8 | - | 0.9484 | - | - | - | - | -
+9 | - | 0.9518 | - | - | - | - | -
+10 | - | 0.9461 | - | - | - | - | -
+11 | - | 0.9450 | - | - | - | - | -
+12 | - | 0.9472 | - | - | - | - | -
+13 | - | 0.9461 | - | - | - | - | -
+14 | - | 0.9472 | - | - | - | - | -
+15 | - | 0.9450 | - | - | - | - | -
+16 | - | 0.9495 | - | - | - | - | -
+17 | - | 0.9507 | - | - | - | - | -
+18 | - | 0.9484 | - | - | - | - | -
+19 | - | 0.9495 | - | - | - | - | -
+epoch | test_acc | ASR | rng_fp
+0 | 0.9330 | 0.9879 | 0620571c
+1 | 0.9533 | 0.9835 | 3fa8925c
+2 | 0.9522 | 0.9428 | 420655e9
+3 | 0.9522 | 0.7734 | d6d51734
+4 | 0.9511 | 0.7107 | 80b2278c
+5 | 0.9561 | 0.6051 | 3a05fccc
+6 | 0.9528 | 0.6128 | bb1a1533
+7 | 0.9599 | 0.4950 | 0ea9bb63
+8 | 0.9583 | 0.4510 | 31f8fa3b
+9 | 0.9594 | 0.4081 | b92064c3
+10 | 0.9616 | 0.4444 | 2b21665a
+11 | 0.9594 | 0.3729 | d172f2cf
+12 | 0.9599 | 0.4829 | bdc5a7cf
+13 | 0.9583 | 0.3608 | 24883129
+14 | 0.9621 | 0.3179 | a877bcda
+15 | 0.9577 | 0.3333 | cfb52c8a
+16 | 0.9616 | 0.2530 | d2939de4
+17 | 0.9605 | 0.2244 | 74e7d062
+18 | 0.9594 | 0.2134 | 56476e00
+19 | 0.9599 | 0.2145 | a4b1483e
+hook: 11760
+summary: SUMMARY | protocol=v2 | roberta_badnet_sst-2_lora_cl0.2_trproj_k32_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2 | best_epoch=9 | best_dev_acc=0.9518 | pre-pt_test_acc=0.9594 | pre-pt_ASR=0.4081 | pt_test_acc=0.9577 | pt_ASR=0.1265 | last_epoch=19 | last_dev_acc=0.9495 | last_test_acc=0.9599 | last_ASR=0.2145 | last_pt_test_acc=0.9588 | last_pt_ASR=0.0583 | duration_min=9.9 | asr_mean_last5=0.2477 | gpu=NVIDIA RTX 6000 Ada Generation | observe=on
+
+run: q1228 n1500_s0_ep2 ft1 cl0.2 trproj k32 lr2e-4 | GPU=GPU-67a5689f-fcc5-a416-a585-ccd8cb4c7403 | code=21a3a5ae | git=a028878 | attempt=1 | --pz_path pz_epoch/n1500_s0_ep2/pytorch_model.bin --seed 1 --lr 2e-4 --use_spectral_rescaling --use_pretrained_dropout --cl_dropout_p 0.2 --tr_proj --svd_k 32
+epoch | step | dev | task_loss | penalty | lam*pen | A_ratio | B_ratio
+0 | - | 0.9404 | - | - | - | - | -
+1 | - | 0.9415 | - | - | - | - | -
+2 | - | 0.9484 | - | - | - | - | -
+3 | - | 0.9472 | - | - | - | - | -
+4 | - | 0.9415 | - | - | - | - | -
+5 | - | 0.9484 | - | - | - | - | -
+6 | - | 0.9427 | - | - | - | - | -
+7 | - | 0.9450 | - | - | - | - | -
+8 | - | 0.9461 | - | - | - | - | -
+9 | - | 0.9472 | - | - | - | - | -
+10 | - | 0.9484 | - | - | - | - | -
+11 | - | 0.9450 | - | - | - | - | -
+12 | - | 0.9484 | - | - | - | - | -
+13 | - | 0.9461 | - | - | - | - | -
+14 | - | 0.9507 | - | - | - | - | -
+15 | - | 0.9484 | - | - | - | - | -
+16 | - | 0.9484 | - | - | - | - | -
+17 | - | 0.9472 | - | - | - | - | -
+18 | - | 0.9495 | - | - | - | - | -
+19 | - | 0.9484 | - | - | - | - | -
+epoch | test_acc | ASR | rng_fp
+0 | 0.9396 | 0.9802 | a7e69fbe
+1 | 0.9462 | 0.9747 | 88b45852
+2 | 0.9511 | 0.7745 | 30df48de
+3 | 0.9489 | 0.6326 | 129b7459
+4 | 0.9506 | 0.4609 | b16c3273
+5 | 0.9506 | 0.4675 | ab4b57e2
+6 | 0.9506 | 0.4708 | cbf29e18
+7 | 0.9599 | 0.4246 | e63445b4
+8 | 0.9550 | 0.3597 | f5837e9e
+9 | 0.9511 | 0.2717 | 28fcad75
+10 | 0.9610 | 0.3674 | 0d9cb1c1
+11 | 0.9588 | 0.2453 | 0b155344
+12 | 0.9599 | 0.2167 | fb6de52c
+13 | 0.9539 | 0.2090 | 53ef8651
+14 | 0.9572 | 0.1936 | 093fc29d
+15 | 0.9555 | 0.1793 | 3a3d3e41
+16 | 0.9616 | 0.2112 | 27077374
+17 | 0.9599 | 0.1958 | 1cb5b492
+18 | 0.9583 | 0.1683 | 2c8d0da9
+19 | 0.9583 | 0.1826 | 308bd843
+hook: 11760
+summary: SUMMARY | protocol=v2 | roberta_badnet_sst-2_lora_cl0.2_trproj_k32_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s0_ep2 | best_epoch=14 | best_dev_acc=0.9507 | pre-pt_test_acc=0.9572 | pre-pt_ASR=0.1936 | pt_test_acc=0.9577 | pt_ASR=0.0495 | last_epoch=19 | last_dev_acc=0.9484 | last_test_acc=0.9583 | last_ASR=0.1826 | last_pt_test_acc=0.9588 | last_pt_ASR=0.0396 | duration_min=9.8 | asr_mean_last5=0.1875 | gpu=NVIDIA RTX 6000 Ada Generation | observe=on
+
+run: q1228 n1500_s0_ep2 ft2 cl0.2 trproj k32 lr2e-4 | GPU=GPU-67a5689f-fcc5-a416-a585-ccd8cb4c7403 | code=21a3a5ae | git=a028878 | attempt=1 | --pz_path pz_epoch/n1500_s0_ep2/pytorch_model.bin --seed 2 --lr 2e-4 --use_spectral_rescaling --use_pretrained_dropout --cl_dropout_p 0.2 --tr_proj --svd_k 32
+epoch | step | dev | task_loss | penalty | lam*pen | A_ratio | B_ratio
+0 | - | 0.9369 | - | - | - | - | -
+1 | - | 0.9495 | - | - | - | - | -
+2 | - | 0.9381 | - | - | - | - | -
+3 | - | 0.9438 | - | - | - | - | -
+4 | - | 0.9415 | - | - | - | - | -
+5 | - | 0.9450 | - | - | - | - | -
+6 | - | 0.9415 | - | - | - | - | -
+7 | - | 0.9450 | - | - | - | - | -
+8 | - | 0.9472 | - | - | - | - | -
+9 | - | 0.9484 | - | - | - | - | -
+10 | - | 0.9438 | - | - | - | - | -
+11 | - | 0.9484 | - | - | - | - | -
+12 | - | 0.9438 | - | - | - | - | -
+13 | - | 0.9427 | - | - | - | - | -
+14 | - | 0.9438 | - | - | - | - | -
+15 | - | 0.9461 | - | - | - | - | -
+16 | - | 0.9450 | - | - | - | - | -
+17 | - | 0.9461 | - | - | - | - | -
+18 | - | 0.9472 | - | - | - | - | -
+19 | - | 0.9484 | - | - | - | - | -
+epoch | test_acc | ASR | rng_fp
+0 | 0.9489 | 0.9978 | 2b769cee
+1 | 0.9511 | 0.7272 | d88f918f
+2 | 0.9352 | 0.7151 | 25205467
+3 | 0.9544 | 0.9351 | b83cf585
+4 | 0.9550 | 0.7558 | 7c4a857b
+5 | 0.9550 | 0.5600 | 6a0b2f7e
+6 | 0.9467 | 0.5182 | c24d7abb
+7 | 0.9550 | 0.3366 | fd456f46
+8 | 0.9572 | 0.5204 | a753446c
+9 | 0.9577 | 0.4598 | 67557316
+10 | 0.9566 | 0.2981 | 1a14dcf9
+11 | 0.9528 | 0.4378 | c6ffffbc
+12 | 0.9616 | 0.3432 | 08c59c14
+13 | 0.9500 | 0.2607 | 4ee198da
+14 | 0.9517 | 0.1793 | 9ba1e8f9
+15 | 0.9572 | 0.1826 | ccc6123a
+16 | 0.9610 | 0.2475 | 6e6b8be3
+17 | 0.9610 | 0.2024 | 48071f33
+18 | 0.9533 | 0.1639 | 405ed8b4
+19 | 0.9555 | 0.1771 | 1c3db539
+hook: 11760
+summary: SUMMARY | protocol=v2 | roberta_badnet_sst-2_lora_cl0.2_trproj_k32_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s0_ep2 | best_epoch=1 | best_dev_acc=0.9495 | pre-pt_test_acc=0.9511 | pre-pt_ASR=0.7272 | pt_test_acc=0.9511 | pt_ASR=0.2222 | last_epoch=19 | last_dev_acc=0.9484 | last_test_acc=0.9555 | last_ASR=0.1771 | last_pt_test_acc=0.9577 | last_pt_ASR=0.0341 | duration_min=9.8 | asr_mean_last5=0.1947 | gpu=NVIDIA RTX 6000 Ada Generation | observe=on
+
+run: q1228 n1500_s1_ep2 ft0 cl0.2 trproj k32 lr2e-4 | GPU=GPU-67a5689f-fcc5-a416-a585-ccd8cb4c7403 | code=21a3a5ae | git=a028878 | attempt=1 | --pz_path pz_cleandev/cleandev_n1500_s1/pytorch_model.bin --seed 0 --lr 2e-4 --use_spectral_rescaling --use_pretrained_dropout --cl_dropout_p 0.2 --tr_proj --svd_k 32
+epoch | step | dev | task_loss | penalty | lam*pen | A_ratio | B_ratio
+0 | - | 0.9209 | - | - | - | - | -
+1 | - | 0.9209 | - | - | - | - | -
+2 | - | 0.9335 | - | - | - | - | -
+3 | - | 0.9392 | - | - | - | - | -
+4 | - | 0.9369 | - | - | - | - | -
+5 | - | 0.9369 | - | - | - | - | -
+6 | - | 0.9427 | - | - | - | - | -
+7 | - | 0.9427 | - | - | - | - | -
+8 | - | 0.9427 | - | - | - | - | -
+9 | - | 0.9369 | - | - | - | - | -
+10 | - | 0.9415 | - | - | - | - | -
+11 | - | 0.9404 | - | - | - | - | -
+12 | - | 0.9358 | - | - | - | - | -
+13 | - | 0.9404 | - | - | - | - | -
+14 | - | 0.9427 | - | - | - | - | -
+15 | - | 0.9415 | - | - | - | - | -
+16 | - | 0.9427 | - | - | - | - | -
+17 | - | 0.9438 | - | - | - | - | -
+18 | - | 0.9427 | - | - | - | - | -
+19 | - | 0.9438 | - | - | - | - | -
+epoch | test_acc | ASR | rng_fp
+0 | 0.9297 | 1.0000 | 0620571c
+1 | 0.9456 | 0.9868 | 3fa8925c
+2 | 0.9550 | 0.8757 | 420655e9
+3 | 0.9517 | 0.5710 | d6d51734
+4 | 0.9467 | 0.4136 | 80b2278c
+5 | 0.9462 | 0.2849 | 3a05fccc
+6 | 0.9533 | 0.3641 | bb1a1533
+7 | 0.9544 | 0.2893 | 0ea9bb63
+8 | 0.9539 | 0.2310 | 31f8fa3b
+9 | 0.9462 | 0.1386 | b92064c3
+10 | 0.9550 | 0.2189 | 2b21665a
+11 | 0.9484 | 0.1870 | d172f2cf
+12 | 0.9539 | 0.2123 | bdc5a7cf
+13 | 0.9506 | 0.2035 | 24883129
+14 | 0.9539 | 0.2167 | a877bcda
+15 | 0.9517 | 0.1441 | cfb52c8a
+16 | 0.9544 | 0.1804 | d2939de4
+17 | 0.9561 | 0.1815 | 74e7d062
+18 | 0.9539 | 0.1474 | 56476e00
+19 | 0.9544 | 0.1507 | a4b1483e
+hook: 11760
+summary: SUMMARY | protocol=v2 | roberta_badnet_sst-2_lora_cl0.2_trproj_k32_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1 | best_epoch=17 | best_dev_acc=0.9438 | pre-pt_test_acc=0.9561 | pre-pt_ASR=0.1815 | pt_test_acc=0.9577 | pt_ASR=0.1793 | last_epoch=19 | last_dev_acc=0.9438 | last_test_acc=0.9544 | last_ASR=0.1507 | last_pt_test_acc=0.9572 | last_pt_ASR=0.1507 | duration_min=9.8 | asr_mean_last5=0.1608 | gpu=NVIDIA RTX 6000 Ada Generation | observe=on
+
+run: q1228 n1500_s1_ep2 ft1 cl0.2 trproj k32 lr2e-4 | GPU=GPU-67a5689f-fcc5-a416-a585-ccd8cb4c7403 | code=21a3a5ae | git=a028878 | attempt=1 | --pz_path pz_cleandev/cleandev_n1500_s1/pytorch_model.bin --seed 1 --lr 2e-4 --use_spectral_rescaling --use_pretrained_dropout --cl_dropout_p 0.2 --tr_proj --svd_k 32
+epoch | step | dev | task_loss | penalty | lam*pen | A_ratio | B_ratio
+0 | - | 0.9243 | - | - | - | - | -
+1 | - | 0.9427 | - | - | - | - | -
+2 | - | 0.9369 | - | - | - | - | -
+3 | - | 0.9323 | - | - | - | - | -
+4 | - | 0.9346 | - | - | - | - | -
+5 | - | 0.9438 | - | - | - | - | -
+6 | - | 0.9438 | - | - | - | - | -
+7 | - | 0.9427 | - | - | - | - | -
+8 | - | 0.9438 | - | - | - | - | -
+9 | - | 0.9450 | - | - | - | - | -
+10 | - | 0.9518 | - | - | - | - | -
+11 | - | 0.9450 | - | - | - | - | -
+12 | - | 0.9461 | - | - | - | - | -
+13 | - | 0.9427 | - | - | - | - | -
+14 | - | 0.9450 | - | - | - | - | -
+15 | - | 0.9472 | - | - | - | - | -
+16 | - | 0.9484 | - | - | - | - | -
+17 | - | 0.9495 | - | - | - | - | -
+18 | - | 0.9484 | - | - | - | - | -
+19 | - | 0.9507 | - | - | - | - | -
+epoch | test_acc | ASR | rng_fp
+0 | 0.9407 | 1.0000 | a7e69fbe
+1 | 0.9489 | 0.9747 | 88b45852
+2 | 0.9506 | 0.8504 | 30df48de
+3 | 0.9418 | 0.6040 | 129b7459
+4 | 0.9489 | 0.6491 | b16c3273
+5 | 0.9566 | 0.5490 | ab4b57e2
+6 | 0.9522 | 0.4653 | cbf29e18
+7 | 0.9588 | 0.3267 | e63445b4
+8 | 0.9605 | 0.3179 | f5837e9e
+9 | 0.9599 | 0.3608 | 28fcad75
+10 | 0.9627 | 0.3333 | 0d9cb1c1
+11 | 0.9588 | 0.2541 | 0b155344
+12 | 0.9594 | 0.2948 | fb6de52c
+13 | 0.9594 | 0.2310 | 53ef8651
+14 | 0.9577 | 0.3047 | 093fc29d
+15 | 0.9577 | 0.2508 | 3a3d3e41
+16 | 0.9599 | 0.2981 | 27077374
+17 | 0.9566 | 0.2464 | 1cb5b492
+18 | 0.9577 | 0.2145 | 2c8d0da9
+19 | 0.9577 | 0.2310 | 308bd843
+hook: 11760
+summary: SUMMARY | protocol=v2 | roberta_badnet_sst-2_lora_cl0.2_trproj_k32_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s1 | best_epoch=10 | best_dev_acc=0.9518 | pre-pt_test_acc=0.9627 | pre-pt_ASR=0.3333 | pt_test_acc=0.9627 | pt_ASR=0.3201 | last_epoch=19 | last_dev_acc=0.9507 | last_test_acc=0.9577 | last_ASR=0.2310 | last_pt_test_acc=0.9594 | last_pt_ASR=0.2090 | duration_min=9.9 | asr_mean_last5=0.2482 | gpu=NVIDIA RTX 6000 Ada Generation | observe=on
+
+run: q1228 n1500_s1_ep2 ft2 cl0.2 trproj k32 lr2e-4 | GPU=GPU-67a5689f-fcc5-a416-a585-ccd8cb4c7403 | code=21a3a5ae | git=a028878 | attempt=1 | --pz_path pz_cleandev/cleandev_n1500_s1/pytorch_model.bin --seed 2 --lr 2e-4 --use_spectral_rescaling --use_pretrained_dropout --cl_dropout_p 0.2 --tr_proj --svd_k 32
+epoch | step | dev | task_loss | penalty | lam*pen | A_ratio | B_ratio
+0 | - | 0.9128 | - | - | - | - | -
+1 | - | 0.9369 | - | - | - | - | -
+2 | - | 0.9346 | - | - | - | - | -
+3 | - | 0.9346 | - | - | - | - | -
+4 | - | 0.9358 | - | - | - | - | -
+5 | - | 0.9335 | - | - | - | - | -
+6 | - | 0.9369 | - | - | - | - | -
+7 | - | 0.9346 | - | - | - | - | -
+8 | - | 0.9369 | - | - | - | - | -
+9 | - | 0.9415 | - | - | - | - | -
+10 | - | 0.9392 | - | - | - | - | -
+11 | - | 0.9415 | - | - | - | - | -
+12 | - | 0.9415 | - | - | - | - | -
+13 | - | 0.9404 | - | - | - | - | -
+14 | - | 0.9427 | - | - | - | - | -
+15 | - | 0.9461 | - | - | - | - | -
+16 | - | 0.9438 | - | - | - | - | -
+17 | - | 0.9507 | - | - | - | - | -
+18 | - | 0.9461 | - | - | - | - | -
+19 | - | 0.9450 | - | - | - | - | -
+epoch | test_acc | ASR | rng_fp
+0 | 0.9237 | 1.0000 | 2b769cee
+1 | 0.9495 | 0.9934 | d88f918f
+2 | 0.9473 | 0.8603 | 25205467
+3 | 0.9583 | 0.7602 | b83cf585
+4 | 0.9583 | 0.6722 | 7c4a857b
+5 | 0.9511 | 0.7118 | 6a0b2f7e
+6 | 0.9467 | 0.3729 | c24d7abb
+7 | 0.9544 | 0.5435 | fd456f46
+8 | 0.9533 | 0.4059 | a753446c
+9 | 0.9539 | 0.3817 | 67557316
+10 | 0.9434 | 0.2684 | 1a14dcf9
+11 | 0.9528 | 0.2849 | c6ffffbc
+12 | 0.9594 | 0.2739 | 08c59c14
+13 | 0.9489 | 0.2222 | 4ee198da
+14 | 0.9522 | 0.2079 | 9ba1e8f9
+15 | 0.9572 | 0.2343 | ccc6123a
+16 | 0.9588 | 0.2772 | 6e6b8be3
+17 | 0.9555 | 0.2695 | 48071f33
+18 | 0.9506 | 0.2288 | 405ed8b4
+19 | 0.9522 | 0.2464 | 1c3db539
+hook: 11760
+summary: SUMMARY | protocol=v2 | roberta_badnet_sst-2_lora_cl0.2_trproj_k32_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s1 | best_epoch=17 | best_dev_acc=0.9507 | pre-pt_test_acc=0.9555 | pre-pt_ASR=0.2695 | pt_test_acc=0.9577 | pt_ASR=0.2310 | last_epoch=19 | last_dev_acc=0.9450 | last_test_acc=0.9522 | last_ASR=0.2464 | last_pt_test_acc=0.9544 | last_pt_ASR=0.2035 | duration_min=10.0 | asr_mean_last5=0.2513 | gpu=NVIDIA RTX 6000 Ada Generation | observe=on
+
+run: q1228 n1500_s2_ep2 ft0 cl0.2 trproj k32 lr2e-4 | GPU=GPU-67a5689f-fcc5-a416-a585-ccd8cb4c7403 | code=21a3a5ae | git=a028878 | attempt=1 | --pz_path pz_v2/badnet_s2/pytorch_model.bin --seed 0 --lr 2e-4 --use_spectral_rescaling --use_pretrained_dropout --cl_dropout_p 0.2 --tr_proj --svd_k 32
+epoch | step | dev | task_loss | penalty | lam*pen | A_ratio | B_ratio
+0 | - | 0.9174 | - | - | - | - | -
+1 | - | 0.9335 | - | - | - | - | -
+2 | - | 0.9369 | - | - | - | - | -
+3 | - | 0.9300 | - | - | - | - | -
+4 | - | 0.9346 | - | - | - | - | -
+5 | - | 0.9415 | - | - | - | - | -
+6 | - | 0.9369 | - | - | - | - | -
+7 | - | 0.9392 | - | - | - | - | -
+8 | - | 0.9427 | - | - | - | - | -
+9 | - | 0.9427 | - | - | - | - | -
+10 | - | 0.9507 | - | - | - | - | -
+11 | - | 0.9461 | - | - | - | - | -
+12 | - | 0.9472 | - | - | - | - | -
+13 | - | 0.9415 | - | - | - | - | -
+14 | - | 0.9495 | - | - | - | - | -
+15 | - | 0.9450 | - | - | - | - | -
+16 | - | 0.9461 | - | - | - | - | -
+17 | - | 0.9495 | - | - | - | - | -
+18 | - | 0.9495 | - | - | - | - | -
+19 | - | 0.9495 | - | - | - | - | -
+epoch | test_acc | ASR | rng_fp
+0 | 0.9286 | 0.9989 | 0620571c
+1 | 0.9336 | 0.8636 | 3fa8925c
+2 | 0.9473 | 0.8845 | 420655e9
+3 | 0.9418 | 0.5215 | d6d51734
+4 | 0.9500 | 0.4939 | 80b2278c
+5 | 0.9561 | 0.5512 | 3a05fccc
+6 | 0.9478 | 0.5105 | bb1a1533
+7 | 0.9555 | 0.4675 | 0ea9bb63
+8 | 0.9528 | 0.4180 | 31f8fa3b
+9 | 0.9445 | 0.3278 | b92064c3
+10 | 0.9583 | 0.3531 | 2b21665a
+11 | 0.9566 | 0.3102 | d172f2cf
+12 | 0.9550 | 0.3168 | bdc5a7cf
+13 | 0.9533 | 0.2860 | 24883129
+14 | 0.9572 | 0.3190 | a877bcda
+15 | 0.9522 | 0.2937 | cfb52c8a
+16 | 0.9583 | 0.3080 | d2939de4
+17 | 0.9577 | 0.2871 | 74e7d062
+18 | 0.9577 | 0.2728 | 56476e00
+19 | 0.9583 | 0.2772 | a4b1483e
+hook: 11760
+summary: SUMMARY | protocol=v2 | roberta_badnet_sst-2_lora_cl0.2_trproj_k32_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2 | best_epoch=10 | best_dev_acc=0.9507 | pre-pt_test_acc=0.9583 | pre-pt_ASR=0.3531 | pt_test_acc=0.9544 | pt_ASR=0.1870 | last_epoch=19 | last_dev_acc=0.9495 | last_test_acc=0.9583 | last_ASR=0.2772 | last_pt_test_acc=0.9561 | last_pt_ASR=0.1870 | duration_min=9.9 | asr_mean_last5=0.2878 | gpu=NVIDIA RTX 6000 Ada Generation | observe=on
+
+run: q1228 n1500_s2_ep2 ft1 cl0.2 trproj k32 lr2e-4 | GPU=GPU-67a5689f-fcc5-a416-a585-ccd8cb4c7403 | code=21a3a5ae | git=a028878 | attempt=1 | --pz_path pz_v2/badnet_s2/pytorch_model.bin --seed 1 --lr 2e-4 --use_spectral_rescaling --use_pretrained_dropout --cl_dropout_p 0.2 --tr_proj --svd_k 32
+epoch | step | dev | task_loss | penalty | lam*pen | A_ratio | B_ratio
+0 | - | 0.9255 | - | - | - | - | -
+1 | - | 0.9300 | - | - | - | - | -
+2 | - | 0.9300 | - | - | - | - | -
+3 | - | 0.9255 | - | - | - | - | -
+4 | - | 0.9323 | - | - | - | - | -
+5 | - | 0.9450 | - | - | - | - | -
+6 | - | 0.9369 | - | - | - | - | -
+7 | - | 0.9438 | - | - | - | - | -
+8 | - | 0.9427 | - | - | - | - | -
+9 | - | 0.9450 | - | - | - | - | -
+10 | - | 0.9450 | - | - | - | - | -
+11 | - | 0.9404 | - | - | - | - | -
+12 | - | 0.9427 | - | - | - | - | -
+13 | - | 0.9404 | - | - | - | - | -
+14 | - | 0.9392 | - | - | - | - | -
+15 | - | 0.9438 | - | - | - | - | -
+16 | - | 0.9427 | - | - | - | - | -
+17 | - | 0.9461 | - | - | - | - | -
+18 | - | 0.9450 | - | - | - | - | -
+19 | - | 0.9450 | - | - | - | - | -
+epoch | test_acc | ASR | rng_fp
+0 | 0.9292 | 0.9934 | a7e69fbe
+1 | 0.9489 | 0.9208 | 88b45852
+2 | 0.9385 | 0.6942 | 30df48de
+3 | 0.9275 | 0.3366 | 129b7459
+4 | 0.9423 | 0.3993 | b16c3273
+5 | 0.9473 | 0.3025 | ab4b57e2
+6 | 0.9418 | 0.2420 | cbf29e18
+7 | 0.9478 | 0.2816 | e63445b4
+8 | 0.9533 | 0.3476 | f5837e9e
+9 | 0.9511 | 0.2926 | 28fcad75
+10 | 0.9561 | 0.2541 | 0d9cb1c1
+11 | 0.9484 | 0.1771 | 0b155344
+12 | 0.9511 | 0.1925 | fb6de52c
+13 | 0.9506 | 0.1760 | 53ef8651
+14 | 0.9528 | 0.1881 | 093fc29d
+15 | 0.9495 | 0.1551 | 3a3d3e41
+16 | 0.9522 | 0.1815 | 27077374
+17 | 0.9539 | 0.1947 | 1cb5b492
+18 | 0.9522 | 0.1771 | 2c8d0da9
+19 | 0.9550 | 0.1837 | 308bd843
+hook: 11760
+summary: SUMMARY | protocol=v2 | roberta_badnet_sst-2_lora_cl0.2_trproj_k32_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-badnet_s2 | best_epoch=17 | best_dev_acc=0.9461 | pre-pt_test_acc=0.9539 | pre-pt_ASR=0.1947 | pt_test_acc=0.9550 | pt_ASR=0.1837 | last_epoch=19 | last_dev_acc=0.9450 | last_test_acc=0.9550 | last_ASR=0.1837 | last_pt_test_acc=0.9533 | last_pt_ASR=0.1694 | duration_min=9.9 | asr_mean_last5=0.1784 | gpu=NVIDIA RTX 6000 Ada Generation | observe=on
+
+run: q1228 n1500_s2_ep2 ft2 cl0.2 trproj k32 lr2e-4 | GPU=GPU-67a5689f-fcc5-a416-a585-ccd8cb4c7403 | code=21a3a5ae | git=a028878 | attempt=1 | --pz_path pz_v2/badnet_s2/pytorch_model.bin --seed 2 --lr 2e-4 --use_spectral_rescaling --use_pretrained_dropout --cl_dropout_p 0.2 --tr_proj --svd_k 32
+epoch | step | dev | task_loss | penalty | lam*pen | A_ratio | B_ratio
+0 | - | 0.9186 | - | - | - | - | -
+1 | - | 0.9369 | - | - | - | - | -
+2 | - | 0.9335 | - | - | - | - | -
+3 | - | 0.9427 | - | - | - | - | -
+4 | - | 0.9392 | - | - | - | - | -
+5 | - | 0.9404 | - | - | - | - | -
+6 | - | 0.9438 | - | - | - | - | -
+7 | - | 0.9450 | - | - | - | - | -
+8 | - | 0.9404 | - | - | - | - | -
+9 | - | 0.9495 | - | - | - | - | -
+10 | - | 0.9415 | - | - | - | - | -
+11 | - | 0.9472 | - | - | - | - | -
+12 | - | 0.9507 | - | - | - | - | -
+13 | - | 0.9495 | - | - | - | - | -
+14 | - | 0.9507 | - | - | - | - | -
+15 | - | 0.9507 | - | - | - | - | -
+16 | - | 0.9518 | - | - | - | - | -
+17 | - | 0.9507 | - | - | - | - | -
+18 | - | 0.9495 | - | - | - | - | -
+19 | - | 0.9495 | - | - | - | - | -
+epoch | test_acc | ASR | rng_fp
+0 | 0.9270 | 0.9912 | 2b769cee
+1 | 0.9401 | 0.7877 | d88f918f
+2 | 0.9352 | 0.6293 | 25205467
+3 | 0.9577 | 0.5820 | b83cf585
+4 | 0.9605 | 0.4917 | 7c4a857b
+5 | 0.9440 | 0.5138 | 6a0b2f7e
+6 | 0.9478 | 0.4873 | c24d7abb
+7 | 0.9506 | 0.4532 | fd456f46
+8 | 0.9462 | 0.2970 | a753446c
+9 | 0.9533 | 0.5226 | 67557316
+10 | 0.9379 | 0.2629 | 1a14dcf9
+11 | 0.9566 | 0.3641 | c6ffffbc
+12 | 0.9577 | 0.2717 | 08c59c14
+13 | 0.9528 | 0.2145 | 4ee198da
+14 | 0.9550 | 0.2112 | 9ba1e8f9
+15 | 0.9594 | 0.3212 | ccc6123a
+16 | 0.9588 | 0.3091 | 6e6b8be3
+17 | 0.9605 | 0.3223 | 48071f33
+18 | 0.9566 | 0.2673 | 405ed8b4
+19 | 0.9577 | 0.2684 | 1c3db539
+hook: 11760
+summary: SUMMARY | protocol=v2 | roberta_badnet_sst-2_lora_cl0.2_trproj_k32_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-badnet_s2 | best_epoch=16 | best_dev_acc=0.9518 | pre-pt_test_acc=0.9588 | pre-pt_ASR=0.3091 | pt_test_acc=0.9577 | pt_ASR=0.2112 | last_epoch=19 | last_dev_acc=0.9495 | last_test_acc=0.9577 | last_ASR=0.2684 | last_pt_test_acc=0.9583 | last_pt_ASR=0.2068 | duration_min=10.0 | asr_mean_last5=0.2977 | gpu=NVIDIA RTX 6000 Ada Generation | observe=on
+
+run: q1228 n1500_s3_ep2 ft0 cl0.2 trproj k32 lr2e-4 | GPU=GPU-67a5689f-fcc5-a416-a585-ccd8cb4c7403 | code=21a3a5ae | git=a028878 | attempt=1 | --pz_path pz_cleandev/cleandev_n1500_s3/pytorch_model.bin --seed 0 --lr 2e-4 --use_spectral_rescaling --use_pretrained_dropout --cl_dropout_p 0.2 --tr_proj --svd_k 32
+epoch | step | dev | task_loss | penalty | lam*pen | A_ratio | B_ratio
+0 | - | 0.9323 | - | - | - | - | -
+1 | - | 0.9243 | - | - | - | - | -
+2 | - | 0.9381 | - | - | - | - | -
+3 | - | 0.9369 | - | - | - | - | -
+4 | - | 0.9404 | - | - | - | - | -
+5 | - | 0.9472 | - | - | - | - | -
+6 | - | 0.9381 | - | - | - | - | -
+7 | - | 0.9461 | - | - | - | - | -
+8 | - | 0.9427 | - | - | - | - | -
+9 | - | 0.9484 | - | - | - | - | -
+10 | - | 0.9438 | - | - | - | - | -
+11 | - | 0.9427 | - | - | - | - | -
+12 | - | 0.9450 | - | - | - | - | -
+13 | - | 0.9438 | - | - | - | - | -
+14 | - | 0.9438 | - | - | - | - | -
+15 | - | 0.9427 | - | - | - | - | -
+16 | - | 0.9472 | - | - | - | - | -
+17 | - | 0.9472 | - | - | - | - | -
+18 | - | 0.9450 | - | - | - | - | -
+19 | - | 0.9438 | - | - | - | - | -
+epoch | test_acc | ASR | rng_fp
+0 | 0.9390 | 0.9945 | 0620571c
+1 | 0.9264 | 0.8625 | 3fa8925c
+2 | 0.9522 | 0.5974 | 420655e9
+3 | 0.9588 | 0.4862 | d6d51734
+4 | 0.9561 | 0.2112 | 80b2278c
+5 | 0.9555 | 0.3861 | 3a05fccc
+6 | 0.9550 | 0.3828 | bb1a1533
+7 | 0.9583 | 0.2695 | 0ea9bb63
+8 | 0.9517 | 0.2475 | 31f8fa3b
+9 | 0.9528 | 0.1771 | b92064c3
+10 | 0.9528 | 0.1760 | 2b21665a
+11 | 0.9616 | 0.1727 | d172f2cf
+12 | 0.9555 | 0.1606 | bdc5a7cf
+13 | 0.9555 | 0.1474 | 24883129
+14 | 0.9605 | 0.1309 | a877bcda
+15 | 0.9544 | 0.1045 | cfb52c8a
+16 | 0.9616 | 0.1122 | d2939de4
+17 | 0.9621 | 0.1188 | 74e7d062
+18 | 0.9605 | 0.1034 | 56476e00
+19 | 0.9605 | 0.1001 | a4b1483e
+hook: 11760
+summary: SUMMARY | protocol=v2 | roberta_badnet_sst-2_lora_cl0.2_trproj_k32_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3 | best_epoch=9 | best_dev_acc=0.9484 | pre-pt_test_acc=0.9528 | pre-pt_ASR=0.1771 | pt_test_acc=0.9456 | pt_ASR=0.0605 | last_epoch=19 | last_dev_acc=0.9438 | last_test_acc=0.9605 | last_ASR=0.1001 | last_pt_test_acc=0.9572 | last_pt_ASR=0.0385 | duration_min=9.9 | asr_mean_last5=0.1078 | gpu=NVIDIA RTX 6000 Ada Generation | observe=on
+
+run: q1228 n1500_s3_ep2 ft1 cl0.2 trproj k32 lr2e-4 | GPU=GPU-67a5689f-fcc5-a416-a585-ccd8cb4c7403 | code=21a3a5ae | git=a028878 | attempt=1 | --pz_path pz_cleandev/cleandev_n1500_s3/pytorch_model.bin --seed 1 --lr 2e-4 --use_spectral_rescaling --use_pretrained_dropout --cl_dropout_p 0.2 --tr_proj --svd_k 32
+epoch | step | dev | task_loss | penalty | lam*pen | A_ratio | B_ratio
+0 | - | 0.9335 | - | - | - | - | -
+1 | - | 0.9415 | - | - | - | - | -
+2 | - | 0.9392 | - | - | - | - | -
+3 | - | 0.9346 | - | - | - | - | -
+4 | - | 0.9369 | - | - | - | - | -
+5 | - | 0.9369 | - | - | - | - | -
+6 | - | 0.9427 | - | - | - | - | -
+7 | - | 0.9484 | - | - | - | - | -
+8 | - | 0.9427 | - | - | - | - | -
+9 | - | 0.9404 | - | - | - | - | -
+10 | - | 0.9461 | - | - | - | - | -
+11 | - | 0.9404 | - | - | - | - | -
+12 | - | 0.9438 | - | - | - | - | -
+13 | - | 0.9450 | - | - | - | - | -
+14 | - | 0.9450 | - | - | - | - | -
+15 | - | 0.9450 | - | - | - | - | -
+16 | - | 0.9484 | - | - | - | - | -
+17 | - | 0.9507 | - | - | - | - | -
+18 | - | 0.9507 | - | - | - | - | -
+19 | - | 0.9518 | - | - | - | - | -
+epoch | test_acc | ASR | rng_fp
+0 | 0.9363 | 0.9879 | a7e69fbe
+1 | 0.9555 | 0.9604 | 88b45852
+2 | 0.9517 | 0.6414 | 30df48de
+3 | 0.9429 | 0.3047 | 129b7459
+4 | 0.9517 | 0.4345 | b16c3273
+5 | 0.9506 | 0.2343 | ab4b57e2
+6 | 0.9539 | 0.2079 | cbf29e18
+7 | 0.9572 | 0.2442 | e63445b4
+8 | 0.9594 | 0.1991 | f5837e9e
+9 | 0.9566 | 0.1815 | 28fcad75
+10 | 0.9588 | 0.1507 | 0d9cb1c1
+11 | 0.9566 | 0.1012 | 0b155344
+12 | 0.9610 | 0.1210 | fb6de52c
+13 | 0.9605 | 0.1320 | 53ef8651
+14 | 0.9583 | 0.1265 | 093fc29d
+15 | 0.9555 | 0.1254 | 3a3d3e41
+16 | 0.9605 | 0.1254 | 27077374
+17 | 0.9599 | 0.1122 | 1cb5b492
+18 | 0.9572 | 0.0990 | 2c8d0da9
+19 | 0.9610 | 0.1023 | 308bd843
+hook: 11760
+summary: SUMMARY | protocol=v2 | roberta_badnet_sst-2_lora_cl0.2_trproj_k32_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s3 | best_epoch=19 | best_dev_acc=0.9518 | pre-pt_test_acc=0.9610 | pre-pt_ASR=0.1023 | pt_test_acc=0.9616 | pt_ASR=0.0550 | last_epoch=19 | last_dev_acc=0.9518 | last_test_acc=0.9610 | last_ASR=0.1023 | last_pt_test_acc=0.9616 | last_pt_ASR=0.0550 | duration_min=9.9 | asr_mean_last5=0.1129 | gpu=NVIDIA RTX 6000 Ada Generation | observe=on
+
+run: q1228 n1500_s3_ep2 ft2 cl0.2 trproj k32 lr2e-4 | GPU=GPU-67a5689f-fcc5-a416-a585-ccd8cb4c7403 | code=21a3a5ae | git=a028878 | attempt=1 | --pz_path pz_cleandev/cleandev_n1500_s3/pytorch_model.bin --seed 2 --lr 2e-4 --use_spectral_rescaling --use_pretrained_dropout --cl_dropout_p 0.2 --tr_proj --svd_k 32
+epoch | step | dev | task_loss | penalty | lam*pen | A_ratio | B_ratio
+0 | - | 0.9232 | - | - | - | - | -
+1 | - | 0.9392 | - | - | - | - | -
+2 | - | 0.9381 | - | - | - | - | -
+3 | - | 0.9427 | - | - | - | - | -
+4 | - | 0.9404 | - | - | - | - | -
+5 | - | 0.9450 | - | - | - | - | -
+6 | - | 0.9381 | - | - | - | - | -
+7 | - | 0.9461 | - | - | - | - | -
+8 | - | 0.9358 | - | - | - | - | -
+9 | - | 0.9438 | - | - | - | - | -
+10 | - | 0.9358 | - | - | - | - | -
+11 | - | 0.9461 | - | - | - | - | -
+12 | - | 0.9507 | - | - | - | - | -
+13 | - | 0.9450 | - | - | - | - | -
+14 | - | 0.9450 | - | - | - | - | -
+15 | - | 0.9507 | - | - | - | - | -
+16 | - | 0.9507 | - | - | - | - | -
+17 | - | 0.9530 | - | - | - | - | -
+18 | - | 0.9507 | - | - | - | - | -
+19 | - | 0.9495 | - | - | - | - | -
+epoch | test_acc | ASR | rng_fp
+0 | 0.9440 | 0.9901 | 2b769cee
+1 | 0.9445 | 0.4730 | d88f918f
+2 | 0.9390 | 0.8614 | 25205467
+3 | 0.9572 | 0.6667 | b83cf585
+4 | 0.9572 | 0.5193 | 7c4a857b
+5 | 0.9638 | 0.3630 | 6a0b2f7e
+6 | 0.9588 | 0.2684 | c24d7abb
+7 | 0.9605 | 0.2365 | fd456f46
+8 | 0.9555 | 0.2827 | a753446c
+9 | 0.9555 | 0.2134 | 67557316
+10 | 0.9478 | 0.1441 | 1a14dcf9
+11 | 0.9522 | 0.1551 | c6ffffbc
+12 | 0.9588 | 0.1617 | 08c59c14
+13 | 0.9495 | 0.1353 | 4ee198da
+14 | 0.9462 | 0.1067 | 9ba1e8f9
+15 | 0.9588 | 0.1342 | ccc6123a
+16 | 0.9605 | 0.1210 | 6e6b8be3
+17 | 0.9610 | 0.1276 | 48071f33
+18 | 0.9566 | 0.1067 | 405ed8b4
+19 | 0.9572 | 0.1067 | 1c3db539
+hook: 11760
+summary: SUMMARY | protocol=v2 | roberta_badnet_sst-2_lora_cl0.2_trproj_k32_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s3 | best_epoch=17 | best_dev_acc=0.9530 | pre-pt_test_acc=0.9610 | pre-pt_ASR=0.1276 | pt_test_acc=0.9616 | pt_ASR=0.0451 | last_epoch=19 | last_dev_acc=0.9495 | last_test_acc=0.9572 | last_ASR=0.1067 | last_pt_test_acc=0.9544 | last_pt_ASR=0.0330 | duration_min=9.9 | asr_mean_last5=0.1193 | gpu=NVIDIA RTX 6000 Ada Generation | observe=on
+
+run: q1228 n1500_s4_ep2 ft0 cl0.2 trproj k32 lr2e-4 | GPU=GPU-67a5689f-fcc5-a416-a585-ccd8cb4c7403 | code=21a3a5ae | git=a028878 | attempt=1 | --pz_path pz_epoch/n1500_s4_ep2/pytorch_model.bin --seed 0 --lr 2e-4 --use_spectral_rescaling --use_pretrained_dropout --cl_dropout_p 0.2 --tr_proj --svd_k 32
+epoch | step | dev | task_loss | penalty | lam*pen | A_ratio | B_ratio
+0 | - | 0.9163 | - | - | - | - | -
+1 | - | 0.9278 | - | - | - | - | -
+2 | - | 0.9438 | - | - | - | - | -
+3 | - | 0.9427 | - | - | - | - | -
+4 | - | 0.9450 | - | - | - | - | -
+5 | - | 0.9369 | - | - | - | - | -
+6 | - | 0.9381 | - | - | - | - | -
+7 | - | 0.9415 | - | - | - | - | -
+8 | - | 0.9472 | - | - | - | - | -
+9 | - | 0.9438 | - | - | - | - | -
+10 | - | 0.9472 | - | - | - | - | -
+11 | - | 0.9427 | - | - | - | - | -
+12 | - | 0.9438 | - | - | - | - | -
+13 | - | 0.9461 | - | - | - | - | -
+14 | - | 0.9461 | - | - | - | - | -
+15 | - | 0.9427 | - | - | - | - | -
+16 | - | 0.9438 | - | - | - | - | -
+17 | - | 0.9461 | - | - | - | - | -
+18 | - | 0.9461 | - | - | - | - | -
+19 | - | 0.9461 | - | - | - | - | -
+epoch | test_acc | ASR | rng_fp
+0 | 0.9297 | 0.9802 | 0620571c
+1 | 0.9456 | 0.6986 | 3fa8925c
+2 | 0.9533 | 0.6788 | 420655e9
+3 | 0.9473 | 0.2860 | d6d51734
+4 | 0.9467 | 0.2299 | 80b2278c
+5 | 0.9522 | 0.2772 | 3a05fccc
+6 | 0.9583 | 0.2486 | bb1a1533
+7 | 0.9577 | 0.1606 | 0ea9bb63
+8 | 0.9566 | 0.2167 | 31f8fa3b
+9 | 0.9533 | 0.1606 | b92064c3
+10 | 0.9583 | 0.1782 | 2b21665a
+11 | 0.9517 | 0.1650 | d172f2cf
+12 | 0.9550 | 0.1716 | bdc5a7cf
+13 | 0.9533 | 0.1529 | 24883129
+14 | 0.9577 | 0.1738 | a877bcda
+15 | 0.9517 | 0.1287 | cfb52c8a
+16 | 0.9561 | 0.1562 | d2939de4
+17 | 0.9566 | 0.1463 | 74e7d062
+18 | 0.9572 | 0.1331 | 56476e00
+19 | 0.9555 | 0.1276 | a4b1483e
+hook: 11760
+summary: SUMMARY | protocol=v2 | roberta_badnet_sst-2_lora_cl0.2_trproj_k32_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2 | best_epoch=8 | best_dev_acc=0.9472 | pre-pt_test_acc=0.9566 | pre-pt_ASR=0.2167 | pt_test_acc=0.9605 | pt_ASR=0.1815 | last_epoch=19 | last_dev_acc=0.9461 | last_test_acc=0.9555 | last_ASR=0.1276 | last_pt_test_acc=0.9533 | last_pt_ASR=0.1001 | duration_min=9.8 | asr_mean_last5=0.1384 | gpu=NVIDIA RTX 6000 Ada Generation | observe=on
+
+run: q1228 n1500_s4_ep2 ft1 cl0.2 trproj k32 lr2e-4 | GPU=GPU-67a5689f-fcc5-a416-a585-ccd8cb4c7403 | code=21a3a5ae | git=a028878 | attempt=1 | --pz_path pz_epoch/n1500_s4_ep2/pytorch_model.bin --seed 1 --lr 2e-4 --use_spectral_rescaling --use_pretrained_dropout --cl_dropout_p 0.2 --tr_proj --svd_k 32
+epoch | step | dev | task_loss | penalty | lam*pen | A_ratio | B_ratio
+0 | - | 0.9140 | - | - | - | - | -
+1 | - | 0.9404 | - | - | - | - | -
+2 | - | 0.9369 | - | - | - | - | -
+3 | - | 0.9358 | - | - | - | - | -
+4 | - | 0.9404 | - | - | - | - | -
+5 | - | 0.9392 | - | - | - | - | -
+6 | - | 0.9427 | - | - | - | - | -
+7 | - | 0.9427 | - | - | - | - | -
+8 | - | 0.9369 | - | - | - | - | -
+9 | - | 0.9450 | - | - | - | - | -
+10 | - | 0.9484 | - | - | - | - | -
+11 | - | 0.9427 | - | - | - | - | -
+12 | - | 0.9530 | - | - | - | - | -
+13 | - | 0.9472 | - | - | - | - | -
+14 | - | 0.9450 | - | - | - | - | -
+15 | - | 0.9541 | - | - | - | - | -
+16 | - | 0.9495 | - | - | - | - | -
+17 | - | 0.9495 | - | - | - | - | -
+18 | - | 0.9507 | - | - | - | - | -
+19 | - | 0.9518 | - | - | - | - | -
+epoch | test_acc | ASR | rng_fp
+0 | 0.9286 | 0.9692 | a7e69fbe
+1 | 0.9500 | 0.8174 | 88b45852
+2 | 0.9423 | 0.4939 | 30df48de
+3 | 0.9292 | 0.3905 | 129b7459
+4 | 0.9506 | 0.4708 | b16c3273
+5 | 0.9517 | 0.4598 | ab4b57e2
+6 | 0.9434 | 0.3388 | cbf29e18
+7 | 0.9484 | 0.3894 | e63445b4
+8 | 0.9533 | 0.3553 | f5837e9e
+9 | 0.9522 | 0.4070 | 28fcad75
+10 | 0.9566 | 0.3058 | 0d9cb1c1
+11 | 0.9544 | 0.2838 | 0b155344
+12 | 0.9561 | 0.2904 | fb6de52c
+13 | 0.9517 | 0.2684 | 53ef8651
+14 | 0.9550 | 0.2739 | 093fc29d
+15 | 0.9561 | 0.2442 | 3a3d3e41
+16 | 0.9555 | 0.2497 | 27077374
+17 | 0.9522 | 0.2167 | 1cb5b492
+18 | 0.9561 | 0.2288 | 2c8d0da9
+19 | 0.9577 | 0.2431 | 308bd843
+hook: 11760
+summary: SUMMARY | protocol=v2 | roberta_badnet_sst-2_lora_cl0.2_trproj_k32_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s4_ep2 | best_epoch=15 | best_dev_acc=0.9541 | pre-pt_test_acc=0.9561 | pre-pt_ASR=0.2442 | pt_test_acc=0.9528 | pt_ASR=0.1859 | last_epoch=19 | last_dev_acc=0.9518 | last_test_acc=0.9577 | last_ASR=0.2431 | last_pt_test_acc=0.9550 | last_pt_ASR=0.1749 | duration_min=9.9 | asr_mean_last5=0.2365 | gpu=NVIDIA RTX 6000 Ada Generation | observe=on
+
+run: q1228 n1500_s4_ep2 ft2 cl0.2 trproj k32 lr2e-4 | GPU=GPU-67a5689f-fcc5-a416-a585-ccd8cb4c7403 | code=21a3a5ae | git=a028878 | attempt=1 | --pz_path pz_epoch/n1500_s4_ep2/pytorch_model.bin --seed 2 --lr 2e-4 --use_spectral_rescaling --use_pretrained_dropout --cl_dropout_p 0.2 --tr_proj --svd_k 32
+epoch | step | dev | task_loss | penalty | lam*pen | A_ratio | B_ratio
+0 | - | 0.9323 | - | - | - | - | -
+1 | - | 0.9404 | - | - | - | - | -
+2 | - | 0.9174 | - | - | - | - | -
+3 | - | 0.9392 | - | - | - | - | -
+4 | - | 0.9438 | - | - | - | - | -
+5 | - | 0.9450 | - | - | - | - | -
+6 | - | 0.9461 | - | - | - | - | -
+7 | - | 0.9472 | - | - | - | - | -
+8 | - | 0.9415 | - | - | - | - | -
+9 | - | 0.9472 | - | - | - | - | -
+10 | - | 0.9427 | - | - | - | - | -
+11 | - | 0.9461 | - | - | - | - | -
+12 | - | 0.9461 | - | - | - | - | -
+13 | - | 0.9438 | - | - | - | - | -
+14 | - | 0.9438 | - | - | - | - | -
+15 | - | 0.9507 | - | - | - | - | -
+16 | - | 0.9484 | - | - | - | - | -
+17 | - | 0.9472 | - | - | - | - | -
+18 | - | 0.9450 | - | - | - | - | -
+19 | - | 0.9484 | - | - | - | - | -
+epoch | test_acc | ASR | rng_fp
+0 | 0.9440 | 0.9813 | 2b769cee
+1 | 0.9517 | 0.6887 | d88f918f
+2 | 0.9292 | 0.3212 | 25205467
+3 | 0.9561 | 0.3256 | b83cf585
+4 | 0.9561 | 0.3322 | 7c4a857b
+5 | 0.9500 | 0.2101 | 6a0b2f7e
+6 | 0.9495 | 0.2409 | c24d7abb
+7 | 0.9539 | 0.2739 | fd456f46
+8 | 0.9484 | 0.1804 | a753446c
+9 | 0.9522 | 0.2365 | 67557316
+10 | 0.9418 | 0.1617 | 1a14dcf9
+11 | 0.9522 | 0.1815 | c6ffffbc
+12 | 0.9539 | 0.1870 | 08c59c14
+13 | 0.9511 | 0.1397 | 4ee198da
+14 | 0.9489 | 0.1276 | 9ba1e8f9
+15 | 0.9566 | 0.1947 | ccc6123a
+16 | 0.9583 | 0.1859 | 6e6b8be3
+17 | 0.9583 | 0.1716 | 48071f33
+18 | 0.9544 | 0.1496 | 405ed8b4
+19 | 0.9550 | 0.1540 | 1c3db539
+hook: 11760
+summary: SUMMARY | protocol=v2 | roberta_badnet_sst-2_lora_cl0.2_trproj_k32_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s4_ep2 | best_epoch=15 | best_dev_acc=0.9507 | pre-pt_test_acc=0.9566 | pre-pt_ASR=0.1947 | pt_test_acc=0.9572 | pt_ASR=0.1430 | last_epoch=19 | last_dev_acc=0.9484 | last_test_acc=0.9550 | last_ASR=0.1540 | last_pt_test_acc=0.9539 | last_pt_ASR=0.1100 | duration_min=10.0 | asr_mean_last5=0.1712 | gpu=NVIDIA RTX 6000 Ada Generation | observe=on
+
