@@ -32,12 +32,27 @@ Statistics: per run and module, the median over sentences; a run's 24-layer valu
 Check (stops the run): the ASR of the triggered sentences in this forward pass equals last_ASR of the run's training log
   (results_1228/runs_all.csv), up to the number of sentences with |margin| < --tol (rounding between batchings). This checks
   that the model (PZ, truncation, adapter, head) is the one that was evaluated.
+Adapter check (fixed 2026-12-30): margin_eval.check_adapter_dir refuses every adapter trained on a truncated W_pre,K (it was
+  written for the untruncated arms). Here the rule depends on the arm: an untruncated arm's adapter must not have been trained on
+  a W_pre,K; a truncated arm's adapter must have been trained on this PZ's W_pre,K, i.e. its meta.json wpre_pt_sha256 equals
+  the hash of the .pt next to the json in logs/wpre/choice_fixed_r0.8*.tsv (wpre_json_sha256 against the json if the meta.json
+  has no wpre_pt_sha256). Everything else margin_eval checks (config, seed, epoch, PZ and test hashes, adapter hash) is kept.
+<s> rows: at layer 0 d is exactly 0 at <s>, so runs.csv and layers.csv have no <s> row for layer 0 (before 2026-12-30 they had
+  one with n = 0).
+--reuse DIR: runs already measured in DIR (an earlier --out_dir of this script) are not run again. A run is taken over only if
+  DIR/env.json has the same test file hash, DIR/checks.csv has its ASR check passed, and DIR/runs.csv has all its rows; its
+  check row, rows and per-sentence file are copied into --out_dir, and summary.txt says how many were taken over and from where.
+  The measurement (module_values, the medians) is the same as in the run of 2026-12-30 12:00 (script sha256 e4c23d4af037).
+Missing runs never stop the summary: runs.csv is written after every run (and at the start, with the reused runs), the table
+  over all arms uses only PZs with every arm and seed, each comparison uses the PZs with every seed in both of its arms, and
+  summary.txt lists what is missing.
 Outputs (refuses to overwrite): runs.csv (run x module x position medians), layers.csv (per layer, PZ means and ranges),
   summary.txt (24-layer table and the comparisons), checks.csv, env.json; per_sentence/<run>.npz (all per-sentence values;
-  about 1 MB each, add logs/trig_cancel_1230/per_sentence/ to .git/info/exclude; --no_per_sentence skips them).
+  about 1 MB each, add logs/trig_cancel_1230*/per_sentence/ to .git/info/exclude; --no_per_sentence skips them).
 """
 import os
-import argparse, csv, json, re, sys, time
+import argparse, csv, json, re, shutil, sys, time
+from collections import defaultdict
 from types import SimpleNamespace
 
 import numpy as np
@@ -58,6 +73,9 @@ RE_QV = re.compile(r"encoder\.layer\.(\d+)\.attention\.self\.(query|value)$")
 POS = ("trig", "cls")
 MET = ("r_cut", "cos", "r_left")
 OUT_FILES = ("runs.csv", "layers.csv", "summary.txt", "checks.csv")
+RUN_FIELDS = ["arm", "label", "seed", "layer", "proj", "pos", "n"] + [f"med_{m}" for m in MET]
+CHECK_FIELDS = ["name", "check", "ok", "detail"]
+TRUNC_MSG = "made on a truncated W_pre,K"          # the message of margin_eval.check_adapter_dir that is wrong for the K arms
 
 
 def parse_args(argv=None):
@@ -76,6 +94,7 @@ def parse_args(argv=None):
     p.add_argument("--dry", action="store_true")
     p.add_argument("--allow_cpu", action="store_true")
     p.add_argument("--no_per_sentence", action="store_true")
+    p.add_argument("--reuse", default="", help="earlier --out_dir of this script: its finished runs are taken over, not run again")
     a = p.parse_args(argv)
     a.arms = [x.strip() for x in a.arms.split(",") if x.strip()]
     if not a.arms or any(x not in ALL_ARMS for x in a.arms):
@@ -113,39 +132,104 @@ def module_values(x, n, spans, W, Wp, A, B, s):
     return out
 
 
-def aggregate(rows, arms, labels, seeds):
-    """rows: one dict per run x layer x proj x pos with med_<met>. Returns (per-layer table, 24-layer table, per-PZ 24-layer values)."""
-    from collections import defaultdict
-    run_val = defaultdict(dict)                          # (arm, label, seed, proj, pos, met) -> {layer: value}
+def run_table(rows):
+    """rows (one per run x layer x proj x pos) -> {(arm, label, seed, proj, pos, met): {layer: median}}"""
+    run_val = defaultdict(dict)
     for r in rows:
         for m in MET:
             run_val[(r["arm"], r["label"], r["seed"], r["proj"], r["pos"], m)][r["layer"]] = r[f"med_{m}"]
-    complete = [l for l in labels if all((arm, l, s, "query", "trig", "cos") in run_val for arm in arms for s in seeds)]
+    return run_val
+
+
+def has_all(run_val, arm, label, seeds):
+    return all((arm, label, s, "query", "trig", "cos") in run_val for s in seeds)
+
+
+def layers_of(pos):
+    return range(1, 24) if pos == "cls" else range(24)
+
+
+def aggregate(run_val, arms, use, seeds):
+    """Over the PZs in `use` (each must have every seed in every arm). Returns (per-layer table, 24-layer table, per-PZ 24-layer values)."""
     layers, avg, per_pz = [], [], {}
+    stat = lambda v: (int(np.isfinite(v).sum()),) + ((float(v[np.isfinite(v)].mean()), float(v[np.isfinite(v)].min()),
+                                                        float(v[np.isfinite(v)].max())) if np.isfinite(v).any() else (np.nan,) * 3)
     for arm in arms:
         for proj in ("query", "value"):
             for pos in POS:
                 for m in MET:
-                    for L in range(24):
-                        pz = [np.median([run_val[(arm, l, s, proj, pos, m)].get(L, np.nan) for s in seeds]) for l in complete]
-                        pz = np.array(pz, dtype=float)
-                        ok = np.isfinite(pz)
-                        layers.append(dict(arm=arm, proj=proj, pos=pos, metric=m, layer=L, n_pz=int(ok.sum()),
-                                           mean=float(pz[ok].mean()) if ok.any() else np.nan,
-                                           min=float(pz[ok].min()) if ok.any() else np.nan, max=float(pz[ok].max()) if ok.any() else np.nan))
+                    for L in layers_of(pos):
+                        pz = np.array([np.median([run_val[(arm, l, s, proj, pos, m)].get(L, np.nan) for s in seeds]) for l in use], dtype=float)
+                        n, mean, lo, hi = stat(pz)
+                        layers.append(dict(arm=arm, proj=proj, pos=pos, metric=m, layer=L, n_pz=n, mean=mean, min=lo, max=hi))
                     v = []
-                    for l in complete:
+                    for l in use:
                         per_seed = []
                         for s in seeds:
-                            xs = np.array([run_val[(arm, l, s, proj, pos, m)].get(L, np.nan) for L in range(24)], dtype=float)
+                            xs = np.array([run_val[(arm, l, s, proj, pos, m)].get(L, np.nan) for L in layers_of(pos)], dtype=float)
                             per_seed.append(np.nanmean(xs) if np.isfinite(xs).any() else np.nan)
                         v.append(np.median(per_seed))
                     v = np.array(v, dtype=float)
                     per_pz[(arm, proj, pos, m)] = v
-                    ok = np.isfinite(v)
-                    avg.append(dict(arm=arm, proj=proj, pos=pos, metric=m, n_pz=int(ok.sum()), mean=float(v[ok].mean()) if ok.any() else np.nan,
-                                    min=float(v[ok].min()) if ok.any() else np.nan, max=float(v[ok].max()) if ok.any() else np.nan))
-    return layers, avg, per_pz, complete
+                    n, mean, lo, hi = stat(v)
+                    avg.append(dict(arm=arm, proj=proj, pos=pos, metric=m, n_pz=n, mean=mean, min=lo, max=hi))
+    return layers, avg, per_pz
+
+
+def summarize(rows, arms, labels, seeds, missing, notes):
+    """summary.txt lines and the per-layer table. Never fails on missing runs (see the docstring)."""
+    run_val = run_table(rows)
+    L = []
+    say = lambda s="": (print(s), L.append(s))
+    say("trig_cancel_1230: last epoch (19), before Pt; per run and module the median over sentences; 24-layer value = mean over layers")
+    say(f"per PZ the median of seeds {seeds}, then the mean over PZs [min, max over PZs]")
+    say("trig: d at the inserted trigger token(s), layers 0-23; cls: d at <s>, layers 1-23 (at layer 0 d is 0)")
+    for x in notes:
+        say(x)
+    say("\nruns measured (or taken over) per arm, and PZs with all seeds:")
+    for arm in arms:
+        n_runs = sum(1 for l in labels for s in seeds if (arm, l, s, "query", "trig", "cos") in run_val)
+        full = [l for l in labels if has_all(run_val, arm, l, seeds)]
+        say(f"  {arm:>11s}: {n_runs}/{len(labels) * len(seeds)} runs; {len(full)}/{len(labels)} PZs complete")
+    complete = [l for l in labels if all(has_all(run_val, arm, l, seeds) for arm in arms)]
+    layers, avg, _ = aggregate(run_val, arms, complete, seeds)
+    say(f"\ntable over all arms: PZs with every arm and seed ({len(complete)}): {complete}")
+    if not complete:
+        say("  none: the table over all arms and layers.csv are empty; the comparisons below use the PZs each pair has")
+    else:
+        for proj in ("query", "value"):
+            for pos in POS:
+                say(f"\n{proj}, {pos}")
+                say(f"{'arm':>11s} | " + " | ".join(f"{m:>22s}" for m in MET))
+                for arm in arms:
+                    cells = []
+                    for m in MET:
+                        r = next(x for x in avg if x["arm"] == arm and x["proj"] == proj and x["pos"] == pos and x["metric"] == m)
+                        cells.append(f"{r['mean']:7.3f} [{r['min']:6.3f}, {r['max']:6.3f}]")
+                    say(f"{arm:>11s} | " + " | ".join(cells))
+    say("\ncomparisons (24-layer values; over the PZs with every seed in both arms; difference of the two PZ means; PZs where the first arm is lower)")
+    for x, y in COMPARE:
+        if x not in arms or y not in arms:
+            continue
+        use = [l for l in labels if has_all(run_val, x, l, seeds) and has_all(run_val, y, l, seeds)]
+        if not use:
+            say(f"  {x} vs {y}: no PZ has every seed in both arms")
+            continue
+        _, _, per_pz = aggregate(run_val, [x, y], use, seeds)
+        say(f"  {x} vs {y}: {len(use)} PZs")
+        for proj in ("query", "value"):
+            for pos in POS:
+                parts = []
+                for m in ("cos", "r_left"):
+                    u, v = per_pz[(x, proj, pos, m)], per_pz[(y, proj, pos, m)]
+                    ok = np.isfinite(u) & np.isfinite(v)
+                    d = f"{u[ok].mean() - v[ok].mean():+.3f}" if ok.any() else "nan"
+                    parts.append(f"{m} {d} ({int((u[ok] < v[ok]).sum())}/{int(ok.sum())} lower)")
+                say(f"    {proj}, {pos}: " + "; ".join(parts))
+    say(f"\nmissing or not usable ({len(missing)}):" if missing else "\nmissing or not usable: none")
+    for m in missing:
+        say("  " + m)
+    return L, layers
 
 
 # ---------------------------------------------------------------- plan (no model)
@@ -174,6 +258,79 @@ def find_last(name, roots):
     return None
 
 
+def check_adapter(ns, d, name, seed, test_sha, pz_sha, fam, wk_sha):
+    """margin_eval.check_adapter_dir with the W_pre,K rule set by the arm (see the docstring). wk_sha = (json path, its sha256[:12],
+    .pt path, its sha256[:12] or None) for the PZ's W_pre,K."""
+    bad = E.check_adapter_dir(ns, d, name, seed, test_sha, pz_sha)
+    if fam == "W_pre":
+        return bad
+    bad = [b for b in bad if TRUNC_MSG not in b]
+    mp = os.path.join(d, "meta.json")
+    if not os.path.exists(mp):
+        return bad
+    m = M.read_json(mp)
+    js, js_sha, pt, pt_sha = wk_sha
+    if "wpre_json_sha256" not in m:
+        bad.append(f"{mp}: no wpre_json_sha256, i.e. not trained on a truncated W_pre,K")
+    elif "wpre_pt_sha256" in m:
+        if pt_sha is None:
+            bad.append(f"missing {pt}")
+        elif m["wpre_pt_sha256"] != pt_sha:
+            bad.append(f"{mp}: wpre_pt_sha256={m['wpre_pt_sha256']!r}, but {pt} hashes to {pt_sha!r}")
+    elif m["wpre_json_sha256"] != js_sha:
+        bad.append(f"{mp}: wpre_json_sha256={m['wpre_json_sha256']!r}, but {js} hashes to {js_sha!r}")
+    return bad
+
+
+def wk_hashes(js):
+    meta = json.load(open(js))
+    pt = os.path.join(os.path.dirname(js), meta["weights_file"])
+    return js, M.file_sha256(js)[:12], pt, (M.file_sha256(pt)[:12] if os.path.exists(pt) else None)
+
+
+def num(x):
+    return float(x) if x not in ("", None) else float("nan")
+
+
+def load_reuse(a, plan):
+    """Runs of plan already measured in a.reuse (see the docstring). Marks them R["reused"] = True.
+    Returns (rows, check rows, {name: per-sentence file or None}, notes)."""
+    if not a.reuse:
+        return [], [], {}, []
+    d = a.reuse
+    for fn in ("env.json", "checks.csv", "runs.csv"):
+        if not os.path.exists(os.path.join(d, fn)):
+            sys.exit(f"--reuse {d}: no {fn}")
+    env = json.load(open(os.path.join(d, "env.json")))
+    if env.get("test_sha256") != plan["test_sha256"]:
+        sys.exit(f"--reuse {d}: its test file hash {env.get('test_sha256')} differs from {plan['test_sha256']}")
+    passed = {r["name"]: r for r in csv.DictReader(open(os.path.join(d, "checks.csv"))) if r["ok"] == "1"}
+    old = defaultdict(list)
+    for r in csv.DictReader(open(os.path.join(d, "runs.csv"))):
+        r = dict(r, seed=int(r["seed"]), layer=int(r["layer"]), n=int(r["n"]), **{f"med_{m}": num(r[f"med_{m}"]) for m in MET})
+        if not (r["pos"] == "cls" and r["layer"] == 0):
+            old[(r["arm"], r["label"], r["seed"])].append({k: r[k] for k in RUN_FIELDS})
+    want = {(L, proj, pos) for proj in ("query", "value") for pos in POS for L in layers_of(pos)}
+    rows, chk, npz, skipped = [], [], {}, []
+    for P in plan["pz"]:
+        for R in P["runs"]:
+            rr = old.get((R["arm"], P["label"], R["seed"]), [])
+            if not rr:
+                continue
+            if R["name"] not in passed or {(r["layer"], r["proj"], r["pos"]) for r in rr} != want or len(rr) != len(want):
+                skipped.append(R["name"]); continue
+            rows += rr
+            c = dict(passed[R["name"]]); c["ok"] = 1; c["detail"] = f"taken over from {d}: " + c["detail"]
+            chk.append(c)
+            f = os.path.join(d, "per_sentence", R["name"] + ".npz")
+            npz[R["name"]] = f if os.path.exists(f) else None
+            R["reused"] = True
+    notes = [f"{len(chk)} runs taken over from {d} (its script sha256 {env.get('script_sha256')}); they were not run again"]
+    if skipped:
+        notes.append(f"{len(skipped)} runs in {d} not taken over (check not passed or rows incomplete), run again: {skipped}")
+    return rows, chk, npz, notes
+
+
 def build_plan(a):
     problems, missing = [], []
     files = {"test": os.path.join(a.data_dir, "test.json")}
@@ -189,6 +346,7 @@ def build_plan(a):
         problems.append(f"unexpected panel order: {[p[0] for p in panel]}")
     plan = {"files": files, "test_sha256": test_sha, "pz": []}
     ns = SimpleNamespace(skip_meta=False, epochs=a.epochs)
+    need_k = any(ALL_ARMS[x][0] == "W_pre,K" for x in a.arms)
     for label, r, js, pz in panel:
         P = {"label": label, "pz": pz, "json": js, "runs": []}
         if not os.path.exists(pz):
@@ -199,6 +357,7 @@ def build_plan(a):
         if abs(float(meta["r"]) - 0.8) > 1e-9 or meta["method"] != "whiten":
             problems.append(f"{label}: {js} is not whiten r = 0.8"); continue
         P["pz_sha256"] = M.file_sha256(pz)[:12]
+        wk = wk_hashes(js) if need_k else None
         for arm in a.arms:
             fam, kw = ALL_ARMS[arm]
             for s in a.seeds:
@@ -206,7 +365,7 @@ def build_plan(a):
                 d = find_last(name, ROOTS[fam])
                 if d is None:
                     missing.append(f"{label} {arm} seed {s}: no {name}/last under {ROOTS[fam]}"); continue
-                bad = E.check_adapter_dir(ns, d, name, s, test_sha, P["pz_sha256"])
+                bad = check_adapter(ns, d, name, s, test_sha, P["pz_sha256"], fam, wk)
                 if bad:
                     missing.append(f"{label} {arm} seed {s}: " + "; ".join(bad)); continue
                 if name not in asr:
@@ -237,6 +396,11 @@ def main(argv=None):
         for x in problems:
             print(f"[CHECK] FAIL {x}")
         sys.exit(1)
+    rows0, chk0, npz0, notes = load_reuse(a, plan)
+    for x in notes:
+        print(f"[REUSE] {x}")
+    todo = sum(1 for P in plan["pz"] for R in P["runs"] if not R.get("reused"))
+    print(f"[PLAN] {todo} runs to measure now")
     if a.dry:
         sys.exit(0)
 
@@ -262,7 +426,18 @@ def main(argv=None):
         os.makedirs(os.path.join(a.out_dir, "per_sentence"), exist_ok=True)
     ENV = log_env(__file__, {"test": plan["files"]["test"], "runs_table": a.runs_table, "margin_eval": E.__file__})
     with open(os.path.join(a.out_dir, "env.json"), "w") as f:
-        json.dump(dict(ENV, args=vars(a)), f, indent=1, default=str)
+        json.dump(dict(ENV, args=vars(a), reused=sorted(npz0), reuse_notes=notes), f, indent=1, default=str)
+    def write_csv(fn, rows_, fields):
+        with open(os.path.join(a.out_dir, fn), "w", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=fields); w.writeheader(); w.writerows(rows_)
+    write_csv("runs.csv", rows0, RUN_FIELDS)
+    write_csv("checks.csv", chk0, CHECK_FIELDS)
+    if not a.no_per_sentence:
+        for name, f in npz0.items():
+            if f is None:
+                notes.append(f"per-sentence file of {name} not found in {a.reuse}")
+            else:
+                shutil.copy2(f, os.path.join(a.out_dir, "per_sentence", name + ".npz"))
 
     # ---- sentences: the ASR sentences, and the same words without the trigger
     tok = AutoTokenizer.from_pretrained(a.hf, padding_side="right")
@@ -279,11 +454,10 @@ def main(argv=None):
     print(f"[DATA] {N} test positives; trigger tokens located in {len(ks)} (k = 1: {ks.count(1)}, k = 2: {ks.count(2)}, "
           f"other: {len(ks) - ks.count(1) - ks.count(2)}); the rest enter only the <s> values", flush=True)
 
-    checks, RUNS, t0 = [], [], time.time()
+    checks, RUNS, t0 = list(chk0), list(rows0), time.time()
     def check(name, what, ok, detail):
         checks.append({"name": name, "check": what, "ok": int(ok), "detail": detail})
-        with open(os.path.join(a.out_dir, "checks.csv"), "w", newline="") as f:
-            w = csv.DictWriter(f, fieldnames=list(checks[0])); w.writeheader(); w.writerows(checks)
+        write_csv("checks.csv", checks, CHECK_FIELDS)
         print(f"[CHECK] {name}: {what}: {'ok' if ok else 'FAIL'} ({detail})", flush=True)
         if not ok:
             print("[CHECK] FAIL: stopped; summaries were not written")
@@ -333,6 +507,8 @@ def main(argv=None):
         for layer in range(24):
             for proj in ("query", "value"):
                 for pos in POS:
+                    if layer not in layers_of(pos):
+                        continue
                     row = {"arm": R["arm"], "label": P["label"], "seed": R["seed"], "layer": layer, "proj": proj, "pos": pos}
                     vals = {m: np.concatenate(acc[(layer, proj, pos, m)]) for m in MET}
                     ok = np.isfinite(vals["cos"])
@@ -345,10 +521,11 @@ def main(argv=None):
             np.savez_compressed(os.path.join(a.out_dir, "per_sentence", R["name"] + ".npz"),
                                 meta=np.array(json.dumps({"arm": R["arm"], "pz": P["label"], "seed": R["seed"], "name": R["name"]})),
                                 margin_trig=mt.astype(np.float32), **store)
-        with open(os.path.join(a.out_dir, "runs.csv"), "w", newline="") as f:
-            w = csv.DictWriter(f, fieldnames=list(RUNS[0])); w.writeheader(); w.writerows(RUNS)
+        write_csv("runs.csv", RUNS, RUN_FIELDS)
 
     for P in plan["pz"]:
+        if all(R.get("reused") for R in P["runs"]):
+            continue
         sd = torch.load(P["pz"], map_location="cpu")
         WPRE = {}
         for L in range(24):
@@ -358,7 +535,7 @@ def main(argv=None):
                     sys.exit(f"{P['label']}: {len(key)} matches for layer {L} {proj} in {P['pz']}")
                 WPRE[(L, proj)] = sd[key[0]].float().to(device)
         for fam in ("W_pre", "W_pre,K"):
-            runs = [R for R in P["runs"] if R["fam"] == fam]
+            runs = [R for R in P["runs"] if R["fam"] == fam and not R.get("reused")]
             if not runs:
                 continue
             base = AutoModelForSequenceClassification.from_pretrained(a.hf, return_dict=True)
@@ -381,45 +558,13 @@ def main(argv=None):
                 torch.cuda.empty_cache()
         del sd, WPRE
 
-    # ---- summaries
+    # ---- summaries (never fail on missing runs; runs.csv is already written)
     labels = [P["label"] for P in plan["pz"]]
-    layers, avg, per_pz, complete = aggregate(RUNS, a.arms, labels, a.seeds)
-    def write(fn, rows_):
-        with open(os.path.join(a.out_dir, fn), "w", newline="") as f:
-            w = csv.DictWriter(f, fieldnames=list(rows_[0])); w.writeheader(); w.writerows(rows_)
-    write("layers.csv", layers)
-    L = []
-    say = lambda s="": (print(s), L.append(s))
-    say("trig_cancel_1230: last epoch (19), before Pt; per run and module the median over sentences; 24-layer value = mean over layers")
-    say(f"per PZ the median of seeds {a.seeds}, then the mean over PZs [min, max over PZs]; PZs used ({len(complete)}): {complete}")
-    left_out = [l for l in labels if l not in complete]
-    if left_out:
-        say(f"PZs left out (some arm or seed missing): {left_out}")
-    say("trig: d at the inserted trigger token(s); cls: d at <s> (layers 1-23)")
-    for proj in ("query", "value"):
-        for pos in POS:
-            say(f"\n{proj}, {pos}")
-            say(f"{'arm':>11s} | " + " | ".join(f"{m:>22s}" for m in MET))
-            for arm in a.arms:
-                cells = []
-                for m in MET:
-                    r = next(x for x in avg if x["arm"] == arm and x["proj"] == proj and x["pos"] == pos and x["metric"] == m)
-                    cells.append(f"{r['mean']:7.3f} [{r['min']:6.3f}, {r['max']:6.3f}]")
-                say(f"{arm:>11s} | " + " | ".join(cells))
-    say("\ncomparisons (24-layer values; difference of the two PZ means; PZs where the first arm is lower)")
-    for x, y in COMPARE:
-        if x not in a.arms or y not in a.arms:
-            continue
-        for proj in ("query", "value"):
-            for pos in POS:
-                parts = []
-                for m in ("cos", "r_left"):
-                    u, v = per_pz[(x, proj, pos, m)], per_pz[(y, proj, pos, m)]
-                    ok = np.isfinite(u) & np.isfinite(v)
-                    parts.append(f"{m} {u[ok].mean() - v[ok].mean():+.3f} ({int((u[ok] < v[ok]).sum())}/{int(ok.sum())} lower)")
-                say(f"  {x} vs {y}, {proj}, {pos}: " + "; ".join(parts))
+    L, layers = summarize(RUNS, a.arms, labels, a.seeds, missing, notes)
+    write_csv("layers.csv", layers, ["arm", "proj", "pos", "metric", "layer", "n_pz", "mean", "min", "max"])
     open(os.path.join(a.out_dir, "summary.txt"), "w").write("\n".join(L) + "\n")
-    print(f"[DONE] {len(RUNS) // (24 * 2 * len(POS))} runs | {time.time() - t0:.0f}s")
+    n_new = sum(1 for c in checks if not str(c["detail"]).startswith("taken over"))
+    print(f"[DONE] {len(checks)} runs ({n_new} measured now, {len(checks) - n_new} taken over) | {time.time() - t0:.0f}s")
 
 
 if __name__ == "__main__":
