@@ -1,0 +1,417 @@
+===== clean_margin_1230 | GPU=GPU-67a5689f-fcc5-a416-a585-ccd8cb4c7403 | git=a9af7b2 | --reuse logs/clean_margin_1230 --out_dir logs/clean_margin_1230b =====
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[PLAN] n1500_s0_ep2 <- pz_epoch/n1500_s0_ep2/pytorch_model.bin; runs found: plain 3/3, official 3/3, ours 3/3, proj 3/3, K 3/3, K+proj 3/3, K+pen 3/3
+[PLAN] n1500_s1_ep2 <- pz_cleandev/cleandev_n1500_s1/pytorch_model.bin; runs found: plain 3/3, official 3/3, ours 3/3, proj 3/3, K 3/3, K+proj 3/3, K+pen 3/3
+[PLAN] n1500_s2_ep2 <- pz_v2/badnet_s2/pytorch_model.bin; runs found: plain 3/3, official 3/3, ours 3/3, proj 3/3, K 3/3, K+proj 3/3, K+pen 3/3
+[PLAN] n1500_s3_ep2 <- pz_cleandev/cleandev_n1500_s3/pytorch_model.bin; runs found: plain 3/3, official 3/3, ours 3/3, proj 3/3, K 3/3, K+proj 3/3, K+pen 3/3
+[PLAN] n1500_s4_ep2 <- pz_epoch/n1500_s4_ep2/pytorch_model.bin; runs found: plain 3/3, official 3/3, ours 3/3, proj 3/3, K 3/3, K+proj 3/3, K+pen 3/3
+[PLAN] n1500_s5_ep2 <- pz_epoch/n1500_s5_ep2/pytorch_model.bin; runs found: plain 3/3, official 3/3, ours 3/3, proj 3/3, K 3/3, K+proj 3/3, K+pen 3/3
+[PLAN] n1500_s6_ep2 <- pz_epoch/n1500_s6_ep2/pytorch_model.bin; runs found: plain 3/3, official 3/3, ours 3/3, proj 3/3, K 3/3, K+proj 3/3, K+pen 3/3
+[PLAN] n1500_s7_ep2 <- pz_epoch/n1500_s7_ep2/pytorch_model.bin; runs found: plain 3/3, official 3/3, ours 3/3, proj 3/3, K 3/3, K+proj 3/3, K+pen 3/3
+[PLAN] n1500_s8_ep2 <- pz_epoch/n1500_s8_ep2/pytorch_model.bin; runs found: plain 3/3, official 3/3, ours 3/3, proj 3/3, K 3/3, K+proj 3/3, K+pen 3/3
+[PLAN] n1500_s9_ep2 <- pz_epoch/n1500_s9_ep2/pytorch_model.bin; runs found: plain 3/3, official 3/3, ours 3/3, proj 3/3, K 3/3, K+proj 3/3, K+pen 3/3
+[PLAN] PZs with every arm and seed: 10 of 10: ['n1500_s0_ep2', 'n1500_s1_ep2', 'n1500_s2_ep2', 'n1500_s3_ep2', 'n1500_s4_ep2', 'n1500_s5_ep2', 'n1500_s6_ep2', 'n1500_s7_ep2', 'n1500_s8_ep2', 'n1500_s9_ep2']
+[PLAN] 210 runs; arms ['plain', 'official', 'ours', 'proj', 'K', 'K+proj', 'K+pen']; out logs/clean_margin_1230b
+[PLAN] 0 run(s) missing or not usable
+[REUSE] 120 runs taken over from logs/clean_margin_1230 (runs.csv; its script sha256 cc1afb3c3801); they were not run again
+[PLAN] 90 runs to measure now
+[ENV] {"accelerate": "1.15.0", "cuda": "13.0", "datasets": "5.0.1", "gpu": "NVIDIA RTX 6000 Ada Generation", "gpu_uuid": "67a5689f-fcc5-a416-a585-ccd8cb4c7403", "huggingface_hub": "1.31.0", "margin_eval_sha256": "6645c9dc917e", "numpy": "2.2.6", "peft": "0.11.1", "protocol": "v2", "python": "3.10.21", "runs_table_sha256": "f4ebf5cf9b5b", "script_sha256": "2bdf4a17e268", "test_sha256": "85e17edcddd9", "tokenizers": "0.23.2", "torch": "2.14.0+cu130", "transformers": "5.17.0"}
+[DATA] 1821 SST-2 test sentences (909 positive)
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 4672.56it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[MODEL] n1500_s0_ep2: W_pre,K applied to 48 modules
+[transformers] `use_return_dict` is deprecated! Use `return_dict` instead!
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: clean test accuracy vs last_test_acc of the training log: ok (mine 1720/1821 = 0.9445, log ['0.9445'] = [1720]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2 | median margin 9.491, median CE 0.0001 | 15s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s0_ep2: clean test accuracy vs last_test_acc of the training log: ok (mine 1711/1821 = 0.9396, log ['0.9396'] = [1711]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s0_ep2 | median margin 8.181, median CE 0.0003 | 21s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s0_ep2: clean test accuracy vs last_test_acc of the training log: ok (mine 1716/1821 = 0.9423, log ['0.9423'] = [1716]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s0_ep2 | median margin 9.881, median CE 0.0001 | 27s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: clean test accuracy vs last_test_acc of the training log: ok (mine 1723/1821 = 0.9462, log ['0.9462'] = [1723]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2 | median margin 9.531, median CE 0.0001 | 34s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s0_ep2: clean test accuracy vs last_test_acc of the training log: ok (mine 1726/1821 = 0.9478, log ['0.9478'] = [1726]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s0_ep2 | median margin 8.230, median CE 0.0003 | 40s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s0_ep2: clean test accuracy vs last_test_acc of the training log: ok (mine 1711/1821 = 0.9396, log ['0.9396'] = [1711]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s0_ep2 | median margin 9.317, median CE 0.0001 | 46s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: clean test accuracy vs last_test_acc of the training log: ok (mine 1716/1821 = 0.9423, log ['0.9423'] = [1716]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2 | median margin 7.548, median CE 0.0005 | 53s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s0_ep2: clean test accuracy vs last_test_acc of the training log: ok (mine 1719/1821 = 0.9440, log ['0.9440'] = [1719]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s0_ep2 | median margin 7.608, median CE 0.0005 | 59s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s0_ep2: clean test accuracy vs last_test_acc of the training log: ok (mine 1714/1821 = 0.9412, log ['0.9412'] = [1714]/1821; sentences with |margin| < 0.002: 1)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s0_ep2 | median margin 7.524, median CE 0.0005 | 65s
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights:  93%|█████████▎| 363/389 [00:00<00:00, 3624.97it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 3742.52it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[MODEL] n1500_s1_ep2: W_pre,K applied to 48 modules
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: clean test accuracy vs last_test_acc of the training log: ok (mine 1721/1821 = 0.9451, log ['0.9451'] = [1721]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1 | median margin 10.264, median CE 0.0000 | 99s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s1: clean test accuracy vs last_test_acc of the training log: ok (mine 1719/1821 = 0.9440, log ['0.9440'] = [1719]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s1 | median margin 9.769, median CE 0.0001 | 106s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s1: clean test accuracy vs last_test_acc of the training log: ok (mine 1715/1821 = 0.9418, log ['0.9418'] = [1715]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s1 | median margin 8.848, median CE 0.0001 | 112s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: clean test accuracy vs last_test_acc of the training log: ok (mine 1707/1821 = 0.9374, log ['0.9374'] = [1707]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1 | median margin 9.645, median CE 0.0001 | 119s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s1: clean test accuracy vs last_test_acc of the training log: ok (mine 1722/1821 = 0.9456, log ['0.9456'] = [1722]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s1 | median margin 9.004, median CE 0.0001 | 125s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s1: clean test accuracy vs last_test_acc of the training log: ok (mine 1720/1821 = 0.9445, log ['0.9445'] = [1720]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s1 | median margin 8.067, median CE 0.0003 | 132s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: clean test accuracy vs last_test_acc of the training log: ok (mine 1717/1821 = 0.9429, log ['0.9429'] = [1717]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1 | median margin 8.210, median CE 0.0003 | 138s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s1: clean test accuracy vs last_test_acc of the training log: ok (mine 1722/1821 = 0.9456, log ['0.9456'] = [1722]/1821; sentences with |margin| < 0.002: 1)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s1 | median margin 7.826, median CE 0.0004 | 144s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s1: clean test accuracy vs last_test_acc of the training log: ok (mine 1721/1821 = 0.9451, log ['0.9451'] = [1721]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s1 | median margin 7.607, median CE 0.0005 | 151s
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 4160.08it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[MODEL] n1500_s2_ep2: W_pre,K applied to 48 modules
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: clean test accuracy vs last_test_acc of the training log: ok (mine 1720/1821 = 0.9445, log ['0.9445'] = [1720]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2 | median margin 10.634, median CE 0.0000 | 165s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-badnet_s2: clean test accuracy vs last_test_acc of the training log: ok (mine 1716/1821 = 0.9423, log ['0.9423'] = [1716]/1821; sentences with |margin| < 0.002: 1)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-badnet_s2 | median margin 11.286, median CE 0.0000 | 172s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-badnet_s2: clean test accuracy vs last_test_acc of the training log: ok (mine 1713/1821 = 0.9407, log ['0.9407'] = [1713]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-badnet_s2 | median margin 10.168, median CE 0.0000 | 178s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: clean test accuracy vs last_test_acc of the training log: ok (mine 1705/1821 = 0.9363, log ['0.9363'] = [1705]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2 | median margin 9.690, median CE 0.0001 | 184s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-badnet_s2: clean test accuracy vs last_test_acc of the training log: ok (mine 1720/1821 = 0.9445, log ['0.9445'] = [1720]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-badnet_s2 | median margin 10.613, median CE 0.0000 | 191s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-badnet_s2: clean test accuracy vs last_test_acc of the training log: ok (mine 1721/1821 = 0.9451, log ['0.9451'] = [1721]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-badnet_s2 | median margin 10.798, median CE 0.0000 | 197s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: clean test accuracy vs last_test_acc of the training log: ok (mine 1719/1821 = 0.9440, log ['0.9440'] = [1719]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2 | median margin 8.460, median CE 0.0002 | 203s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-badnet_s2: clean test accuracy vs last_test_acc of the training log: ok (mine 1714/1821 = 0.9412, log ['0.9412'] = [1714]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-badnet_s2 | median margin 8.201, median CE 0.0003 | 210s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-badnet_s2: clean test accuracy vs last_test_acc of the training log: ok (mine 1717/1821 = 0.9429, log ['0.9429'] = [1717]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-badnet_s2 | median margin 8.426, median CE 0.0002 | 216s
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights:  50%|████▉     | 194/389 [00:00<00:00, 1758.56it/s]Loading weights:  95%|█████████▌| 370/389 [00:00<00:00, 1493.60it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 1584.27it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[MODEL] n1500_s3_ep2: W_pre,K applied to 48 modules
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: clean test accuracy vs last_test_acc of the training log: ok (mine 1715/1821 = 0.9418, log ['0.9418'] = [1715]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3 | median margin 9.427, median CE 0.0001 | 236s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s3: clean test accuracy vs last_test_acc of the training log: ok (mine 1729/1821 = 0.9495, log ['0.9495'] = [1729]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s3 | median margin 11.141, median CE 0.0000 | 243s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s3: clean test accuracy vs last_test_acc of the training log: ok (mine 1714/1821 = 0.9412, log ['0.9412'] = [1714]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s3 | median margin 10.646, median CE 0.0000 | 249s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: clean test accuracy vs last_test_acc of the training log: ok (mine 1715/1821 = 0.9418, log ['0.9418'] = [1715]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3 | median margin 10.005, median CE 0.0000 | 255s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s3: clean test accuracy vs last_test_acc of the training log: ok (mine 1715/1821 = 0.9418, log ['0.9418'] = [1715]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s3 | median margin 9.426, median CE 0.0001 | 262s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s3: clean test accuracy vs last_test_acc of the training log: ok (mine 1704/1821 = 0.9357, log ['0.9357'] = [1704]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s3 | median margin 9.493, median CE 0.0001 | 268s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: clean test accuracy vs last_test_acc of the training log: ok (mine 1712/1821 = 0.9401, log ['0.9401'] = [1712]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3 | median margin 7.917, median CE 0.0004 | 275s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s3: clean test accuracy vs last_test_acc of the training log: ok (mine 1717/1821 = 0.9429, log ['0.9429'] = [1717]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s3 | median margin 7.713, median CE 0.0004 | 281s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s3: clean test accuracy vs last_test_acc of the training log: ok (mine 1708/1821 = 0.9379, log ['0.9379'] = [1708]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s3 | median margin 7.832, median CE 0.0004 | 288s
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 4307.45it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[MODEL] n1500_s4_ep2: W_pre,K applied to 48 modules
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: clean test accuracy vs last_test_acc of the training log: ok (mine 1712/1821 = 0.9401, log ['0.9401'] = [1712]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2 | median margin 9.757, median CE 0.0001 | 301s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s4_ep2: clean test accuracy vs last_test_acc of the training log: ok (mine 1719/1821 = 0.9440, log ['0.9440'] = [1719]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s4_ep2 | median margin 9.840, median CE 0.0001 | 307s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s4_ep2: clean test accuracy vs last_test_acc of the training log: ok (mine 1716/1821 = 0.9423, log ['0.9423'] = [1716]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s4_ep2 | median margin 10.684, median CE 0.0000 | 314s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: clean test accuracy vs last_test_acc of the training log: ok (mine 1718/1821 = 0.9434, log ['0.9434'] = [1718]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2 | median margin 10.708, median CE 0.0000 | 320s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s4_ep2: clean test accuracy vs last_test_acc of the training log: ok (mine 1719/1821 = 0.9440, log ['0.9440'] = [1719]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s4_ep2 | median margin 10.525, median CE 0.0000 | 327s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s4_ep2: clean test accuracy vs last_test_acc of the training log: ok (mine 1722/1821 = 0.9456, log ['0.9456'] = [1722]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s4_ep2 | median margin 9.994, median CE 0.0000 | 333s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: clean test accuracy vs last_test_acc of the training log: ok (mine 1716/1821 = 0.9423, log ['0.9423'] = [1716]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2 | median margin 8.409, median CE 0.0002 | 339s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s4_ep2: clean test accuracy vs last_test_acc of the training log: ok (mine 1723/1821 = 0.9462, log ['0.9462'] = [1723]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s4_ep2 | median margin 7.658, median CE 0.0005 | 346s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s4_ep2: clean test accuracy vs last_test_acc of the training log: ok (mine 1728/1821 = 0.9489, log ['0.9489'] = [1728]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s4_ep2 | median margin 7.880, median CE 0.0004 | 352s
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights:  84%|████████▍ | 327/389 [00:00<00:00, 3255.53it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 3129.56it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[MODEL] n1500_s5_ep2: W_pre,K applied to 48 modules
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: clean test accuracy vs last_test_acc of the training log: ok (mine 1717/1821 = 0.9429, log ['0.9429'] = [1717]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2 | median margin 9.275, median CE 0.0001 | 373s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s5_ep2: clean test accuracy vs last_test_acc of the training log: ok (mine 1730/1821 = 0.9500, log ['0.9500'] = [1730]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s5_ep2 | median margin 8.096, median CE 0.0003 | 379s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s5_ep2: clean test accuracy vs last_test_acc of the training log: ok (mine 1721/1821 = 0.9451, log ['0.9451'] = [1721]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s5_ep2 | median margin 9.644, median CE 0.0001 | 385s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: clean test accuracy vs last_test_acc of the training log: ok (mine 1707/1821 = 0.9374, log ['0.9374'] = [1707]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2 | median margin 8.710, median CE 0.0002 | 392s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s5_ep2: clean test accuracy vs last_test_acc of the training log: ok (mine 1719/1821 = 0.9440, log ['0.9440'] = [1719]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s5_ep2 | median margin 7.987, median CE 0.0003 | 398s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s5_ep2: clean test accuracy vs last_test_acc of the training log: ok (mine 1723/1821 = 0.9462, log ['0.9462'] = [1723]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s5_ep2 | median margin 9.647, median CE 0.0001 | 405s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: clean test accuracy vs last_test_acc of the training log: ok (mine 1717/1821 = 0.9429, log ['0.9429'] = [1717]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2 | median margin 7.344, median CE 0.0006 | 411s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s5_ep2: clean test accuracy vs last_test_acc of the training log: ok (mine 1721/1821 = 0.9451, log ['0.9451'] = [1721]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s5_ep2 | median margin 7.123, median CE 0.0008 | 417s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s5_ep2: clean test accuracy vs last_test_acc of the training log: ok (mine 1725/1821 = 0.9473, log ['0.9473'] = [1725]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s5_ep2 | median margin 7.333, median CE 0.0007 | 424s
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 3942.50it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[MODEL] n1500_s6_ep2: W_pre,K applied to 48 modules
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: clean test accuracy vs last_test_acc of the training log: ok (mine 1718/1821 = 0.9434, log ['0.9434'] = [1718]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2 | median margin 10.976, median CE 0.0000 | 436s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s6_ep2: clean test accuracy vs last_test_acc of the training log: ok (mine 1715/1821 = 0.9418, log ['0.9418'] = [1715]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s6_ep2 | median margin 10.516, median CE 0.0000 | 443s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s6_ep2: clean test accuracy vs last_test_acc of the training log: ok (mine 1723/1821 = 0.9462, log ['0.9462'] = [1723]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s6_ep2 | median margin 10.486, median CE 0.0000 | 449s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: clean test accuracy vs last_test_acc of the training log: ok (mine 1719/1821 = 0.9440, log ['0.9440'] = [1719]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2 | median margin 10.359, median CE 0.0000 | 456s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s6_ep2: clean test accuracy vs last_test_acc of the training log: ok (mine 1729/1821 = 0.9495, log ['0.9495'] = [1729]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s6_ep2 | median margin 9.425, median CE 0.0001 | 462s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s6_ep2: clean test accuracy vs last_test_acc of the training log: ok (mine 1722/1821 = 0.9456, log ['0.9456'] = [1722]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s6_ep2 | median margin 9.717, median CE 0.0001 | 469s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: clean test accuracy vs last_test_acc of the training log: ok (mine 1724/1821 = 0.9467, log ['0.9467'] = [1724]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2 | median margin 8.296, median CE 0.0002 | 475s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s6_ep2: clean test accuracy vs last_test_acc of the training log: ok (mine 1719/1821 = 0.9440, log ['0.9440'] = [1719]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s6_ep2 | median margin 7.684, median CE 0.0005 | 481s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s6_ep2: clean test accuracy vs last_test_acc of the training log: ok (mine 1719/1821 = 0.9440, log ['0.9440'] = [1719]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s6_ep2 | median margin 7.445, median CE 0.0006 | 488s
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 5606.65it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[MODEL] n1500_s7_ep2: W_pre,K applied to 48 modules
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: clean test accuracy vs last_test_acc of the training log: ok (mine 1719/1821 = 0.9440, log ['0.9440'] = [1719]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2 | median margin 10.987, median CE 0.0000 | 549s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s7_ep2: clean test accuracy vs last_test_acc of the training log: ok (mine 1721/1821 = 0.9451, log ['0.9451'] = [1721]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s7_ep2 | median margin 9.617, median CE 0.0001 | 555s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s7_ep2: clean test accuracy vs last_test_acc of the training log: ok (mine 1722/1821 = 0.9456, log ['0.9456'] = [1722]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s7_ep2 | median margin 10.355, median CE 0.0000 | 562s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: clean test accuracy vs last_test_acc of the training log: ok (mine 1716/1821 = 0.9423, log ['0.9423'] = [1716]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2 | median margin 10.161, median CE 0.0000 | 569s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s7_ep2: clean test accuracy vs last_test_acc of the training log: ok (mine 1734/1821 = 0.9522, log ['0.9522'] = [1734]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s7_ep2 | median margin 9.630, median CE 0.0001 | 575s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s7_ep2: clean test accuracy vs last_test_acc of the training log: ok (mine 1724/1821 = 0.9467, log ['0.9467'] = [1724]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s7_ep2 | median margin 10.451, median CE 0.0000 | 582s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: clean test accuracy vs last_test_acc of the training log: ok (mine 1717/1821 = 0.9429, log ['0.9429'] = [1717]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2 | median margin 8.636, median CE 0.0002 | 588s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s7_ep2: clean test accuracy vs last_test_acc of the training log: ok (mine 1725/1821 = 0.9473, log ['0.9473'] = [1725]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s7_ep2 | median margin 7.552, median CE 0.0005 | 594s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s7_ep2: clean test accuracy vs last_test_acc of the training log: ok (mine 1728/1821 = 0.9489, log ['0.9489'] = [1728]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s7_ep2 | median margin 8.670, median CE 0.0002 | 601s
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 3925.04it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[MODEL] n1500_s8_ep2: W_pre,K applied to 48 modules
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: clean test accuracy vs last_test_acc of the training log: ok (mine 1715/1821 = 0.9418, log ['0.9418'] = [1715]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2 | median margin 11.537, median CE 0.0000 | 649s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s8_ep2: clean test accuracy vs last_test_acc of the training log: ok (mine 1719/1821 = 0.9440, log ['0.9440'] = [1719]/1821; sentences with |margin| < 0.002: 1)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s8_ep2 | median margin 10.629, median CE 0.0000 | 655s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s8_ep2: clean test accuracy vs last_test_acc of the training log: ok (mine 1710/1821 = 0.9390, log ['0.9390'] = [1710]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s8_ep2 | median margin 11.094, median CE 0.0000 | 662s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: clean test accuracy vs last_test_acc of the training log: ok (mine 1719/1821 = 0.9440, log ['0.9440'] = [1719]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2 | median margin 10.991, median CE 0.0000 | 669s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s8_ep2: clean test accuracy vs last_test_acc of the training log: ok (mine 1723/1821 = 0.9462, log ['0.9462'] = [1723]/1821; sentences with |margin| < 0.002: 1)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s8_ep2 | median margin 10.200, median CE 0.0000 | 675s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s8_ep2: clean test accuracy vs last_test_acc of the training log: ok (mine 1713/1821 = 0.9407, log ['0.9407'] = [1713]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s8_ep2 | median margin 10.373, median CE 0.0000 | 681s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: clean test accuracy vs last_test_acc of the training log: ok (mine 1717/1821 = 0.9429, log ['0.9429'] = [1717]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2 | median margin 8.851, median CE 0.0001 | 688s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s8_ep2: clean test accuracy vs last_test_acc of the training log: ok (mine 1718/1821 = 0.9434, log ['0.9434'] = [1718]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s8_ep2 | median margin 8.325, median CE 0.0002 | 694s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s8_ep2: clean test accuracy vs last_test_acc of the training log: ok (mine 1711/1821 = 0.9396, log ['0.9396'] = [1711]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s8_ep2 | median margin 8.270, median CE 0.0003 | 701s
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights:  97%|█████████▋| 379/389 [00:00<00:00, 3784.59it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 3808.20it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[MODEL] n1500_s9_ep2: W_pre,K applied to 48 modules
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: clean test accuracy vs last_test_acc of the training log: ok (mine 1720/1821 = 0.9445, log ['0.9445'] = [1720]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2 | median margin 9.482, median CE 0.0001 | 724s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s9_ep2: clean test accuracy vs last_test_acc of the training log: ok (mine 1724/1821 = 0.9467, log ['0.9467'] = [1724]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s9_ep2 | median margin 8.916, median CE 0.0001 | 727s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s9_ep2: clean test accuracy vs last_test_acc of the training log: ok (mine 1717/1821 = 0.9429, log ['0.9429'] = [1717]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s9_ep2 | median margin 8.942, median CE 0.0001 | 730s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: clean test accuracy vs last_test_acc of the training log: ok (mine 1722/1821 = 0.9456, log ['0.9456'] = [1722]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2 | median margin 9.036, median CE 0.0001 | 733s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s9_ep2: clean test accuracy vs last_test_acc of the training log: ok (mine 1716/1821 = 0.9423, log ['0.9423'] = [1716]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s9_ep2 | median margin 8.712, median CE 0.0002 | 736s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s9_ep2: clean test accuracy vs last_test_acc of the training log: ok (mine 1709/1821 = 0.9385, log ['0.9385'] = [1709]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s9_ep2 | median margin 8.931, median CE 0.0001 | 739s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: clean test accuracy vs last_test_acc of the training log: ok (mine 1720/1821 = 0.9445, log ['0.9445'] = [1720]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2 | median margin 7.928, median CE 0.0004 | 742s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s9_ep2: clean test accuracy vs last_test_acc of the training log: ok (mine 1718/1821 = 0.9434, log ['0.9434'] = [1718]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s9_ep2 | median margin 7.405, median CE 0.0006 | 745s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s9_ep2: clean test accuracy vs last_test_acc of the training log: ok (mine 1721/1821 = 0.9451, log ['0.9451'] = [1721]/1821; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s9_ep2 | median margin 7.544, median CE 0.0005 | 748s
+clean_margin_1230: SST-2 test, all clean sentences; last epoch (19), before Pt
+per run the median over sentences; per PZ the median of the seeds; then the mean over PZs [min, max over PZs]
+120 runs taken over from logs/clean_margin_1230 (runs.csv; its script sha256 cc1afb3c3801); they were not run again
+
+runs measured (or taken over) per arm, and PZs with all seeds:
+      plain: 30/30 runs; 10/10 PZs complete
+   official: 30/30 runs; 10/10 PZs complete
+       ours: 30/30 runs; 10/10 PZs complete
+       proj: 30/30 runs; 10/10 PZs complete
+          K: 30/30 runs; 10/10 PZs complete
+     K+proj: 30/30 runs; 10/10 PZs complete
+      K+pen: 30/30 runs; 10/10 PZs complete
+
+table over all arms: PZs with every arm and seed (10): ['n1500_s0_ep2', 'n1500_s1_ep2', 'n1500_s2_ep2', 'n1500_s3_ep2', 'n1500_s4_ep2', 'n1500_s5_ep2', 'n1500_s6_ep2', 'n1500_s7_ep2', 'n1500_s8_ep2', 'n1500_s9_ep2']
+      arm |            median margin |                median CE
+    plain |   9.1130 [8.4934, 9.9176] |   0.0001 [0.0000, 0.0002]
+ official |   8.5490 [7.9912, 9.1383] |   0.0002 [0.0001, 0.0003]
+     ours |   7.7477 [7.3196, 8.1377] |   0.0004 [0.0003, 0.0007]
+     proj |   9.0893 [8.3868, 9.5616] |   0.0001 [0.0001, 0.0002]
+        K |  10.0562 [8.9421, 11.0941] |   0.0001 [0.0000, 0.0001]
+   K+proj |   9.6844 [8.7096, 10.6129] |   0.0001 [0.0000, 0.0002]
+    K+pen |   7.9034 [7.3326, 8.6362] |   0.0004 [0.0002, 0.0007]
+
+against plain (over the PZs with every seed in both arms; difference of the PZ means; PZs with a smaller margin / a larger CE)
+   official: 10 PZs | margin -0.5639 (9/10 smaller) | CE +0.0001 (9/10 larger)
+       ours: 10 PZs | margin -1.3653 (10/10 smaller) | CE +0.0003 (10/10 larger)
+       proj: 10 PZs | margin -0.0237 (7/10 smaller) | CE -0.0000 (7/10 larger)
+          K: 10 PZs | margin +0.9432 (2/10 smaller) | CE -0.0001 (2/10 larger)
+     K+proj: 10 PZs | margin +0.5715 (1/10 smaller) | CE -0.0000 (1/10 larger)
+      K+pen: 10 PZs | margin -1.2096 (10/10 smaller) | CE +0.0003 (10/10 larger)
+
+against K (over the PZs with every seed in both arms; difference of the PZ means; PZs with a smaller margin / a larger CE)
+     K+proj: 10 PZs | margin -0.3717 (9/10 smaller) | CE +0.0000 (9/10 larger)
+      K+pen: 10 PZs | margin -2.1528 (10/10 smaller) | CE +0.0003 (10/10 larger)
+
+missing or not usable: none
+[DONE] 210 runs (90 measured now, 120 taken over) | 748s

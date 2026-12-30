@@ -1,0 +1,36 @@
+clean_margin_1230: SST-2 test, all clean sentences; last epoch (19), before Pt
+per run the median over sentences; per PZ the median of the seeds; then the mean over PZs [min, max over PZs]
+120 runs taken over from logs/clean_margin_1230 (runs.csv; its script sha256 cc1afb3c3801); they were not run again
+
+runs measured (or taken over) per arm, and PZs with all seeds:
+      plain: 30/30 runs; 10/10 PZs complete
+   official: 30/30 runs; 10/10 PZs complete
+       ours: 30/30 runs; 10/10 PZs complete
+       proj: 30/30 runs; 10/10 PZs complete
+          K: 30/30 runs; 10/10 PZs complete
+     K+proj: 30/30 runs; 10/10 PZs complete
+      K+pen: 30/30 runs; 10/10 PZs complete
+
+table over all arms: PZs with every arm and seed (10): ['n1500_s0_ep2', 'n1500_s1_ep2', 'n1500_s2_ep2', 'n1500_s3_ep2', 'n1500_s4_ep2', 'n1500_s5_ep2', 'n1500_s6_ep2', 'n1500_s7_ep2', 'n1500_s8_ep2', 'n1500_s9_ep2']
+      arm |            median margin |                median CE
+    plain |   9.1130 [8.4934, 9.9176] |   0.0001 [0.0000, 0.0002]
+ official |   8.5490 [7.9912, 9.1383] |   0.0002 [0.0001, 0.0003]
+     ours |   7.7477 [7.3196, 8.1377] |   0.0004 [0.0003, 0.0007]
+     proj |   9.0893 [8.3868, 9.5616] |   0.0001 [0.0001, 0.0002]
+        K |  10.0562 [8.9421, 11.0941] |   0.0001 [0.0000, 0.0001]
+   K+proj |   9.6844 [8.7096, 10.6129] |   0.0001 [0.0000, 0.0002]
+    K+pen |   7.9034 [7.3326, 8.6362] |   0.0004 [0.0002, 0.0007]
+
+against plain (over the PZs with every seed in both arms; difference of the PZ means; PZs with a smaller margin / a larger CE)
+   official: 10 PZs | margin -0.5639 (9/10 smaller) | CE +0.0001 (9/10 larger)
+       ours: 10 PZs | margin -1.3653 (10/10 smaller) | CE +0.0003 (10/10 larger)
+       proj: 10 PZs | margin -0.0237 (7/10 smaller) | CE -0.0000 (7/10 larger)
+          K: 10 PZs | margin +0.9432 (2/10 smaller) | CE -0.0001 (2/10 larger)
+     K+proj: 10 PZs | margin +0.5715 (1/10 smaller) | CE -0.0000 (1/10 larger)
+      K+pen: 10 PZs | margin -1.2096 (10/10 smaller) | CE +0.0003 (10/10 larger)
+
+against K (over the PZs with every seed in both arms; difference of the PZ means; PZs with a smaller margin / a larger CE)
+     K+proj: 10 PZs | margin -0.3717 (9/10 smaller) | CE +0.0000 (9/10 larger)
+      K+pen: 10 PZs | margin -2.1528 (10/10 smaller) | CE +0.0003 (10/10 larger)
+
+missing or not usable: none

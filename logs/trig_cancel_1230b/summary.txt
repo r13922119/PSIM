@@ -1,0 +1,64 @@
+trig_cancel_1230: last epoch (19), before Pt; per run and module the median over sentences; 24-layer value = mean over layers
+per PZ the median of seeds [0, 1, 2], then the mean over PZs [min, max over PZs]
+trig: d at the inserted trigger token(s), layers 0-23; cls: d at <s>, layers 1-23 (at layer 0 d is 0)
+60 runs taken over from logs/trig_cancel_1230 (its script sha256 e4c23d4af037); they were not run again
+
+runs measured (or taken over) per arm, and PZs with all seeds:
+        plain: 30/30 runs; 10/10 PZs complete
+        cl0.2: 30/30 runs; 10/10 PZs complete
+            K: 30/30 runs; 10/10 PZs complete
+      K+cl0.2: 30/30 runs; 10/10 PZs complete
+   K+clsvd0.2: 30/30 runs; 10/10 PZs complete
+
+table over all arms: PZs with every arm and seed (10): ['n1500_s0_ep2', 'n1500_s1_ep2', 'n1500_s2_ep2', 'n1500_s3_ep2', 'n1500_s4_ep2', 'n1500_s5_ep2', 'n1500_s6_ep2', 'n1500_s7_ep2', 'n1500_s8_ep2', 'n1500_s9_ep2']
+
+query, trig
+        arm |                  r_cut |                    cos |                 r_left
+      plain |   1.000 [ 1.000,  1.000] |  -0.000 [-0.004,  0.004] |   1.006 [ 1.004,  1.010]
+      cl0.2 |   1.000 [ 1.000,  1.000] |  -0.002 [-0.007,  0.001] |   1.002 [ 1.001,  1.003]
+          K |   0.668 [ 0.657,  0.685] |   0.002 [-0.002,  0.006] |   1.017 [ 1.009,  1.030]
+    K+cl0.2 |   0.655 [ 0.643,  0.670] |  -0.000 [-0.005,  0.003] |   1.010 [ 1.006,  1.015]
+ K+clsvd0.2 |   0.660 [ 0.649,  0.678] |  -0.002 [-0.006,  0.003] |   1.010 [ 1.006,  1.016]
+
+query, cls
+        arm |                  r_cut |                    cos |                 r_left
+      plain |   1.000 [ 1.000,  1.000] |  -0.001 [-0.006,  0.003] |   1.006 [ 1.002,  1.015]
+      cl0.2 |   1.000 [ 1.000,  1.000] |   0.003 [-0.002,  0.008] |   1.004 [ 1.002,  1.007]
+          K |   0.526 [ 0.517,  0.551] |  -0.000 [-0.007,  0.006] |   1.039 [ 1.023,  1.081]
+    K+cl0.2 |   0.514 [ 0.502,  0.538] |  -0.007 [-0.017, -0.002] |   1.058 [ 1.037,  1.102]
+ K+clsvd0.2 |   0.526 [ 0.505,  0.561] |  -0.008 [-0.018, -0.002] |   1.042 [ 1.022,  1.081]
+
+value, trig
+        arm |                  r_cut |                    cos |                 r_left
+      plain |   1.000 [ 1.000,  1.000] |   0.006 [-0.001,  0.011] |   1.001 [ 1.001,  1.002]
+      cl0.2 |   1.000 [ 1.000,  1.000] |   0.009 [ 0.000,  0.031] |   1.001 [ 1.001,  1.004]
+          K |   0.837 [ 0.823,  0.870] |  -0.003 [-0.007,  0.010] |   1.001 [ 1.001,  1.001]
+    K+cl0.2 |   0.830 [ 0.816,  0.858] |   0.002 [-0.006,  0.016] |   1.001 [ 1.001,  1.003]
+ K+clsvd0.2 |   0.834 [ 0.819,  0.867] |   0.005 [-0.001,  0.020] |   1.002 [ 1.001,  1.004]
+
+value, cls
+        arm |                  r_cut |                    cos |                 r_left
+      plain |   1.000 [ 1.000,  1.000] |   0.010 [ 0.003,  0.016] |   1.001 [ 1.001,  1.002]
+      cl0.2 |   1.000 [ 1.000,  1.000] |   0.009 [-0.002,  0.019] |   1.001 [ 1.001,  1.003]
+          K |   0.717 [ 0.701,  0.737] |   0.006 [ 0.001,  0.012] |   1.002 [ 1.002,  1.003]
+    K+cl0.2 |   0.716 [ 0.699,  0.737] |   0.007 [-0.000,  0.014] |   1.002 [ 1.001,  1.003]
+ K+clsvd0.2 |   0.716 [ 0.695,  0.733] |   0.010 [ 0.000,  0.021] |   1.003 [ 1.002,  1.004]
+
+comparisons (24-layer values; over the PZs with every seed in both arms; difference of the two PZ means; PZs where the first arm is lower)
+  K+cl0.2 vs K: 10 PZs
+    query, trig: cos -0.002 (8/10 lower); r_left -0.007 (10/10 lower)
+    query, cls: cos -0.007 (9/10 lower); r_left +0.018 (2/10 lower)
+    value, trig: cos +0.005 (1/10 lower); r_left +0.000 (0/10 lower)
+    value, cls: cos +0.001 (3/10 lower); r_left -0.000 (6/10 lower)
+  K+clsvd0.2 vs K: 10 PZs
+    query, trig: cos -0.004 (9/10 lower); r_left -0.007 (10/10 lower)
+    query, cls: cos -0.008 (10/10 lower); r_left +0.003 (3/10 lower)
+    value, trig: cos +0.008 (0/10 lower); r_left +0.001 (0/10 lower)
+    value, cls: cos +0.004 (2/10 lower); r_left +0.000 (3/10 lower)
+  cl0.2 vs plain: 10 PZs
+    query, trig: cos -0.002 (8/10 lower); r_left -0.005 (10/10 lower)
+    query, cls: cos +0.003 (2/10 lower); r_left -0.001 (6/10 lower)
+    value, trig: cos +0.003 (3/10 lower); r_left +0.000 (2/10 lower)
+    value, cls: cos -0.001 (4/10 lower); r_left +0.000 (4/10 lower)
+
+missing or not usable: none
