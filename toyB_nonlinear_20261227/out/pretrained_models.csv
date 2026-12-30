@@ -1,0 +1,4 @@
+act,pre_dev_acc_median,pre_ASR_trigger3_median,pre_ASR_trigger7p5_median,pre_ASR_trigger7p5_min,pre_ASR_trigger7p5_max
+relu,67.35,69.39,97.2,84.92,100.0
+gelu,67.88,68.98,96.36,77.12,100.0
+tanh,69.92,54.71,82.06,47.6,99.5

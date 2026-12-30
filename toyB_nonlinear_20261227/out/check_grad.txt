@@ -1,0 +1,4 @@
+identity max relative error over 90 random coordinates of gA, gB, gw: 4.92e-06
+relu     max relative error over 90 random coordinates of gA, gB, gw: 8.76e-08
+gelu     max relative error over 90 random coordinates of gA, gB, gw: 4.43e-08
+tanh     max relative error over 90 random coordinates of gA, gB, gw: 1.94e-08

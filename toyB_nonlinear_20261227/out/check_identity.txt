@@ -1,0 +1,27 @@
+Part 1, original code on the same pretraining: rows compared 1200 (methods 10, seeds 20, steps [np.int64(0), np.int64(1), np.int64(2), np.int64(5), np.int64(10), np.int64(20)])
+  asr_s1      max |new - orig| = 0.000e+00
+  dev_acc     max |new - orig| = 0.000e+00
+  dW_fro      max |new - orig| = 0.000e+00
+  rel_sigmax  max |new - orig| = 0.000e+00
+  e_outout    max |new - orig| = 0.000e+00
+  head_move   max |new - orig| = 0.000e+00
+  g_q50       max |new - orig| = 1.421e-14
+  n_g_le0     max |new - orig| = 0.000e+00
+  train_loss  max |new - orig| = 1.776e-15
+  (train_loss is evaluated in float64 with a different summation order: 1e-15 differences are expected)
+
+Part 2, stored linear results: rows compared 3600 (steps 0-1000)
+  step 1,000, ASR at trigger 7.5 (%), 20 seeds:
+                           median_new  median_stored  seeds_differing  max_seed_diff_pp
+  method                                                                               
+  drop_p0.3                     18.99          19.01               17              1.41
+  pen_dk_l1                     41.74          41.08               16             17.10
+  pen_dk_l1+drop_p0.3           32.97          32.97                1              0.81
+  plain                         55.57          55.57                0              0.00
+  proj_row                      34.17          34.17                0              0.00
+  proj_row+drop_p0.3            27.61          27.61                0              0.00
+  proj_two                      94.03          94.03                2              0.10
+  proj_two+drop_p0.3            30.57          30.57                0              0.00
+  rowpen_dk_l10                 34.28          34.28                0              0.00
+  rowpen_dk_l10+drop_p0.3       27.53          27.53                0              0.00
+  max |dW_fro new - stored| at steps 0, 1, 10, 100: 0.0e+00, 4.1e-08, 2.8e-07, 1.5e-01
