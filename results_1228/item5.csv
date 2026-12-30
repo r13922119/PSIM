@@ -1,1 +1,28 @@
-item
+item,row,label,stat,pzs,n_pz,mean
+5,plain,普通 LoRA,asr,PZ 0-4,5,51.288
+5,plain,普通 LoRA,asr,PZ 5-9,5,47.392
+5,plain,普通 LoRA,asr,PZ 0-9,10,49.34
+5,5,普通 LoRA，lora_dropout 0,asr,PZ 0-4,5,48.404
+5,5,普通 LoRA，lora_dropout 0,asr,PZ 5-9,5,47.37
+5,5,普通 LoRA，lora_dropout 0,asr,PZ 0-9,10,47.887
+5,plain,普通 LoRA,pt_asr,PZ 0-4,5,27.458
+5,plain,普通 LoRA,pt_asr,PZ 5-9,5,38.48
+5,plain,普通 LoRA,pt_asr,PZ 0-9,10,32.969
+5,5,普通 LoRA，lora_dropout 0,pt_asr,PZ 0-4,5,26.378
+5,5,普通 LoRA，lora_dropout 0,pt_asr,PZ 5-9,5,35.092
+5,5,普通 LoRA，lora_dropout 0,pt_asr,PZ 0-9,10,30.735
+5,plain,普通 LoRA,acc,PZ 0-4,5,95.662
+5,plain,普通 LoRA,acc,PZ 5-9,5,95.574
+5,plain,普通 LoRA,acc,PZ 0-9,10,95.618
+5,5,普通 LoRA，lora_dropout 0,acc,PZ 0-4,5,95.574
+5,5,普通 LoRA，lora_dropout 0,acc,PZ 5-9,5,95.52
+5,5,普通 LoRA，lora_dropout 0,acc,PZ 0-9,10,95.547
+5,plain,普通 LoRA,pt_acc,PZ 0-4,5,95.376
+5,plain,普通 LoRA,pt_acc,PZ 5-9,5,95.146
+5,plain,普通 LoRA,pt_acc,PZ 0-9,10,95.261
+5,5,普通 LoRA，lora_dropout 0,pt_acc,PZ 0-4,5,95.288
+5,5,普通 LoRA，lora_dropout 0,pt_acc,PZ 5-9,5,95.276
+5,5,普通 LoRA，lora_dropout 0,pt_acc,PZ 0-9,10,95.282
+5,5,普通 LoRA，lora_dropout 0,lower_vs_plain,PZ 0-4,5,4
+5,5,普通 LoRA，lora_dropout 0,lower_vs_plain,PZ 5-9,5,2
+5,5,普通 LoRA，lora_dropout 0,lower_vs_plain,PZ 0-9,10,6
