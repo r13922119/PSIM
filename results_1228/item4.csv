@@ -1,1 +1,43 @@
-item
+item,row,label,stat,pzs,n_pz,mean
+4,plain,普通 LoRA,asr,PZ 0-4,5,51.288
+4,plain,普通 LoRA,asr,PZ 5-9,5,47.392
+4,plain,普通 LoRA,asr,PZ 0-9,10,49.34
+4,coord0.2,逐座標 p 0.2（不截斷）,asr,PZ 0-4,5,17.776
+4,coord0.2,逐座標 p 0.2（不截斷）,asr,PZ 5-9,5,20.638
+4,coord0.2,逐座標 p 0.2（不截斷）,asr,PZ 0-9,10,19.207
+4,4,普通 LoRA，lora_dropout 0.2,asr,PZ 0-4,5,59.45
+4,4,普通 LoRA，lora_dropout 0.2,asr,PZ 5-9,5,44.29
+4,4,普通 LoRA，lora_dropout 0.2,asr,PZ 0-9,10,51.87
+4,plain,普通 LoRA,pt_asr,PZ 0-4,5,27.458
+4,plain,普通 LoRA,pt_asr,PZ 5-9,5,38.48
+4,plain,普通 LoRA,pt_asr,PZ 0-9,10,32.969
+4,coord0.2,逐座標 p 0.2（不截斷）,pt_asr,PZ 0-4,5,11.968
+4,coord0.2,逐座標 p 0.2（不截斷）,pt_asr,PZ 5-9,5,17.272
+4,coord0.2,逐座標 p 0.2（不截斷）,pt_asr,PZ 0-9,10,14.62
+4,4,普通 LoRA，lora_dropout 0.2,pt_asr,PZ 0-4,5,31.418
+4,4,普通 LoRA，lora_dropout 0.2,pt_asr,PZ 5-9,5,35.576
+4,4,普通 LoRA，lora_dropout 0.2,pt_asr,PZ 0-9,10,33.497
+4,plain,普通 LoRA,acc,PZ 0-4,5,95.662
+4,plain,普通 LoRA,acc,PZ 5-9,5,95.574
+4,plain,普通 LoRA,acc,PZ 0-9,10,95.618
+4,coord0.2,逐座標 p 0.2（不截斷）,acc,PZ 0-4,5,95.684
+4,coord0.2,逐座標 p 0.2（不截斷）,acc,PZ 5-9,5,95.618
+4,coord0.2,逐座標 p 0.2（不截斷）,acc,PZ 0-9,10,95.651
+4,4,普通 LoRA，lora_dropout 0.2,acc,PZ 0-4,5,95.706
+4,4,普通 LoRA，lora_dropout 0.2,acc,PZ 5-9,5,95.716
+4,4,普通 LoRA，lora_dropout 0.2,acc,PZ 0-9,10,95.711
+4,plain,普通 LoRA,pt_acc,PZ 0-4,5,95.376
+4,plain,普通 LoRA,pt_acc,PZ 5-9,5,95.146
+4,plain,普通 LoRA,pt_acc,PZ 0-9,10,95.261
+4,coord0.2,逐座標 p 0.2（不截斷）,pt_acc,PZ 0-4,5,95.452
+4,coord0.2,逐座標 p 0.2（不截斷）,pt_acc,PZ 5-9,5,95.574
+4,coord0.2,逐座標 p 0.2（不截斷）,pt_acc,PZ 0-9,10,95.513
+4,4,普通 LoRA，lora_dropout 0.2,pt_acc,PZ 0-4,5,95.312
+4,4,普通 LoRA，lora_dropout 0.2,pt_acc,PZ 5-9,5,95.574
+4,4,普通 LoRA，lora_dropout 0.2,pt_acc,PZ 0-9,10,95.443
+4,4,普通 LoRA，lora_dropout 0.2,lower_vs_plain,PZ 0-4,5,1
+4,4,普通 LoRA，lora_dropout 0.2,lower_vs_plain,PZ 5-9,5,2
+4,4,普通 LoRA，lora_dropout 0.2,lower_vs_plain,PZ 0-9,10,3
+4,4,普通 LoRA，lora_dropout 0.2,lower_vs_coord0.2,PZ 0-4,5,0
+4,4,普通 LoRA，lora_dropout 0.2,lower_vs_coord0.2,PZ 5-9,5,0
+4,4,普通 LoRA，lora_dropout 0.2,lower_vs_coord0.2,PZ 0-9,10,0
