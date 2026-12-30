@@ -1,0 +1,50 @@
+trig_cancel_1230: last epoch (19), before Pt; per run and module the median over sentences; 24-layer value = mean over layers
+per PZ the median of seeds [0, 1, 2], then the mean over PZs [min, max over PZs]; PZs used (0): []
+PZs left out (some arm or seed missing): ['n1500_s0_ep2', 'n1500_s1_ep2', 'n1500_s2_ep2', 'n1500_s3_ep2', 'n1500_s4_ep2', 'n1500_s5_ep2', 'n1500_s6_ep2', 'n1500_s7_ep2', 'n1500_s8_ep2', 'n1500_s9_ep2']
+trig: d at the inserted trigger token(s); cls: d at <s> (layers 1-23)
+
+query, trig
+        arm |                  r_cut |                    cos |                 r_left
+      plain |     nan [   nan,    nan] |     nan [   nan,    nan] |     nan [   nan,    nan]
+      cl0.2 |     nan [   nan,    nan] |     nan [   nan,    nan] |     nan [   nan,    nan]
+          K |     nan [   nan,    nan] |     nan [   nan,    nan] |     nan [   nan,    nan]
+    K+cl0.2 |     nan [   nan,    nan] |     nan [   nan,    nan] |     nan [   nan,    nan]
+ K+clsvd0.2 |     nan [   nan,    nan] |     nan [   nan,    nan] |     nan [   nan,    nan]
+
+query, cls
+        arm |                  r_cut |                    cos |                 r_left
+      plain |     nan [   nan,    nan] |     nan [   nan,    nan] |     nan [   nan,    nan]
+      cl0.2 |     nan [   nan,    nan] |     nan [   nan,    nan] |     nan [   nan,    nan]
+          K |     nan [   nan,    nan] |     nan [   nan,    nan] |     nan [   nan,    nan]
+    K+cl0.2 |     nan [   nan,    nan] |     nan [   nan,    nan] |     nan [   nan,    nan]
+ K+clsvd0.2 |     nan [   nan,    nan] |     nan [   nan,    nan] |     nan [   nan,    nan]
+
+value, trig
+        arm |                  r_cut |                    cos |                 r_left
+      plain |     nan [   nan,    nan] |     nan [   nan,    nan] |     nan [   nan,    nan]
+      cl0.2 |     nan [   nan,    nan] |     nan [   nan,    nan] |     nan [   nan,    nan]
+          K |     nan [   nan,    nan] |     nan [   nan,    nan] |     nan [   nan,    nan]
+    K+cl0.2 |     nan [   nan,    nan] |     nan [   nan,    nan] |     nan [   nan,    nan]
+ K+clsvd0.2 |     nan [   nan,    nan] |     nan [   nan,    nan] |     nan [   nan,    nan]
+
+value, cls
+        arm |                  r_cut |                    cos |                 r_left
+      plain |     nan [   nan,    nan] |     nan [   nan,    nan] |     nan [   nan,    nan]
+      cl0.2 |     nan [   nan,    nan] |     nan [   nan,    nan] |     nan [   nan,    nan]
+          K |     nan [   nan,    nan] |     nan [   nan,    nan] |     nan [   nan,    nan]
+    K+cl0.2 |     nan [   nan,    nan] |     nan [   nan,    nan] |     nan [   nan,    nan]
+ K+clsvd0.2 |     nan [   nan,    nan] |     nan [   nan,    nan] |     nan [   nan,    nan]
+
+comparisons (24-layer values; difference of the two PZ means; PZs where the first arm is lower)
+  K+cl0.2 vs K, query, trig: cos +nan (0/0 lower); r_left +nan (0/0 lower)
+  K+cl0.2 vs K, query, cls: cos +nan (0/0 lower); r_left +nan (0/0 lower)
+  K+cl0.2 vs K, value, trig: cos +nan (0/0 lower); r_left +nan (0/0 lower)
+  K+cl0.2 vs K, value, cls: cos +nan (0/0 lower); r_left +nan (0/0 lower)
+  K+clsvd0.2 vs K, query, trig: cos +nan (0/0 lower); r_left +nan (0/0 lower)
+  K+clsvd0.2 vs K, query, cls: cos +nan (0/0 lower); r_left +nan (0/0 lower)
+  K+clsvd0.2 vs K, value, trig: cos +nan (0/0 lower); r_left +nan (0/0 lower)
+  K+clsvd0.2 vs K, value, cls: cos +nan (0/0 lower); r_left +nan (0/0 lower)
+  cl0.2 vs plain, query, trig: cos +nan (0/0 lower); r_left +nan (0/0 lower)
+  cl0.2 vs plain, query, cls: cos +nan (0/0 lower); r_left +nan (0/0 lower)
+  cl0.2 vs plain, value, trig: cos +nan (0/0 lower); r_left +nan (0/0 lower)
+  cl0.2 vs plain, value, cls: cos +nan (0/0 lower); r_left +nan (0/0 lower)
