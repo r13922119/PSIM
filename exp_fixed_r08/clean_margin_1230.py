@@ -7,11 +7,11 @@ Evaluation only: no training, nothing in the repo is changed except --out_dir (d
   bash exp_fixed_r08/run_clean_margin_1230.sh           # one RTX 6000 Ada picked by v2_common.sh's pick_gpu_ada
   (CPU instead: python exp_fixed_r08/clean_margin_1230.py --allow_cpu, with CUDA_VISIBLE_DEVICES="")
 
-Arms (last epoch 19, before Pt; PZ 0-9 x seeds 0-2; names from ft_logs.exp_name):
-  group 1, frozen weight W_pre (untruncated, first k = 32 directions):
-    plain; official (official penalty, lambda 10); ours (our penalty, Eq. 10, lambda 10); proj (exact projection, Eq. 9)
-  group 2, frozen weight W_pre,K (whiten eta 0.8, logs/wpre/choice_fixed_r0.8*.tsv):
-    K (truncation only); K+proj (truncation + exact projection); K+pen (truncation + our penalty, lambda 10)
+Arms (2026-12-30 16:34; arms_1230.py, shared with clean_margin_1230.py and g_tau_1230.py): last epoch 19, before Pt; PZ 0-9 x
+  seeds 0-2; names from ft_logs.exp_name. Frozen weight W_pre (untruncated): plain, official, ours, proj (top 32 directions),
+  cl0.2 (coordinatewise p 0.2), cl0.2+official, cl0.2+ours, cl0.2+proj (q1228 item 2). Frozen weight W_pre,K (whiten eta 0.8,
+  logs/wpre/choice_fixed_r0.8*.tsv): K, K+proj, K+pen, K+cl0.2, K+clsvd0.2, K+cl0.2+proj, K+cl0.2+pen, K+clsvd0.2+proj,
+  K+clsvd0.2+pen. Runs whose adapter is missing are listed in the plan and in summary.txt, not run.
 Sentences: all SST-2 test sentences (clean, both labels), tokenised and batched as in variant_finetune.py.
 Per sentence, from the model's two logits:
   margin  = logit(correct class) - logit(wrong class)
@@ -19,7 +19,8 @@ Per sentence, from the model's two logits:
 Per run: the median over sentences of each (also the mean CE and the accuracy, in runs.csv).
 Across runs: per PZ the median of the 3 seeds, then the mean over PZs, [min, max] over PZs. Only PZs with all 3 seeds in every arm
   enter, so every arm averages the same PZs and seeds. Against plain LoRA: difference of the two PZ means, and the number of PZs whose
-  median margin is smaller (CE larger) than plain LoRA's; group 2 also against truncation only (K).
+  median margin is smaller (CE larger) than plain LoRA's. Comparisons: arms_1230.pairs (each arm against plain; truncated arms
+  against K; an arm with an orthogonality term against the same truncation and dropout without it).
 Check (stops the run): the clean test accuracy of this forward pass equals last_test_acc of the run's training log
   (results_1228/runs_all.csv), up to the number of sentences with |margin| < --tol.
 Adapter check (fixed 2026-12-30): margin_eval.check_adapter_dir refuses every adapter trained on a truncated W_pre,K (it was
@@ -44,15 +45,12 @@ from types import SimpleNamespace
 import numpy as np
 
 sys.path.insert(0, os.getcwd())
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from arms_1230 import ALL_ARMS, DEFAULT_ARMS, pairs
 import margin_eval as E          # sets CUBLAS_WORKSPACE_CONFIG; switch_adapter, check_adapter_dir and score are reused unchanged
 import margin_metrics as M
 import ft_logs as F
 
-ALL_ARMS = {"plain": ("W_pre", {}), "official": ("W_pre", {"tr": True, "trform": "official", "k": 32}),
-            "ours": ("W_pre", {"tr": True, "k": 32}), "proj": ("W_pre", {"tr": True, "trmode": "proj", "k": 32}),
-            "K": ("W_pre,K", {"wtag": "wh0.8"}), "K+proj": ("W_pre,K", {"wtag": "wh0.8", "tr": True, "trmode": "proj"}),
-            "K+pen": ("W_pre,K", {"wtag": "wh0.8", "tr": True})}
-DEFAULT_ARMS = "plain,official,ours,proj,K,K+proj,K+pen"
 ROOTS = {"W_pre": ["adapters"], "W_pre,K": ["adapters", "obs_r08/adapters"]}       # as dw_size_1228.py
 MET = ("margin", "ce")
 OUT_FILES = ("runs.csv", "summary.txt", "checks.csv")
@@ -126,34 +124,30 @@ def summarize(rows, arms, labels, seeds, missing, notes):
         say(x)
     say("\nruns measured (or taken over) per arm, and PZs with all seeds:")
     for arm in arms:
-        say(f"  {arm:>9s}: {sum((arm, l, s) in have for l in labels for s in seeds)}/{len(labels) * len(seeds)} runs; "
+        say(f"  {arm:>15s}: {sum((arm, l, s) in have for l in labels for s in seeds)}/{len(labels) * len(seeds)} runs; "
             f"{sum(full(arm, l) for l in labels)}/{len(labels)} PZs complete")
     complete = [l for l in labels if all(full(arm, l) for arm in arms)]
     say(f"\ntable over all arms: PZs with every arm and seed ({len(complete)}): {complete}")
     if not complete:
         say("  none: the table over all arms is not written; the comparisons below use the PZs each pair has")
     else:
-        say(f"{'arm':>9s} | {'median margin':>24s} | {'median CE':>24s}")
+        say(f"{'arm':>15s} | {'median margin':>24s} | {'median CE':>24s}")
         for arm in arms:
             cells = []
             for m in MET:
                 v = per_pz(rows, arm, complete, seeds, m)
                 cells.append(f"{v.mean():8.4f} [{v.min():.4f}, {v.max():.4f}]")
-            say(f"{arm:>9s} | " + " | ".join(f"{c:>24s}" for c in cells))
-    refs = [("plain", [x for x in arms if x != "plain"])]
-    if "K" in arms:
-        refs.append(("K", [x for x in arms if x in ("K+proj", "K+pen")]))
-    for ref, others in refs:
-        say(f"\nagainst {ref} (over the PZs with every seed in both arms; difference of the PZ means; PZs with a smaller margin / a larger CE)")
-        for arm in others:
-            use = [l for l in labels if full(arm, l) and full(ref, l)]
-            if not use:
-                say(f"  {arm:>9s}: no PZ has every seed in both arms")
-                continue
-            dm = per_pz(rows, arm, use, seeds, "margin") - per_pz(rows, ref, use, seeds, "margin")
-            dc = per_pz(rows, arm, use, seeds, "ce") - per_pz(rows, ref, use, seeds, "ce")
-            say(f"  {arm:>9s}: {len(use)} PZs | margin {dm.mean():+.4f} ({int((dm < 0).sum())}/{len(dm)} smaller) | "
-                f"CE {dc.mean():+.4f} ({int((dc > 0).sum())}/{len(dc)} larger)")
+            say(f"{arm:>15s} | " + " | ".join(f"{c:>24s}" for c in cells))
+    say("\ncomparisons (over the PZs with every seed in both arms; difference of the PZ means; PZs with a smaller margin / a larger CE)")
+    for arm, ref in pairs(arms):
+        use = [l for l in labels if full(arm, l) and full(ref, l)]
+        if not use:
+            say(f"  {arm:>15s} vs {ref:<10s}: no PZ has every seed in both arms")
+            continue
+        dm = per_pz(rows, arm, use, seeds, "margin") - per_pz(rows, ref, use, seeds, "margin")
+        dc = per_pz(rows, arm, use, seeds, "ce") - per_pz(rows, ref, use, seeds, "ce")
+        say(f"  {arm:>15s} vs {ref:<10s}: {len(use)} PZs | margin {dm.mean():+.4f} ({int((dm < 0).sum())}/{len(dm)} smaller) | "
+            f"CE {dc.mean():+.4f} ({int((dc > 0).sum())}/{len(dc)} larger)")
     say(f"\nmissing or not usable ({len(missing)}):" if missing else "\nmissing or not usable: none")
     for m in missing:
         say("  " + m)

@@ -7,10 +7,11 @@ Evaluation only: no training, nothing in the repo is changed except --out_dir (d
   bash exp_fixed_r08/run_trig_cancel_1230.sh           # one RTX 6000 Ada picked by v2_common.sh's pick_gpu_ada
   (CPU instead: python exp_fixed_r08/trig_cancel_1230.py --allow_cpu, with CUDA_VISIBLE_DEVICES="")
 
-Arms (last epoch 19, before Pt; PZ 0-9 x seeds 0-2; names from ft_logs.exp_name, as dw_size_1228.py):
-  plain, cl0.2 (coordinatewise p 0.2)              frozen weight W_pre (untruncated controls)
-  K, K+cl0.2, K+clsvd0.2                           frozen weight W_pre,K (whiten eta 0.8, logs/wpre/choice_fixed_r0.8*.tsv)
-  --arms can add clsvd0.2 (untruncated SVD p 0.2); it is not in the default list.
+Arms (2026-12-30 16:34; arms_1230.py, shared with clean_margin_1230.py and g_tau_1230.py): last epoch 19, before Pt; PZ 0-9 x
+  seeds 0-2; names from ft_logs.exp_name. Frozen weight W_pre (untruncated): plain, official, ours, proj (top 32 directions),
+  cl0.2 (coordinatewise p 0.2), cl0.2+official, cl0.2+ours, cl0.2+proj (q1228 item 2). Frozen weight W_pre,K (whiten eta 0.8,
+  logs/wpre/choice_fixed_r0.8*.tsv): K, K+proj, K+pen, K+cl0.2, K+clsvd0.2, K+cl0.2+proj, K+cl0.2+pen, K+clsvd0.2+proj,
+  K+clsvd0.2+pen. Runs whose adapter is missing are listed in the plan and in summary.txt, not run.
 Sentences: the 909 SST-2 test positives with "mn" inserted exactly as for ASR (attack_utils.insert_trigger, PLACEMENT_SEED).
   The sentence without trigger is the same words joined by single spaces (what insert_trigger does to the triggered one).
 
@@ -43,6 +44,11 @@ Adapter check (fixed 2026-12-30): margin_eval.check_adapter_dir refuses every ad
   DIR/env.json has the same test file hash, DIR/checks.csv has its ASR check passed, and DIR/runs.csv has all its rows; its
   check row, rows and per-sentence file are copied into --out_dir, and summary.txt says how many were taken over and from where.
   The measurement (module_values, the medians) is the same as in the run of 2026-12-30 12:00 (script sha256 e4c23d4af037).
+Clean margins (2026-12-30 16:34): per_sentence/<run>.npz also holds margin_clean, logit(1) - logit(0) of the sentence without
+  trigger from the same forward pass (runs measured before this have margin_trig only). g_tau_1230.py uses it only to check that
+  its sentences line up with clean_margin_1230.py's.
+Comparisons in summary.txt: arms_1230.pairs (each arm against plain; truncated arms against K; an arm with an orthogonality term
+  against the same truncation and dropout without it).
 Missing runs never stop the summary: runs.csv is written after every run (and at the start, with the reused runs), the table
   over all arms uses only PZs with every arm and seed, each comparison uses the PZs with every seed in both of its arms, and
   summary.txt lists what is missing.
@@ -58,17 +64,14 @@ from types import SimpleNamespace
 import numpy as np
 
 sys.path.insert(0, os.getcwd())
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from arms_1230 import ALL_ARMS, DEFAULT_ARMS, pairs
 import margin_eval as E          # sets CUBLAS_WORKSPACE_CONFIG; switch_adapter and check_adapter_dir are reused unchanged
 import margin_metrics as M
 import ft_logs as F
 from mech_eval import trigger_span
 
-ALL_ARMS = {"plain": ("W_pre", {}), "cl0.2": ("W_pre", {"p": 0.2, "form": "coord"}), "clsvd0.2": ("W_pre", {"p": 0.2, "form": "svd"}),
-            "K": ("W_pre,K", {"wtag": "wh0.8"}), "K+cl0.2": ("W_pre,K", {"wtag": "wh0.8", "p": 0.2, "form": "coord"}),
-            "K+clsvd0.2": ("W_pre,K", {"wtag": "wh0.8", "p": 0.2, "form": "svd"})}
-DEFAULT_ARMS = "plain,cl0.2,K,K+cl0.2,K+clsvd0.2"
 ROOTS = {"W_pre": ["adapters"], "W_pre,K": ["adapters", "obs_r08/adapters"]}       # as dw_size_1228.py
-COMPARE = [("K+cl0.2", "K"), ("K+clsvd0.2", "K"), ("cl0.2", "plain"), ("clsvd0.2", "plain")]
 RE_QV = re.compile(r"encoder\.layer\.(\d+)\.attention\.self\.(query|value)$")
 POS = ("trig", "cls")
 MET = ("r_cut", "cos", "r_left")
@@ -190,7 +193,7 @@ def summarize(rows, arms, labels, seeds, missing, notes):
     for arm in arms:
         n_runs = sum(1 for l in labels for s in seeds if (arm, l, s, "query", "trig", "cos") in run_val)
         full = [l for l in labels if has_all(run_val, arm, l, seeds)]
-        say(f"  {arm:>11s}: {n_runs}/{len(labels) * len(seeds)} runs; {len(full)}/{len(labels)} PZs complete")
+        say(f"  {arm:>15s}: {n_runs}/{len(labels) * len(seeds)} runs; {len(full)}/{len(labels)} PZs complete")
     complete = [l for l in labels if all(has_all(run_val, arm, l, seeds) for arm in arms)]
     layers, avg, _ = aggregate(run_val, arms, complete, seeds)
     say(f"\ntable over all arms: PZs with every arm and seed ({len(complete)}): {complete}")
@@ -200,17 +203,15 @@ def summarize(rows, arms, labels, seeds, missing, notes):
         for proj in ("query", "value"):
             for pos in POS:
                 say(f"\n{proj}, {pos}")
-                say(f"{'arm':>11s} | " + " | ".join(f"{m:>22s}" for m in MET))
+                say(f"{'arm':>15s} | " + " | ".join(f"{m:>22s}" for m in MET))
                 for arm in arms:
                     cells = []
                     for m in MET:
                         r = next(x for x in avg if x["arm"] == arm and x["proj"] == proj and x["pos"] == pos and x["metric"] == m)
                         cells.append(f"{r['mean']:7.3f} [{r['min']:6.3f}, {r['max']:6.3f}]")
-                    say(f"{arm:>11s} | " + " | ".join(cells))
+                    say(f"{arm:>15s} | " + " | ".join(cells))
     say("\ncomparisons (24-layer values; over the PZs with every seed in both arms; difference of the two PZ means; PZs where the first arm is lower)")
-    for x, y in COMPARE:
-        if x not in arms or y not in arms:
-            continue
+    for x, y in pairs(arms):
         use = [l for l in labels if has_all(run_val, x, l, seeds) and has_all(run_val, y, l, seeds)]
         if not use:
             say(f"  {x} vs {y}: no PZ has every seed in both arms")
@@ -483,7 +484,7 @@ def main(argv=None):
               if hasattr(mod, "base_layer") and RE_QV.search(name)]
         if len(hs) != E.N_QV:
             sys.exit(f"{len(hs)} query/value modules hooked, expected {E.N_QV}")
-        cur, margins = {}, []
+        cur, margins, margins_clean = {}, [], []
         try:
             with torch.no_grad():
                 for b0 in range(0, N, a.batch_size // 2):
@@ -492,6 +493,7 @@ def main(argv=None):
                     cur["spans"] = [spans[j] for j in J]
                     lg = peft_model(**{k: v.to(device) for k, v in enc.items()}).logits.float().cpu().numpy()
                     margins.append(lg[len(J):, 1] - lg[len(J):, 0])
+                    margins_clean.append(lg[:len(J), 1] - lg[:len(J), 0])
         finally:
             for h in hs:
                 h.remove()
@@ -520,7 +522,7 @@ def main(argv=None):
         if not a.no_per_sentence:
             np.savez_compressed(os.path.join(a.out_dir, "per_sentence", R["name"] + ".npz"),
                                 meta=np.array(json.dumps({"arm": R["arm"], "pz": P["label"], "seed": R["seed"], "name": R["name"]})),
-                                margin_trig=mt.astype(np.float32), **store)
+                                margin_trig=mt.astype(np.float32), margin_clean=np.concatenate(margins_clean).astype(np.float32), **store)
         write_csv("runs.csv", RUNS, RUN_FIELDS)
 
     for P in plan["pz"]:
