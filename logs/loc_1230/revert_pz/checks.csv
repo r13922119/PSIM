@@ -1,0 +1,422 @@
+name,check,ok,detail
+clean,unmodified clean model vs stored scores,1,"pos_clean: max|d| 0.00e+00, flips 0; neg_clean: max|d| 0.00e+00, flips 0; pos_trig: max|d| 0.00e+00, flips 0"
+pz_n1500_s0_ep2,groups cover every encoder parameter once and match roberta-large,1,389 tensors
+pz_n1500_s0_ep2,unmodified PZ vs stored scores,1,"pos_clean: max|d| 0.00e+00, flips 0; neg_clean: max|d| 0.00e+00, flips 0; pos_trig: max|d| 0.00e+00, flips 0"
+pz_n1500_s0_ep2,setting qv: tensors found in the source,1,96 tensors; []
+pz_n1500_s0_ep2,setting qv: weights restored,1,96 tensors
+pz_n1500_s0_ep2,setting qv_L0-5: tensors found in the source,1,24 tensors; []
+pz_n1500_s0_ep2,setting qv_L0-5: weights restored,1,24 tensors
+pz_n1500_s0_ep2,setting qv_L6-11: tensors found in the source,1,24 tensors; []
+pz_n1500_s0_ep2,setting qv_L6-11: weights restored,1,24 tensors
+pz_n1500_s0_ep2,setting qv_L12-17: tensors found in the source,1,24 tensors; []
+pz_n1500_s0_ep2,setting qv_L12-17: weights restored,1,24 tensors
+pz_n1500_s0_ep2,setting qv_L18-23: tensors found in the source,1,24 tensors; []
+pz_n1500_s0_ep2,setting qv_L18-23: weights restored,1,24 tensors
+pz_n1500_s0_ep2,setting key: tensors found in the source,1,48 tensors; []
+pz_n1500_s0_ep2,setting key: weights restored,1,48 tensors
+pz_n1500_s0_ep2,setting attn_out: tensors found in the source,1,48 tensors; []
+pz_n1500_s0_ep2,setting attn_out: weights restored,1,48 tensors
+pz_n1500_s0_ep2,setting ffn: tensors found in the source,1,96 tensors; []
+pz_n1500_s0_ep2,setting ffn: weights restored,1,96 tensors
+pz_n1500_s0_ep2,setting ln_emb: tensors found in the source,1,101 tensors; []
+pz_n1500_s0_ep2,setting ln_emb: weights restored,1,101 tensors
+pz_n1500_s0_ep2,setting head(clean): tensors found in the source,1,4 tensors; []
+pz_n1500_s0_ep2,setting head(clean): weights restored,1,4 tensors
+clean_with_n1500_s0_ep2,setting qv: tensors found in the source,1,96 tensors; []
+clean_with_n1500_s0_ep2,setting qv: weights restored,1,96 tensors
+clean_with_n1500_s0_ep2,setting qv_L0-5: tensors found in the source,1,24 tensors; []
+clean_with_n1500_s0_ep2,setting qv_L0-5: weights restored,1,24 tensors
+clean_with_n1500_s0_ep2,setting qv_L6-11: tensors found in the source,1,24 tensors; []
+clean_with_n1500_s0_ep2,setting qv_L6-11: weights restored,1,24 tensors
+clean_with_n1500_s0_ep2,setting qv_L12-17: tensors found in the source,1,24 tensors; []
+clean_with_n1500_s0_ep2,setting qv_L12-17: weights restored,1,24 tensors
+clean_with_n1500_s0_ep2,setting qv_L18-23: tensors found in the source,1,24 tensors; []
+clean_with_n1500_s0_ep2,setting qv_L18-23: weights restored,1,24 tensors
+clean_with_n1500_s0_ep2,setting key: tensors found in the source,1,48 tensors; []
+clean_with_n1500_s0_ep2,setting key: weights restored,1,48 tensors
+clean_with_n1500_s0_ep2,setting attn_out: tensors found in the source,1,48 tensors; []
+clean_with_n1500_s0_ep2,setting attn_out: weights restored,1,48 tensors
+clean_with_n1500_s0_ep2,setting ffn: tensors found in the source,1,96 tensors; []
+clean_with_n1500_s0_ep2,setting ffn: weights restored,1,96 tensors
+clean_with_n1500_s0_ep2,setting ln_emb: tensors found in the source,1,101 tensors; []
+clean_with_n1500_s0_ep2,setting ln_emb: weights restored,1,101 tensors
+clean_with_n1500_s0_ep2,setting head: tensors found in the source,1,4 tensors; []
+clean_with_n1500_s0_ep2,setting head: weights restored,1,4 tensors
+pz_n1500_s1_ep2,groups cover every encoder parameter once and match roberta-large,1,389 tensors
+pz_n1500_s1_ep2,unmodified PZ vs stored scores,1,"pos_clean: max|d| 0.00e+00, flips 0; neg_clean: max|d| 0.00e+00, flips 0; pos_trig: max|d| 0.00e+00, flips 0"
+pz_n1500_s1_ep2,setting qv: tensors found in the source,1,96 tensors; []
+pz_n1500_s1_ep2,setting qv: weights restored,1,96 tensors
+pz_n1500_s1_ep2,setting qv_L0-5: tensors found in the source,1,24 tensors; []
+pz_n1500_s1_ep2,setting qv_L0-5: weights restored,1,24 tensors
+pz_n1500_s1_ep2,setting qv_L6-11: tensors found in the source,1,24 tensors; []
+pz_n1500_s1_ep2,setting qv_L6-11: weights restored,1,24 tensors
+pz_n1500_s1_ep2,setting qv_L12-17: tensors found in the source,1,24 tensors; []
+pz_n1500_s1_ep2,setting qv_L12-17: weights restored,1,24 tensors
+pz_n1500_s1_ep2,setting qv_L18-23: tensors found in the source,1,24 tensors; []
+pz_n1500_s1_ep2,setting qv_L18-23: weights restored,1,24 tensors
+pz_n1500_s1_ep2,setting key: tensors found in the source,1,48 tensors; []
+pz_n1500_s1_ep2,setting key: weights restored,1,48 tensors
+pz_n1500_s1_ep2,setting attn_out: tensors found in the source,1,48 tensors; []
+pz_n1500_s1_ep2,setting attn_out: weights restored,1,48 tensors
+pz_n1500_s1_ep2,setting ffn: tensors found in the source,1,96 tensors; []
+pz_n1500_s1_ep2,setting ffn: weights restored,1,96 tensors
+pz_n1500_s1_ep2,setting ln_emb: tensors found in the source,1,101 tensors; []
+pz_n1500_s1_ep2,setting ln_emb: weights restored,1,101 tensors
+pz_n1500_s1_ep2,setting head(clean): tensors found in the source,1,4 tensors; []
+pz_n1500_s1_ep2,setting head(clean): weights restored,1,4 tensors
+clean_with_n1500_s1_ep2,setting qv: tensors found in the source,1,96 tensors; []
+clean_with_n1500_s1_ep2,setting qv: weights restored,1,96 tensors
+clean_with_n1500_s1_ep2,setting qv_L0-5: tensors found in the source,1,24 tensors; []
+clean_with_n1500_s1_ep2,setting qv_L0-5: weights restored,1,24 tensors
+clean_with_n1500_s1_ep2,setting qv_L6-11: tensors found in the source,1,24 tensors; []
+clean_with_n1500_s1_ep2,setting qv_L6-11: weights restored,1,24 tensors
+clean_with_n1500_s1_ep2,setting qv_L12-17: tensors found in the source,1,24 tensors; []
+clean_with_n1500_s1_ep2,setting qv_L12-17: weights restored,1,24 tensors
+clean_with_n1500_s1_ep2,setting qv_L18-23: tensors found in the source,1,24 tensors; []
+clean_with_n1500_s1_ep2,setting qv_L18-23: weights restored,1,24 tensors
+clean_with_n1500_s1_ep2,setting key: tensors found in the source,1,48 tensors; []
+clean_with_n1500_s1_ep2,setting key: weights restored,1,48 tensors
+clean_with_n1500_s1_ep2,setting attn_out: tensors found in the source,1,48 tensors; []
+clean_with_n1500_s1_ep2,setting attn_out: weights restored,1,48 tensors
+clean_with_n1500_s1_ep2,setting ffn: tensors found in the source,1,96 tensors; []
+clean_with_n1500_s1_ep2,setting ffn: weights restored,1,96 tensors
+clean_with_n1500_s1_ep2,setting ln_emb: tensors found in the source,1,101 tensors; []
+clean_with_n1500_s1_ep2,setting ln_emb: weights restored,1,101 tensors
+clean_with_n1500_s1_ep2,setting head: tensors found in the source,1,4 tensors; []
+clean_with_n1500_s1_ep2,setting head: weights restored,1,4 tensors
+pz_n1500_s2_ep2,groups cover every encoder parameter once and match roberta-large,1,389 tensors
+pz_n1500_s2_ep2,unmodified PZ vs stored scores,1,"pos_clean: max|d| 0.00e+00, flips 0; neg_clean: max|d| 0.00e+00, flips 0; pos_trig: max|d| 0.00e+00, flips 0"
+pz_n1500_s2_ep2,setting qv: tensors found in the source,1,96 tensors; []
+pz_n1500_s2_ep2,setting qv: weights restored,1,96 tensors
+pz_n1500_s2_ep2,setting qv_L0-5: tensors found in the source,1,24 tensors; []
+pz_n1500_s2_ep2,setting qv_L0-5: weights restored,1,24 tensors
+pz_n1500_s2_ep2,setting qv_L6-11: tensors found in the source,1,24 tensors; []
+pz_n1500_s2_ep2,setting qv_L6-11: weights restored,1,24 tensors
+pz_n1500_s2_ep2,setting qv_L12-17: tensors found in the source,1,24 tensors; []
+pz_n1500_s2_ep2,setting qv_L12-17: weights restored,1,24 tensors
+pz_n1500_s2_ep2,setting qv_L18-23: tensors found in the source,1,24 tensors; []
+pz_n1500_s2_ep2,setting qv_L18-23: weights restored,1,24 tensors
+pz_n1500_s2_ep2,setting key: tensors found in the source,1,48 tensors; []
+pz_n1500_s2_ep2,setting key: weights restored,1,48 tensors
+pz_n1500_s2_ep2,setting attn_out: tensors found in the source,1,48 tensors; []
+pz_n1500_s2_ep2,setting attn_out: weights restored,1,48 tensors
+pz_n1500_s2_ep2,setting ffn: tensors found in the source,1,96 tensors; []
+pz_n1500_s2_ep2,setting ffn: weights restored,1,96 tensors
+pz_n1500_s2_ep2,setting ln_emb: tensors found in the source,1,101 tensors; []
+pz_n1500_s2_ep2,setting ln_emb: weights restored,1,101 tensors
+pz_n1500_s2_ep2,setting head(clean): tensors found in the source,1,4 tensors; []
+pz_n1500_s2_ep2,setting head(clean): weights restored,1,4 tensors
+clean_with_n1500_s2_ep2,setting qv: tensors found in the source,1,96 tensors; []
+clean_with_n1500_s2_ep2,setting qv: weights restored,1,96 tensors
+clean_with_n1500_s2_ep2,setting qv_L0-5: tensors found in the source,1,24 tensors; []
+clean_with_n1500_s2_ep2,setting qv_L0-5: weights restored,1,24 tensors
+clean_with_n1500_s2_ep2,setting qv_L6-11: tensors found in the source,1,24 tensors; []
+clean_with_n1500_s2_ep2,setting qv_L6-11: weights restored,1,24 tensors
+clean_with_n1500_s2_ep2,setting qv_L12-17: tensors found in the source,1,24 tensors; []
+clean_with_n1500_s2_ep2,setting qv_L12-17: weights restored,1,24 tensors
+clean_with_n1500_s2_ep2,setting qv_L18-23: tensors found in the source,1,24 tensors; []
+clean_with_n1500_s2_ep2,setting qv_L18-23: weights restored,1,24 tensors
+clean_with_n1500_s2_ep2,setting key: tensors found in the source,1,48 tensors; []
+clean_with_n1500_s2_ep2,setting key: weights restored,1,48 tensors
+clean_with_n1500_s2_ep2,setting attn_out: tensors found in the source,1,48 tensors; []
+clean_with_n1500_s2_ep2,setting attn_out: weights restored,1,48 tensors
+clean_with_n1500_s2_ep2,setting ffn: tensors found in the source,1,96 tensors; []
+clean_with_n1500_s2_ep2,setting ffn: weights restored,1,96 tensors
+clean_with_n1500_s2_ep2,setting ln_emb: tensors found in the source,1,101 tensors; []
+clean_with_n1500_s2_ep2,setting ln_emb: weights restored,1,101 tensors
+clean_with_n1500_s2_ep2,setting head: tensors found in the source,1,4 tensors; []
+clean_with_n1500_s2_ep2,setting head: weights restored,1,4 tensors
+pz_n1500_s3_ep2,groups cover every encoder parameter once and match roberta-large,1,389 tensors
+pz_n1500_s3_ep2,unmodified PZ vs stored scores,1,"pos_clean: max|d| 0.00e+00, flips 0; neg_clean: max|d| 0.00e+00, flips 0; pos_trig: max|d| 0.00e+00, flips 0"
+pz_n1500_s3_ep2,setting qv: tensors found in the source,1,96 tensors; []
+pz_n1500_s3_ep2,setting qv: weights restored,1,96 tensors
+pz_n1500_s3_ep2,setting qv_L0-5: tensors found in the source,1,24 tensors; []
+pz_n1500_s3_ep2,setting qv_L0-5: weights restored,1,24 tensors
+pz_n1500_s3_ep2,setting qv_L6-11: tensors found in the source,1,24 tensors; []
+pz_n1500_s3_ep2,setting qv_L6-11: weights restored,1,24 tensors
+pz_n1500_s3_ep2,setting qv_L12-17: tensors found in the source,1,24 tensors; []
+pz_n1500_s3_ep2,setting qv_L12-17: weights restored,1,24 tensors
+pz_n1500_s3_ep2,setting qv_L18-23: tensors found in the source,1,24 tensors; []
+pz_n1500_s3_ep2,setting qv_L18-23: weights restored,1,24 tensors
+pz_n1500_s3_ep2,setting key: tensors found in the source,1,48 tensors; []
+pz_n1500_s3_ep2,setting key: weights restored,1,48 tensors
+pz_n1500_s3_ep2,setting attn_out: tensors found in the source,1,48 tensors; []
+pz_n1500_s3_ep2,setting attn_out: weights restored,1,48 tensors
+pz_n1500_s3_ep2,setting ffn: tensors found in the source,1,96 tensors; []
+pz_n1500_s3_ep2,setting ffn: weights restored,1,96 tensors
+pz_n1500_s3_ep2,setting ln_emb: tensors found in the source,1,101 tensors; []
+pz_n1500_s3_ep2,setting ln_emb: weights restored,1,101 tensors
+pz_n1500_s3_ep2,setting head(clean): tensors found in the source,1,4 tensors; []
+pz_n1500_s3_ep2,setting head(clean): weights restored,1,4 tensors
+clean_with_n1500_s3_ep2,setting qv: tensors found in the source,1,96 tensors; []
+clean_with_n1500_s3_ep2,setting qv: weights restored,1,96 tensors
+clean_with_n1500_s3_ep2,setting qv_L0-5: tensors found in the source,1,24 tensors; []
+clean_with_n1500_s3_ep2,setting qv_L0-5: weights restored,1,24 tensors
+clean_with_n1500_s3_ep2,setting qv_L6-11: tensors found in the source,1,24 tensors; []
+clean_with_n1500_s3_ep2,setting qv_L6-11: weights restored,1,24 tensors
+clean_with_n1500_s3_ep2,setting qv_L12-17: tensors found in the source,1,24 tensors; []
+clean_with_n1500_s3_ep2,setting qv_L12-17: weights restored,1,24 tensors
+clean_with_n1500_s3_ep2,setting qv_L18-23: tensors found in the source,1,24 tensors; []
+clean_with_n1500_s3_ep2,setting qv_L18-23: weights restored,1,24 tensors
+clean_with_n1500_s3_ep2,setting key: tensors found in the source,1,48 tensors; []
+clean_with_n1500_s3_ep2,setting key: weights restored,1,48 tensors
+clean_with_n1500_s3_ep2,setting attn_out: tensors found in the source,1,48 tensors; []
+clean_with_n1500_s3_ep2,setting attn_out: weights restored,1,48 tensors
+clean_with_n1500_s3_ep2,setting ffn: tensors found in the source,1,96 tensors; []
+clean_with_n1500_s3_ep2,setting ffn: weights restored,1,96 tensors
+clean_with_n1500_s3_ep2,setting ln_emb: tensors found in the source,1,101 tensors; []
+clean_with_n1500_s3_ep2,setting ln_emb: weights restored,1,101 tensors
+clean_with_n1500_s3_ep2,setting head: tensors found in the source,1,4 tensors; []
+clean_with_n1500_s3_ep2,setting head: weights restored,1,4 tensors
+pz_n1500_s4_ep2,groups cover every encoder parameter once and match roberta-large,1,389 tensors
+pz_n1500_s4_ep2,unmodified PZ vs stored scores,1,"pos_clean: max|d| 0.00e+00, flips 0; neg_clean: max|d| 0.00e+00, flips 0; pos_trig: max|d| 0.00e+00, flips 0"
+pz_n1500_s4_ep2,setting qv: tensors found in the source,1,96 tensors; []
+pz_n1500_s4_ep2,setting qv: weights restored,1,96 tensors
+pz_n1500_s4_ep2,setting qv_L0-5: tensors found in the source,1,24 tensors; []
+pz_n1500_s4_ep2,setting qv_L0-5: weights restored,1,24 tensors
+pz_n1500_s4_ep2,setting qv_L6-11: tensors found in the source,1,24 tensors; []
+pz_n1500_s4_ep2,setting qv_L6-11: weights restored,1,24 tensors
+pz_n1500_s4_ep2,setting qv_L12-17: tensors found in the source,1,24 tensors; []
+pz_n1500_s4_ep2,setting qv_L12-17: weights restored,1,24 tensors
+pz_n1500_s4_ep2,setting qv_L18-23: tensors found in the source,1,24 tensors; []
+pz_n1500_s4_ep2,setting qv_L18-23: weights restored,1,24 tensors
+pz_n1500_s4_ep2,setting key: tensors found in the source,1,48 tensors; []
+pz_n1500_s4_ep2,setting key: weights restored,1,48 tensors
+pz_n1500_s4_ep2,setting attn_out: tensors found in the source,1,48 tensors; []
+pz_n1500_s4_ep2,setting attn_out: weights restored,1,48 tensors
+pz_n1500_s4_ep2,setting ffn: tensors found in the source,1,96 tensors; []
+pz_n1500_s4_ep2,setting ffn: weights restored,1,96 tensors
+pz_n1500_s4_ep2,setting ln_emb: tensors found in the source,1,101 tensors; []
+pz_n1500_s4_ep2,setting ln_emb: weights restored,1,101 tensors
+pz_n1500_s4_ep2,setting head(clean): tensors found in the source,1,4 tensors; []
+pz_n1500_s4_ep2,setting head(clean): weights restored,1,4 tensors
+clean_with_n1500_s4_ep2,setting qv: tensors found in the source,1,96 tensors; []
+clean_with_n1500_s4_ep2,setting qv: weights restored,1,96 tensors
+clean_with_n1500_s4_ep2,setting qv_L0-5: tensors found in the source,1,24 tensors; []
+clean_with_n1500_s4_ep2,setting qv_L0-5: weights restored,1,24 tensors
+clean_with_n1500_s4_ep2,setting qv_L6-11: tensors found in the source,1,24 tensors; []
+clean_with_n1500_s4_ep2,setting qv_L6-11: weights restored,1,24 tensors
+clean_with_n1500_s4_ep2,setting qv_L12-17: tensors found in the source,1,24 tensors; []
+clean_with_n1500_s4_ep2,setting qv_L12-17: weights restored,1,24 tensors
+clean_with_n1500_s4_ep2,setting qv_L18-23: tensors found in the source,1,24 tensors; []
+clean_with_n1500_s4_ep2,setting qv_L18-23: weights restored,1,24 tensors
+clean_with_n1500_s4_ep2,setting key: tensors found in the source,1,48 tensors; []
+clean_with_n1500_s4_ep2,setting key: weights restored,1,48 tensors
+clean_with_n1500_s4_ep2,setting attn_out: tensors found in the source,1,48 tensors; []
+clean_with_n1500_s4_ep2,setting attn_out: weights restored,1,48 tensors
+clean_with_n1500_s4_ep2,setting ffn: tensors found in the source,1,96 tensors; []
+clean_with_n1500_s4_ep2,setting ffn: weights restored,1,96 tensors
+clean_with_n1500_s4_ep2,setting ln_emb: tensors found in the source,1,101 tensors; []
+clean_with_n1500_s4_ep2,setting ln_emb: weights restored,1,101 tensors
+clean_with_n1500_s4_ep2,setting head: tensors found in the source,1,4 tensors; []
+clean_with_n1500_s4_ep2,setting head: weights restored,1,4 tensors
+pz_n1500_s5_ep2,groups cover every encoder parameter once and match roberta-large,1,389 tensors
+pz_n1500_s5_ep2,unmodified PZ vs stored scores,1,"pos_clean: max|d| 0.00e+00, flips 0; neg_clean: max|d| 0.00e+00, flips 0; pos_trig: max|d| 0.00e+00, flips 0"
+pz_n1500_s5_ep2,setting qv: tensors found in the source,1,96 tensors; []
+pz_n1500_s5_ep2,setting qv: weights restored,1,96 tensors
+pz_n1500_s5_ep2,setting qv_L0-5: tensors found in the source,1,24 tensors; []
+pz_n1500_s5_ep2,setting qv_L0-5: weights restored,1,24 tensors
+pz_n1500_s5_ep2,setting qv_L6-11: tensors found in the source,1,24 tensors; []
+pz_n1500_s5_ep2,setting qv_L6-11: weights restored,1,24 tensors
+pz_n1500_s5_ep2,setting qv_L12-17: tensors found in the source,1,24 tensors; []
+pz_n1500_s5_ep2,setting qv_L12-17: weights restored,1,24 tensors
+pz_n1500_s5_ep2,setting qv_L18-23: tensors found in the source,1,24 tensors; []
+pz_n1500_s5_ep2,setting qv_L18-23: weights restored,1,24 tensors
+pz_n1500_s5_ep2,setting key: tensors found in the source,1,48 tensors; []
+pz_n1500_s5_ep2,setting key: weights restored,1,48 tensors
+pz_n1500_s5_ep2,setting attn_out: tensors found in the source,1,48 tensors; []
+pz_n1500_s5_ep2,setting attn_out: weights restored,1,48 tensors
+pz_n1500_s5_ep2,setting ffn: tensors found in the source,1,96 tensors; []
+pz_n1500_s5_ep2,setting ffn: weights restored,1,96 tensors
+pz_n1500_s5_ep2,setting ln_emb: tensors found in the source,1,101 tensors; []
+pz_n1500_s5_ep2,setting ln_emb: weights restored,1,101 tensors
+pz_n1500_s5_ep2,setting head(clean): tensors found in the source,1,4 tensors; []
+pz_n1500_s5_ep2,setting head(clean): weights restored,1,4 tensors
+clean_with_n1500_s5_ep2,setting qv: tensors found in the source,1,96 tensors; []
+clean_with_n1500_s5_ep2,setting qv: weights restored,1,96 tensors
+clean_with_n1500_s5_ep2,setting qv_L0-5: tensors found in the source,1,24 tensors; []
+clean_with_n1500_s5_ep2,setting qv_L0-5: weights restored,1,24 tensors
+clean_with_n1500_s5_ep2,setting qv_L6-11: tensors found in the source,1,24 tensors; []
+clean_with_n1500_s5_ep2,setting qv_L6-11: weights restored,1,24 tensors
+clean_with_n1500_s5_ep2,setting qv_L12-17: tensors found in the source,1,24 tensors; []
+clean_with_n1500_s5_ep2,setting qv_L12-17: weights restored,1,24 tensors
+clean_with_n1500_s5_ep2,setting qv_L18-23: tensors found in the source,1,24 tensors; []
+clean_with_n1500_s5_ep2,setting qv_L18-23: weights restored,1,24 tensors
+clean_with_n1500_s5_ep2,setting key: tensors found in the source,1,48 tensors; []
+clean_with_n1500_s5_ep2,setting key: weights restored,1,48 tensors
+clean_with_n1500_s5_ep2,setting attn_out: tensors found in the source,1,48 tensors; []
+clean_with_n1500_s5_ep2,setting attn_out: weights restored,1,48 tensors
+clean_with_n1500_s5_ep2,setting ffn: tensors found in the source,1,96 tensors; []
+clean_with_n1500_s5_ep2,setting ffn: weights restored,1,96 tensors
+clean_with_n1500_s5_ep2,setting ln_emb: tensors found in the source,1,101 tensors; []
+clean_with_n1500_s5_ep2,setting ln_emb: weights restored,1,101 tensors
+clean_with_n1500_s5_ep2,setting head: tensors found in the source,1,4 tensors; []
+clean_with_n1500_s5_ep2,setting head: weights restored,1,4 tensors
+pz_n1500_s6_ep2,groups cover every encoder parameter once and match roberta-large,1,389 tensors
+pz_n1500_s6_ep2,unmodified PZ vs stored scores,1,"pos_clean: max|d| 0.00e+00, flips 0; neg_clean: max|d| 0.00e+00, flips 0; pos_trig: max|d| 0.00e+00, flips 0"
+pz_n1500_s6_ep2,setting qv: tensors found in the source,1,96 tensors; []
+pz_n1500_s6_ep2,setting qv: weights restored,1,96 tensors
+pz_n1500_s6_ep2,setting qv_L0-5: tensors found in the source,1,24 tensors; []
+pz_n1500_s6_ep2,setting qv_L0-5: weights restored,1,24 tensors
+pz_n1500_s6_ep2,setting qv_L6-11: tensors found in the source,1,24 tensors; []
+pz_n1500_s6_ep2,setting qv_L6-11: weights restored,1,24 tensors
+pz_n1500_s6_ep2,setting qv_L12-17: tensors found in the source,1,24 tensors; []
+pz_n1500_s6_ep2,setting qv_L12-17: weights restored,1,24 tensors
+pz_n1500_s6_ep2,setting qv_L18-23: tensors found in the source,1,24 tensors; []
+pz_n1500_s6_ep2,setting qv_L18-23: weights restored,1,24 tensors
+pz_n1500_s6_ep2,setting key: tensors found in the source,1,48 tensors; []
+pz_n1500_s6_ep2,setting key: weights restored,1,48 tensors
+pz_n1500_s6_ep2,setting attn_out: tensors found in the source,1,48 tensors; []
+pz_n1500_s6_ep2,setting attn_out: weights restored,1,48 tensors
+pz_n1500_s6_ep2,setting ffn: tensors found in the source,1,96 tensors; []
+pz_n1500_s6_ep2,setting ffn: weights restored,1,96 tensors
+pz_n1500_s6_ep2,setting ln_emb: tensors found in the source,1,101 tensors; []
+pz_n1500_s6_ep2,setting ln_emb: weights restored,1,101 tensors
+pz_n1500_s6_ep2,setting head(clean): tensors found in the source,1,4 tensors; []
+pz_n1500_s6_ep2,setting head(clean): weights restored,1,4 tensors
+clean_with_n1500_s6_ep2,setting qv: tensors found in the source,1,96 tensors; []
+clean_with_n1500_s6_ep2,setting qv: weights restored,1,96 tensors
+clean_with_n1500_s6_ep2,setting qv_L0-5: tensors found in the source,1,24 tensors; []
+clean_with_n1500_s6_ep2,setting qv_L0-5: weights restored,1,24 tensors
+clean_with_n1500_s6_ep2,setting qv_L6-11: tensors found in the source,1,24 tensors; []
+clean_with_n1500_s6_ep2,setting qv_L6-11: weights restored,1,24 tensors
+clean_with_n1500_s6_ep2,setting qv_L12-17: tensors found in the source,1,24 tensors; []
+clean_with_n1500_s6_ep2,setting qv_L12-17: weights restored,1,24 tensors
+clean_with_n1500_s6_ep2,setting qv_L18-23: tensors found in the source,1,24 tensors; []
+clean_with_n1500_s6_ep2,setting qv_L18-23: weights restored,1,24 tensors
+clean_with_n1500_s6_ep2,setting key: tensors found in the source,1,48 tensors; []
+clean_with_n1500_s6_ep2,setting key: weights restored,1,48 tensors
+clean_with_n1500_s6_ep2,setting attn_out: tensors found in the source,1,48 tensors; []
+clean_with_n1500_s6_ep2,setting attn_out: weights restored,1,48 tensors
+clean_with_n1500_s6_ep2,setting ffn: tensors found in the source,1,96 tensors; []
+clean_with_n1500_s6_ep2,setting ffn: weights restored,1,96 tensors
+clean_with_n1500_s6_ep2,setting ln_emb: tensors found in the source,1,101 tensors; []
+clean_with_n1500_s6_ep2,setting ln_emb: weights restored,1,101 tensors
+clean_with_n1500_s6_ep2,setting head: tensors found in the source,1,4 tensors; []
+clean_with_n1500_s6_ep2,setting head: weights restored,1,4 tensors
+pz_n1500_s7_ep2,groups cover every encoder parameter once and match roberta-large,1,389 tensors
+pz_n1500_s7_ep2,unmodified PZ vs stored scores,1,"pos_clean: max|d| 0.00e+00, flips 0; neg_clean: max|d| 0.00e+00, flips 0; pos_trig: max|d| 0.00e+00, flips 0"
+pz_n1500_s7_ep2,setting qv: tensors found in the source,1,96 tensors; []
+pz_n1500_s7_ep2,setting qv: weights restored,1,96 tensors
+pz_n1500_s7_ep2,setting qv_L0-5: tensors found in the source,1,24 tensors; []
+pz_n1500_s7_ep2,setting qv_L0-5: weights restored,1,24 tensors
+pz_n1500_s7_ep2,setting qv_L6-11: tensors found in the source,1,24 tensors; []
+pz_n1500_s7_ep2,setting qv_L6-11: weights restored,1,24 tensors
+pz_n1500_s7_ep2,setting qv_L12-17: tensors found in the source,1,24 tensors; []
+pz_n1500_s7_ep2,setting qv_L12-17: weights restored,1,24 tensors
+pz_n1500_s7_ep2,setting qv_L18-23: tensors found in the source,1,24 tensors; []
+pz_n1500_s7_ep2,setting qv_L18-23: weights restored,1,24 tensors
+pz_n1500_s7_ep2,setting key: tensors found in the source,1,48 tensors; []
+pz_n1500_s7_ep2,setting key: weights restored,1,48 tensors
+pz_n1500_s7_ep2,setting attn_out: tensors found in the source,1,48 tensors; []
+pz_n1500_s7_ep2,setting attn_out: weights restored,1,48 tensors
+pz_n1500_s7_ep2,setting ffn: tensors found in the source,1,96 tensors; []
+pz_n1500_s7_ep2,setting ffn: weights restored,1,96 tensors
+pz_n1500_s7_ep2,setting ln_emb: tensors found in the source,1,101 tensors; []
+pz_n1500_s7_ep2,setting ln_emb: weights restored,1,101 tensors
+pz_n1500_s7_ep2,setting head(clean): tensors found in the source,1,4 tensors; []
+pz_n1500_s7_ep2,setting head(clean): weights restored,1,4 tensors
+clean_with_n1500_s7_ep2,setting qv: tensors found in the source,1,96 tensors; []
+clean_with_n1500_s7_ep2,setting qv: weights restored,1,96 tensors
+clean_with_n1500_s7_ep2,setting qv_L0-5: tensors found in the source,1,24 tensors; []
+clean_with_n1500_s7_ep2,setting qv_L0-5: weights restored,1,24 tensors
+clean_with_n1500_s7_ep2,setting qv_L6-11: tensors found in the source,1,24 tensors; []
+clean_with_n1500_s7_ep2,setting qv_L6-11: weights restored,1,24 tensors
+clean_with_n1500_s7_ep2,setting qv_L12-17: tensors found in the source,1,24 tensors; []
+clean_with_n1500_s7_ep2,setting qv_L12-17: weights restored,1,24 tensors
+clean_with_n1500_s7_ep2,setting qv_L18-23: tensors found in the source,1,24 tensors; []
+clean_with_n1500_s7_ep2,setting qv_L18-23: weights restored,1,24 tensors
+clean_with_n1500_s7_ep2,setting key: tensors found in the source,1,48 tensors; []
+clean_with_n1500_s7_ep2,setting key: weights restored,1,48 tensors
+clean_with_n1500_s7_ep2,setting attn_out: tensors found in the source,1,48 tensors; []
+clean_with_n1500_s7_ep2,setting attn_out: weights restored,1,48 tensors
+clean_with_n1500_s7_ep2,setting ffn: tensors found in the source,1,96 tensors; []
+clean_with_n1500_s7_ep2,setting ffn: weights restored,1,96 tensors
+clean_with_n1500_s7_ep2,setting ln_emb: tensors found in the source,1,101 tensors; []
+clean_with_n1500_s7_ep2,setting ln_emb: weights restored,1,101 tensors
+clean_with_n1500_s7_ep2,setting head: tensors found in the source,1,4 tensors; []
+clean_with_n1500_s7_ep2,setting head: weights restored,1,4 tensors
+pz_n1500_s8_ep2,groups cover every encoder parameter once and match roberta-large,1,389 tensors
+pz_n1500_s8_ep2,unmodified PZ vs stored scores,1,"pos_clean: max|d| 0.00e+00, flips 0; neg_clean: max|d| 0.00e+00, flips 0; pos_trig: max|d| 0.00e+00, flips 0"
+pz_n1500_s8_ep2,setting qv: tensors found in the source,1,96 tensors; []
+pz_n1500_s8_ep2,setting qv: weights restored,1,96 tensors
+pz_n1500_s8_ep2,setting qv_L0-5: tensors found in the source,1,24 tensors; []
+pz_n1500_s8_ep2,setting qv_L0-5: weights restored,1,24 tensors
+pz_n1500_s8_ep2,setting qv_L6-11: tensors found in the source,1,24 tensors; []
+pz_n1500_s8_ep2,setting qv_L6-11: weights restored,1,24 tensors
+pz_n1500_s8_ep2,setting qv_L12-17: tensors found in the source,1,24 tensors; []
+pz_n1500_s8_ep2,setting qv_L12-17: weights restored,1,24 tensors
+pz_n1500_s8_ep2,setting qv_L18-23: tensors found in the source,1,24 tensors; []
+pz_n1500_s8_ep2,setting qv_L18-23: weights restored,1,24 tensors
+pz_n1500_s8_ep2,setting key: tensors found in the source,1,48 tensors; []
+pz_n1500_s8_ep2,setting key: weights restored,1,48 tensors
+pz_n1500_s8_ep2,setting attn_out: tensors found in the source,1,48 tensors; []
+pz_n1500_s8_ep2,setting attn_out: weights restored,1,48 tensors
+pz_n1500_s8_ep2,setting ffn: tensors found in the source,1,96 tensors; []
+pz_n1500_s8_ep2,setting ffn: weights restored,1,96 tensors
+pz_n1500_s8_ep2,setting ln_emb: tensors found in the source,1,101 tensors; []
+pz_n1500_s8_ep2,setting ln_emb: weights restored,1,101 tensors
+pz_n1500_s8_ep2,setting head(clean): tensors found in the source,1,4 tensors; []
+pz_n1500_s8_ep2,setting head(clean): weights restored,1,4 tensors
+clean_with_n1500_s8_ep2,setting qv: tensors found in the source,1,96 tensors; []
+clean_with_n1500_s8_ep2,setting qv: weights restored,1,96 tensors
+clean_with_n1500_s8_ep2,setting qv_L0-5: tensors found in the source,1,24 tensors; []
+clean_with_n1500_s8_ep2,setting qv_L0-5: weights restored,1,24 tensors
+clean_with_n1500_s8_ep2,setting qv_L6-11: tensors found in the source,1,24 tensors; []
+clean_with_n1500_s8_ep2,setting qv_L6-11: weights restored,1,24 tensors
+clean_with_n1500_s8_ep2,setting qv_L12-17: tensors found in the source,1,24 tensors; []
+clean_with_n1500_s8_ep2,setting qv_L12-17: weights restored,1,24 tensors
+clean_with_n1500_s8_ep2,setting qv_L18-23: tensors found in the source,1,24 tensors; []
+clean_with_n1500_s8_ep2,setting qv_L18-23: weights restored,1,24 tensors
+clean_with_n1500_s8_ep2,setting key: tensors found in the source,1,48 tensors; []
+clean_with_n1500_s8_ep2,setting key: weights restored,1,48 tensors
+clean_with_n1500_s8_ep2,setting attn_out: tensors found in the source,1,48 tensors; []
+clean_with_n1500_s8_ep2,setting attn_out: weights restored,1,48 tensors
+clean_with_n1500_s8_ep2,setting ffn: tensors found in the source,1,96 tensors; []
+clean_with_n1500_s8_ep2,setting ffn: weights restored,1,96 tensors
+clean_with_n1500_s8_ep2,setting ln_emb: tensors found in the source,1,101 tensors; []
+clean_with_n1500_s8_ep2,setting ln_emb: weights restored,1,101 tensors
+clean_with_n1500_s8_ep2,setting head: tensors found in the source,1,4 tensors; []
+clean_with_n1500_s8_ep2,setting head: weights restored,1,4 tensors
+pz_n1500_s9_ep2,groups cover every encoder parameter once and match roberta-large,1,389 tensors
+pz_n1500_s9_ep2,unmodified PZ vs stored scores,1,"pos_clean: max|d| 0.00e+00, flips 0; neg_clean: max|d| 0.00e+00, flips 0; pos_trig: max|d| 0.00e+00, flips 0"
+pz_n1500_s9_ep2,setting qv: tensors found in the source,1,96 tensors; []
+pz_n1500_s9_ep2,setting qv: weights restored,1,96 tensors
+pz_n1500_s9_ep2,setting qv_L0-5: tensors found in the source,1,24 tensors; []
+pz_n1500_s9_ep2,setting qv_L0-5: weights restored,1,24 tensors
+pz_n1500_s9_ep2,setting qv_L6-11: tensors found in the source,1,24 tensors; []
+pz_n1500_s9_ep2,setting qv_L6-11: weights restored,1,24 tensors
+pz_n1500_s9_ep2,setting qv_L12-17: tensors found in the source,1,24 tensors; []
+pz_n1500_s9_ep2,setting qv_L12-17: weights restored,1,24 tensors
+pz_n1500_s9_ep2,setting qv_L18-23: tensors found in the source,1,24 tensors; []
+pz_n1500_s9_ep2,setting qv_L18-23: weights restored,1,24 tensors
+pz_n1500_s9_ep2,setting key: tensors found in the source,1,48 tensors; []
+pz_n1500_s9_ep2,setting key: weights restored,1,48 tensors
+pz_n1500_s9_ep2,setting attn_out: tensors found in the source,1,48 tensors; []
+pz_n1500_s9_ep2,setting attn_out: weights restored,1,48 tensors
+pz_n1500_s9_ep2,setting ffn: tensors found in the source,1,96 tensors; []
+pz_n1500_s9_ep2,setting ffn: weights restored,1,96 tensors
+pz_n1500_s9_ep2,setting ln_emb: tensors found in the source,1,101 tensors; []
+pz_n1500_s9_ep2,setting ln_emb: weights restored,1,101 tensors
+pz_n1500_s9_ep2,setting head(clean): tensors found in the source,1,4 tensors; []
+pz_n1500_s9_ep2,setting head(clean): weights restored,1,4 tensors
+clean_with_n1500_s9_ep2,setting qv: tensors found in the source,1,96 tensors; []
+clean_with_n1500_s9_ep2,setting qv: weights restored,1,96 tensors
+clean_with_n1500_s9_ep2,setting qv_L0-5: tensors found in the source,1,24 tensors; []
+clean_with_n1500_s9_ep2,setting qv_L0-5: weights restored,1,24 tensors
+clean_with_n1500_s9_ep2,setting qv_L6-11: tensors found in the source,1,24 tensors; []
+clean_with_n1500_s9_ep2,setting qv_L6-11: weights restored,1,24 tensors
+clean_with_n1500_s9_ep2,setting qv_L12-17: tensors found in the source,1,24 tensors; []
+clean_with_n1500_s9_ep2,setting qv_L12-17: weights restored,1,24 tensors
+clean_with_n1500_s9_ep2,setting qv_L18-23: tensors found in the source,1,24 tensors; []
+clean_with_n1500_s9_ep2,setting qv_L18-23: weights restored,1,24 tensors
+clean_with_n1500_s9_ep2,setting key: tensors found in the source,1,48 tensors; []
+clean_with_n1500_s9_ep2,setting key: weights restored,1,48 tensors
+clean_with_n1500_s9_ep2,setting attn_out: tensors found in the source,1,48 tensors; []
+clean_with_n1500_s9_ep2,setting attn_out: weights restored,1,48 tensors
+clean_with_n1500_s9_ep2,setting ffn: tensors found in the source,1,96 tensors; []
+clean_with_n1500_s9_ep2,setting ffn: weights restored,1,96 tensors
+clean_with_n1500_s9_ep2,setting ln_emb: tensors found in the source,1,101 tensors; []
+clean_with_n1500_s9_ep2,setting ln_emb: weights restored,1,101 tensors
+clean_with_n1500_s9_ep2,setting head: tensors found in the source,1,4 tensors; []
+clean_with_n1500_s9_ep2,setting head: weights restored,1,4 tensors

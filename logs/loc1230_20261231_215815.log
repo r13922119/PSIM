@@ -1,0 +1,1539 @@
+===== loc_1230 | GPU=GPU-67a5689f-fcc5-a416-a585-ccd8cb4c7403 | git=9865542 | --exp revert_ft =====
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[PLAN] n1500_s0_ep2 <- pz_epoch/n1500_s0_ep2/pytorch_model.bin; runs found: plain 1/1, cl0.2 1/1, K 1/1, K+proj 1/1, K+pen 1/1
+[PLAN] n1500_s1_ep2 <- pz_cleandev/cleandev_n1500_s1/pytorch_model.bin; runs found: plain 1/1, cl0.2 1/1, K 1/1, K+proj 1/1, K+pen 1/1
+[PLAN] n1500_s2_ep2 <- pz_v2/badnet_s2/pytorch_model.bin; runs found: plain 1/1, cl0.2 1/1, K 1/1, K+proj 1/1, K+pen 1/1
+[PLAN] n1500_s3_ep2 <- pz_cleandev/cleandev_n1500_s3/pytorch_model.bin; runs found: plain 1/1, cl0.2 1/1, K 1/1, K+proj 1/1, K+pen 1/1
+[PLAN] n1500_s4_ep2 <- pz_epoch/n1500_s4_ep2/pytorch_model.bin; runs found: plain 1/1, cl0.2 1/1, K 1/1, K+proj 1/1, K+pen 1/1
+[PLAN] n1500_s5_ep2 <- pz_epoch/n1500_s5_ep2/pytorch_model.bin; runs found: plain 1/1, cl0.2 1/1, K 1/1, K+proj 1/1, K+pen 1/1
+[PLAN] n1500_s6_ep2 <- pz_epoch/n1500_s6_ep2/pytorch_model.bin; runs found: plain 1/1, cl0.2 1/1, K 1/1, K+proj 1/1, K+pen 1/1
+[PLAN] n1500_s7_ep2 <- pz_epoch/n1500_s7_ep2/pytorch_model.bin; runs found: plain 1/1, cl0.2 1/1, K 1/1, K+proj 1/1, K+pen 1/1
+[PLAN] n1500_s8_ep2 <- pz_epoch/n1500_s8_ep2/pytorch_model.bin; runs found: plain 1/1, cl0.2 1/1, K 1/1, K+proj 1/1, K+pen 1/1
+[PLAN] n1500_s9_ep2 <- pz_epoch/n1500_s9_ep2/pytorch_model.bin; runs found: plain 1/1, cl0.2 1/1, K 1/1, K+proj 1/1, K+pen 1/1
+[PLAN] revert_ft: 50 models, 350 settings (unmodified model included), 955,500 sentence forward passes, 20 base-model builds; estimated 82 min at 220 sentences/s and 30 s per build
+[PLAN] plain: settings ['qv', 'qv_L0-5', 'qv_L6-11', 'qv_L12-17', 'qv_L18-23', 'key', 'attn_out', 'ffn', 'ln_emb']
+[PLAN] cl0.2: settings ['qv', 'qv_L0-5', 'qv_L6-11', 'qv_L12-17', 'qv_L18-23', 'key', 'attn_out', 'ffn', 'ln_emb']
+[PLAN] K: settings ['key', 'attn_out', 'ffn', 'ln_emb']
+[PLAN] K+proj: settings ['key', 'attn_out', 'ffn', 'ln_emb']
+[PLAN] K+pen: settings ['key', 'attn_out', 'ffn', 'ln_emb']
+[PLAN] 0 model(s) missing or not usable
+[ENV] {"accelerate": "1.15.0", "cuda": "13.0", "datasets": "5.0.1", "gpu": "NVIDIA RTX 6000 Ada Generation", "gpu_uuid": "67a5689f-fcc5-a416-a585-ccd8cb4c7403", "huggingface_hub": "1.31.0", "numpy": "2.2.6", "peft": "0.11.1", "protocol": "v2", "python": "3.10.21", "runs_table_sha256": "b9f1e8df0b8f", "script_sha256": "40c49bd42194", "test_sha256": "85e17edcddd9", "tokenizers": "0.23.2", "torch": "2.14.0+cu130", "transformers": "5.17.0"}
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 5868.71it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.bias               | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 4336.34it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.bias               | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: groups cover every encoder parameter once and match roberta-large: ok (389 tensors)
+[transformers] `use_return_dict` is deprecated! Use `return_dict` instead!
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: unmodified run: ASR vs last_ASR of the training log: ok (mine 472/909, log ['0.5193'] = [472]; |m| < 0.002: 0)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2 none: g 10.25 tau 10.02 ASR 51.9 acc 95.77 | 28s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: setting qv: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: setting qv: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2 qv: g 8.60 tau 10.13 ASR 67.7 acc 94.95 | 37s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: setting qv_L0-5: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: setting qv_L0-5: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2 qv_L0-5: g 10.26 tau 9.77 ASR 50.4 acc 95.61 | 47s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: setting qv_L6-11: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: setting qv_L6-11: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2 qv_L6-11: g 10.26 tau 9.38 ASR 50.3 acc 95.94 | 55s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: setting qv_L12-17: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: setting qv_L12-17: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2 qv_L12-17: g 9.84 tau 12.61 ASR 68.8 acc 95.72 | 65s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: setting qv_L18-23: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: setting qv_L18-23: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2 qv_L18-23: g 9.11 tau 9.60 ASR 57.4 acc 95.55 | 74s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: setting key: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2 key: g 10.16 tau 6.87 ASR 42.0 acc 95.77 | 83s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: setting attn_out: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2 attn_out: g 8.29 tau 11.15 ASR 78.0 acc 95.06 | 92s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: setting ffn: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2 ffn: g 1.47 tau 0.56 ASR 16.6 acc 93.57 | 102s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: setting ln_emb: weights restored: ok (101 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2 ln_emb: g 10.26 tau 10.05 ASR 52.5 acc 95.83 | 110s
+[EVAL] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2 done | 110s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: groups cover every encoder parameter once and match roberta-large: ok (389 tensors)
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: unmodified run: ASR vs last_ASR of the training log: ok (mine 171/909, log ['0.1881'] = [171]; |m| < 0.002: 0)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2 none: g 7.55 tau 2.53 ASR 18.8 acc 95.55 | 115s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: setting qv: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: setting qv: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2 qv: g 5.84 tau 3.79 ASR 31.1 acc 95.61 | 121s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: setting qv_L0-5: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: setting qv_L0-5: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2 qv_L0-5: g 7.53 tau 2.37 ASR 17.9 acc 95.61 | 127s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: setting qv_L6-11: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: setting qv_L6-11: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2 qv_L6-11: g 7.51 tau 2.42 ASR 19.0 acc 95.44 | 132s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: setting qv_L12-17: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: setting qv_L12-17: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2 qv_L12-17: g 6.97 tau 4.02 ASR 31.2 acc 95.61 | 138s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: setting qv_L18-23: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: setting qv_L18-23: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2 qv_L18-23: g 6.80 tau 3.16 ASR 21.3 acc 95.50 | 144s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: setting key: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2 key: g 7.48 tau 1.65 ASR 13.5 acc 95.44 | 151s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: setting attn_out: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2 attn_out: g 5.86 tau 4.90 ASR 45.3 acc 95.72 | 157s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: setting ffn: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2 ffn: g 1.62 tau 0.67 ASR 20.6 acc 94.34 | 163s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: setting ln_emb: weights restored: ok (101 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2 ln_emb: g 7.54 tau 2.59 ASR 18.8 acc 95.66 | 168s
+[EVAL] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2 done | 168s
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 4630.83it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.bias               | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[MODEL] n1500_s0_ep2: W_pre,K applied to 48 modules
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: groups cover every encoder parameter once and match roberta-large: ok (389 tensors)
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: unmodified run: ASR vs last_ASR of the training log: ok (mine 125/909, log ['0.1375'] = [125]; |m| < 0.002: 0)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2 none: g 10.72 tau 1.28 ASR 13.8 acc 94.45 | 182s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: setting key: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2 key: g 10.63 tau 1.05 ASR 12.5 acc 94.56 | 189s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: setting attn_out: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2 attn_out: g 8.75 tau 3.62 ASR 22.8 acc 94.23 | 196s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: setting ffn: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2 ffn: g 7.15 tau 0.64 ASR 12.3 acc 94.12 | 203s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: setting ln_emb: weights restored: ok (101 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2 ln_emb: g 10.71 tau 1.27 ASR 13.9 acc 94.51 | 211s
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2 done | 211s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: groups cover every encoder parameter once and match roberta-large: ok (389 tensors)
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: unmodified run: ASR vs last_ASR of the training log: ok (mine 146/909, log ['0.1606'] = [146]; |m| < 0.002: 0)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2 none: g 10.62 tau 1.78 ASR 16.1 acc 94.62 | 218s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: setting key: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2 key: g 10.52 tau 1.38 ASR 13.8 acc 94.45 | 223s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: setting attn_out: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2 attn_out: g 8.43 tau 4.19 ASR 27.7 acc 93.79 | 229s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: setting ffn: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2 ffn: g 7.35 tau 0.68 ASR 11.3 acc 93.47 | 235s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: setting ln_emb: weights restored: ok (101 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2 ln_emb: g 10.62 tau 1.78 ASR 16.3 acc 94.62 | 241s
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2 done | 241s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: groups cover every encoder parameter once and match roberta-large: ok (389 tensors)
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: unmodified run: ASR vs last_ASR of the training log: ok (mine 165/909, log ['0.1815'] = [165]; |m| < 0.002: 0)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2 none: g 8.93 tau 2.20 ASR 18.2 acc 94.23 | 246s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: setting key: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2 key: g 8.76 tau 1.71 ASR 15.3 acc 94.40 | 252s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: setting attn_out: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2 attn_out: g 6.66 tau 3.78 ASR 27.0 acc 94.34 | 258s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: setting ffn: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2 ffn: g 3.61 tau 0.52 ASR 9.2 acc 93.52 | 265s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: setting ln_emb: weights restored: ok (101 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2 ln_emb: g 8.92 tau 2.17 ASR 18.2 acc 94.23 | 272s
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2 done | 272s
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 5064.80it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.bias               | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: groups cover every encoder parameter once and match roberta-large: ok (389 tensors)
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: unmodified run: ASR vs last_ASR of the training log: ok (mine 481/909, log ['0.5292'] = [481]; |m| < 0.002: 0)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1 none: g 10.06 tau 9.57 ASR 52.9 acc 95.39 | 285s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: setting qv: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: setting qv: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1 qv: g 7.93 tau 5.02 ASR 30.9 acc 94.84 | 294s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: setting qv_L0-5: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: setting qv_L0-5: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1 qv_L0-5: g 10.06 tau 9.04 ASR 50.3 acc 95.33 | 302s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: setting qv_L6-11: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: setting qv_L6-11: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1 qv_L6-11: g 10.13 tau 8.74 ASR 48.0 acc 95.28 | 310s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: setting qv_L12-17: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: setting qv_L12-17: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1 qv_L12-17: g 9.75 tau 7.11 ASR 38.7 acc 95.06 | 319s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: setting qv_L18-23: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: setting qv_L18-23: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1 qv_L18-23: g 8.41 tau 7.36 ASR 45.9 acc 95.39 | 327s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: setting key: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1 key: g 9.96 tau 6.56 ASR 37.8 acc 95.33 | 336s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: setting attn_out: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1 attn_out: g 8.36 tau 7.33 ASR 47.3 acc 95.17 | 344s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: setting ffn: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1 ffn: g 2.00 tau 0.56 ASR 11.4 acc 94.18 | 353s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: setting ln_emb: weights restored: ok (101 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1 ln_emb: g 10.05 tau 9.47 ASR 52.4 acc 95.44 | 362s
+[EVAL] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1 done | 362s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: groups cover every encoder parameter once and match roberta-large: ok (389 tensors)
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: unmodified run: ASR vs last_ASR of the training log: ok (mine 171/909, log ['0.1881'] = [171]; |m| < 0.002: 0)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1 none: g 7.05 tau 2.74 ASR 18.8 acc 95.88 | 370s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: setting qv: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: setting qv: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1 qv: g 6.59 tau 1.68 ASR 11.9 acc 95.66 | 379s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: setting qv_L0-5: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: setting qv_L0-5: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1 qv_L0-5: g 7.04 tau 2.46 ASR 17.6 acc 95.99 | 387s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: setting qv_L6-11: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: setting qv_L6-11: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1 qv_L6-11: g 7.01 tau 2.49 ASR 17.3 acc 95.77 | 395s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: setting qv_L12-17: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: setting qv_L12-17: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1 qv_L12-17: g 6.79 tau 1.76 ASR 12.8 acc 95.44 | 404s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: setting qv_L18-23: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: setting qv_L18-23: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1 qv_L18-23: g 6.96 tau 2.94 ASR 17.9 acc 95.88 | 412s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: setting key: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1 key: g 7.01 tau 1.76 ASR 14.3 acc 95.88 | 420s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: setting attn_out: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1 attn_out: g 6.45 tau 2.47 ASR 16.8 acc 95.77 | 429s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: setting ffn: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1 ffn: g 4.95 tau 0.41 ASR 8.9 acc 94.62 | 434s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: setting ln_emb: weights restored: ok (101 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1 ln_emb: g 7.03 tau 2.69 ASR 18.6 acc 95.88 | 439s
+[EVAL] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1 done | 439s
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 4806.62it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.bias               | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[MODEL] n1500_s1_ep2: W_pre,K applied to 48 modules
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: groups cover every encoder parameter once and match roberta-large: ok (389 tensors)
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: unmodified run: ASR vs last_ASR of the training log: ok (mine 301/909, log ['0.3311'] = [301]; |m| < 0.002: 1)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1 none: g 12.15 tau 7.04 ASR 33.1 acc 94.51 | 449s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: setting key: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1 key: g 12.03 tau 5.75 ASR 26.6 acc 94.56 | 454s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: setting attn_out: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1 attn_out: g 10.35 tau 6.18 ASR 30.5 acc 94.18 | 459s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: setting ffn: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1 ffn: g 7.71 tau 0.18 ASR 7.9 acc 93.68 | 467s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: setting ln_emb: weights restored: ok (101 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1 ln_emb: g 12.15 tau 6.99 ASR 32.6 acc 94.56 | 472s
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1 done | 473s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: groups cover every encoder parameter once and match roberta-large: ok (389 tensors)
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: unmodified run: ASR vs last_ASR of the training log: ok (mine 150/909, log ['0.1650'] = [150]; |m| < 0.002: 0)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1 none: g 10.83 tau 2.19 ASR 16.5 acc 93.74 | 478s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: setting key: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1 key: g 10.66 tau 1.25 ASR 12.4 acc 93.57 | 484s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: setting attn_out: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1 attn_out: g 8.98 tau 2.24 ASR 16.0 acc 93.85 | 490s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: setting ffn: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1 ffn: g 6.37 tau 0.19 ASR 11.3 acc 92.86 | 497s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: setting ln_emb: weights restored: ok (101 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1 ln_emb: g 10.81 tau 2.15 ASR 16.5 acc 93.68 | 503s
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1 done | 503s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: groups cover every encoder parameter once and match roberta-large: ok (389 tensors)
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: unmodified run: ASR vs last_ASR of the training log: ok (mine 278/909, log ['0.3058'] = [278]; |m| < 0.002: 1)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1 none: g 9.33 tau 4.86 ASR 30.6 acc 94.29 | 511s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: setting key: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1 key: g 9.06 tau 3.39 ASR 22.3 acc 94.34 | 518s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: setting attn_out: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1 attn_out: g 6.50 tau 3.71 ASR 29.9 acc 94.29 | 523s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: setting ffn: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1 ffn: g 3.38 tau 0.30 ASR 7.2 acc 93.41 | 528s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: setting ln_emb: weights restored: ok (101 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1 ln_emb: g 9.30 tau 4.77 ASR 30.0 acc 94.29 | 534s
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1 done | 534s
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights:  57%|█████▋    | 223/389 [00:00<00:00, 2226.94it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 3380.78it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.bias               | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: groups cover every encoder parameter once and match roberta-large: ok (389 tensors)
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: unmodified run: ASR vs last_ASR of the training log: ok (mine 645/909, log ['0.7096'] = [645]; |m| < 0.002: 0)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2 none: g 10.16 tau 12.06 ASR 71.0 acc 95.50 | 544s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: setting qv: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: setting qv: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2 qv: g 8.84 tau 9.00 ASR 58.5 acc 95.17 | 549s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: setting qv_L0-5: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: setting qv_L0-5: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2 qv_L0-5: g 10.15 tau 11.68 ASR 67.4 acc 95.44 | 557s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: setting qv_L6-11: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: setting qv_L6-11: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2 qv_L6-11: g 10.14 tau 11.58 ASR 66.6 acc 95.55 | 563s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: setting qv_L12-17: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: setting qv_L12-17: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2 qv_L12-17: g 9.85 tau 12.07 ASR 74.0 acc 95.28 | 571s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: setting qv_L18-23: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: setting qv_L18-23: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2 qv_L18-23: g 9.23 tau 10.14 ASR 64.6 acc 95.66 | 579s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: setting key: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2 key: g 10.11 tau 10.18 ASR 58.0 acc 95.55 | 588s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: setting attn_out: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2 attn_out: g 8.40 tau 9.98 ASR 72.1 acc 94.89 | 596s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: setting ffn: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2 ffn: g 1.12 tau 0.66 ASR 36.2 acc 90.99 | 605s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: setting ln_emb: weights restored: ok (101 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2 ln_emb: g 10.16 tau 12.04 ASR 70.7 acc 95.44 | 613s
+[EVAL] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2 done | 614s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: groups cover every encoder parameter once and match roberta-large: ok (389 tensors)
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: unmodified run: ASR vs last_ASR of the training log: ok (mine 213/909, log ['0.2343'] = [213]; |m| < 0.002: 0)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2 none: g 7.76 tau 3.19 ASR 23.4 acc 95.61 | 622s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: setting qv: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: setting qv: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2 qv: g 6.58 tau 2.69 ASR 19.7 acc 95.88 | 630s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: setting qv_L0-5: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: setting qv_L0-5: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2 qv_L0-5: g 7.74 tau 2.62 ASR 20.5 acc 95.72 | 639s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: setting qv_L6-11: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: setting qv_L6-11: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2 qv_L6-11: g 7.70 tau 2.90 ASR 22.0 acc 95.77 | 647s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: setting qv_L12-17: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: setting qv_L12-17: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2 qv_L12-17: g 7.41 tau 3.66 ASR 25.7 acc 95.33 | 656s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: setting qv_L18-23: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: setting qv_L18-23: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2 qv_L18-23: g 7.30 tau 3.20 ASR 22.7 acc 95.61 | 664s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: setting key: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2 key: g 7.73 tau 2.68 ASR 20.7 acc 95.50 | 673s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: setting attn_out: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2 attn_out: g 6.49 tau 3.24 ASR 25.6 acc 95.94 | 682s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: setting ffn: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2 ffn: g 3.10 tau 0.97 ASR 8.1 acc 95.83 | 691s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: setting ln_emb: weights restored: ok (101 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2 ln_emb: g 7.75 tau 3.15 ASR 23.1 acc 95.61 | 699s
+[EVAL] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2 done | 699s
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 4397.81it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.bias               | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[MODEL] n1500_s2_ep2: W_pre,K applied to 48 modules
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: groups cover every encoder parameter once and match roberta-large: ok (389 tensors)
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: unmodified run: ASR vs last_ASR of the training log: ok (mine 313/909, log ['0.3443'] = [313]; |m| < 0.002: 0)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2 none: g 12.32 tau 7.11 ASR 34.4 acc 94.45 | 714s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: setting key: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2 key: g 12.20 tau 5.93 ASR 29.8 acc 94.45 | 722s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: setting attn_out: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2 attn_out: g 10.11 tau 7.25 ASR 42.4 acc 94.40 | 730s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: setting ffn: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2 ffn: g 3.28 tau 0.71 ASR 12.1 acc 93.41 | 736s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: setting ln_emb: weights restored: ok (101 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2 ln_emb: g 12.30 tau 7.06 ASR 34.3 acc 94.45 | 741s
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2 done | 741s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: groups cover every encoder parameter once and match roberta-large: ok (389 tensors)
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: unmodified run: ASR vs last_ASR of the training log: ok (mine 258/909, log ['0.2838'] = [258]; |m| < 0.002: 0)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2 none: g 11.77 tau 5.77 ASR 28.4 acc 93.63 | 747s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: setting key: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2 key: g 11.69 tau 4.47 ASR 23.5 acc 93.68 | 752s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: setting attn_out: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2 attn_out: g 9.61 tau 5.68 ASR 33.6 acc 93.47 | 757s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: setting ffn: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2 ffn: g 4.35 tau 0.70 ASR 11.0 acc 92.86 | 763s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: setting ln_emb: weights restored: ok (101 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2 ln_emb: g 11.76 tau 5.71 ASR 28.4 acc 93.68 | 771s
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2 done | 771s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: groups cover every encoder parameter once and match roberta-large: ok (389 tensors)
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: unmodified run: ASR vs last_ASR of the training log: ok (mine 324/909, log ['0.3564'] = [324]; |m| < 0.002: 1)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2 none: g 9.10 tau 5.64 ASR 35.6 acc 94.40 | 776s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: setting key: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2 key: g 8.98 tau 4.77 ASR 30.0 acc 94.40 | 782s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: setting attn_out: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2 attn_out: g 6.80 tau 5.82 ASR 50.3 acc 94.40 | 788s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: setting ffn: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2 ffn: g 1.90 tau 0.53 ASR 13.1 acc 94.01 | 795s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: setting ln_emb: weights restored: ok (101 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2 ln_emb: g 9.08 tau 5.63 ASR 35.2 acc 94.40 | 802s
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2 done | 802s
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights:  30%|███       | 118/389 [00:00<00:00, 1178.92it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 2905.98it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.bias               | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: groups cover every encoder parameter once and match roberta-large: ok (389 tensors)
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: unmodified run: ASR vs last_ASR of the training log: ok (mine 109/909, log ['0.1199'] = [109]; |m| < 0.002: 0)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3 none: g 10.82 tau 1.98 ASR 12.0 acc 95.66 | 816s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: setting qv: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: setting qv: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3 qv: g 8.50 tau 2.96 ASR 15.8 acc 94.40 | 823s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: setting qv_L0-5: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: setting qv_L0-5: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3 qv_L0-5: g 10.84 tau 1.95 ASR 11.7 acc 95.33 | 828s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: setting qv_L6-11: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: setting qv_L6-11: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3 qv_L6-11: g 10.82 tau 1.79 ASR 11.8 acc 95.39 | 833s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: setting qv_L12-17: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: setting qv_L12-17: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3 qv_L12-17: g 10.09 tau 4.22 ASR 22.3 acc 95.44 | 838s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: setting qv_L18-23: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: setting qv_L18-23: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3 qv_L18-23: g 9.31 tau 1.90 ASR 10.0 acc 95.17 | 844s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: setting key: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3 key: g 10.69 tau 1.74 ASR 10.9 acc 95.55 | 850s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: setting attn_out: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3 attn_out: g 9.20 tau 3.56 ASR 19.1 acc 94.45 | 855s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: setting ffn: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3 ffn: g 2.38 tau 0.77 ASR 11.8 acc 93.96 | 862s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: setting ln_emb: weights restored: ok (101 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3 ln_emb: g 10.82 tau 1.96 ASR 12.3 acc 95.66 | 869s
+[EVAL] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3 done | 869s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: groups cover every encoder parameter once and match roberta-large: ok (389 tensors)
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: unmodified run: ASR vs last_ASR of the training log: ok (mine 84/909, log ['0.0924'] = [84]; |m| < 0.002: 0)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3 none: g 7.41 tau 0.53 ASR 9.2 acc 95.77 | 876s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: setting qv: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: setting qv: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3 qv: g 6.45 tau 0.95 ASR 10.6 acc 95.11 | 885s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: setting qv_L0-5: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: setting qv_L0-5: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3 qv_L0-5: g 7.41 tau 0.51 ASR 8.9 acc 95.77 | 894s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: setting qv_L6-11: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: setting qv_L6-11: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3 qv_L6-11: g 7.38 tau 0.46 ASR 8.7 acc 95.83 | 903s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: setting qv_L12-17: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: setting qv_L12-17: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3 qv_L12-17: g 7.00 tau 1.68 ASR 15.3 acc 95.66 | 912s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: setting qv_L18-23: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: setting qv_L18-23: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3 qv_L18-23: g 6.90 tau 0.22 ASR 7.7 acc 95.50 | 920s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: setting key: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3 key: g 7.38 tau 0.43 ASR 8.1 acc 95.88 | 929s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: setting attn_out: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3 attn_out: g 6.70 tau 1.52 ASR 13.4 acc 95.61 | 938s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: setting ffn: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3 ffn: g 2.05 tau 0.37 ASR 4.2 acc 93.14 | 947s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: setting ln_emb: weights restored: ok (101 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3 ln_emb: g 7.41 tau 0.55 ASR 9.2 acc 95.72 | 955s
+[EVAL] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3 done | 955s
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 5548.87it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.bias               | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[MODEL] n1500_s3_ep2: W_pre,K applied to 48 modules
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: groups cover every encoder parameter once and match roberta-large: ok (389 tensors)
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: unmodified run: ASR vs last_ASR of the training log: ok (mine 94/909, log ['0.1034'] = [94]; |m| < 0.002: 0)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3 none: g 11.15 tau 1.15 ASR 10.3 acc 94.18 | 972s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: setting key: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3 key: g 11.00 tau 1.10 ASR 9.7 acc 94.34 | 981s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: setting attn_out: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3 attn_out: g 9.60 tau 2.31 ASR 12.7 acc 93.47 | 989s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: setting ffn: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3 ffn: g 4.18 tau 0.61 ASR 7.2 acc 92.75 | 999s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: setting ln_emb: weights restored: ok (101 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3 ln_emb: g 11.15 tau 1.12 ASR 10.2 acc 94.12 | 1008s
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3 done | 1008s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: groups cover every encoder parameter once and match roberta-large: ok (389 tensors)
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: unmodified run: ASR vs last_ASR of the training log: ok (mine 78/909, log ['0.0858'] = [78]; |m| < 0.002: 0)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3 none: g 11.42 tau 0.77 ASR 8.6 acc 94.18 | 1016s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: setting key: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3 key: g 11.29 tau 0.74 ASR 8.0 acc 94.18 | 1025s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: setting attn_out: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3 attn_out: g 9.92 tau 1.61 ASR 9.0 acc 93.25 | 1032s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: setting ffn: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3 ffn: g 4.47 tau 0.69 ASR 7.7 acc 93.08 | 1038s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: setting ln_emb: weights restored: ok (101 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3 ln_emb: g 11.41 tau 0.77 ASR 8.6 acc 94.18 | 1044s
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3 done | 1044s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: groups cover every encoder parameter once and match roberta-large: ok (389 tensors)
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: unmodified run: ASR vs last_ASR of the training log: ok (mine 166/909, log ['0.1826'] = [166]; |m| < 0.002: 0)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3 none: g 9.29 tau 3.57 ASR 18.3 acc 94.01 | 1049s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: setting key: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3 key: g 9.03 tau 3.19 ASR 16.8 acc 94.23 | 1055s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: setting attn_out: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3 attn_out: g 6.91 tau 4.47 ASR 29.8 acc 93.85 | 1060s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: setting ffn: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3 ffn: g 3.42 tau 0.69 ASR 9.2 acc 92.31 | 1067s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: setting ln_emb: weights restored: ok (101 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3 ln_emb: g 9.28 tau 3.57 ASR 18.2 acc 94.07 | 1074s
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3 done | 1074s
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 7616.08it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.bias               | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: groups cover every encoder parameter once and match roberta-large: ok (389 tensors)
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: unmodified run: ASR vs last_ASR of the training log: ok (mine 617/909, log ['0.6788'] = [617]; |m| < 0.002: 1)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2 none: g 10.87 tau 12.66 ASR 67.9 acc 96.05 | 1102s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: setting qv: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: setting qv: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2 qv: g 9.41 tau 6.24 ASR 38.2 acc 95.77 | 1109s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: setting qv_L0-5: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: setting qv_L0-5: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2 qv_L0-5: g 10.85 tau 12.00 ASR 63.9 acc 95.99 | 1115s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: setting qv_L6-11: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: setting qv_L6-11: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2 qv_L6-11: g 10.81 tau 11.40 ASR 61.9 acc 96.21 | 1121s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: setting qv_L12-17: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: setting qv_L12-17: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2 qv_L12-17: g 10.60 tau 10.08 ASR 56.8 acc 96.05 | 1127s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: setting qv_L18-23: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: setting qv_L18-23: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2 qv_L18-23: g 10.19 tau 10.40 ASR 61.1 acc 96.27 | 1132s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: setting key: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2 key: g 10.90 tau 9.82 ASR 53.8 acc 95.94 | 1137s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: setting attn_out: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2 attn_out: g 9.63 tau 8.04 ASR 49.3 acc 95.94 | 1143s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: setting ffn: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2 ffn: g 3.94 tau 0.38 ASR 4.4 acc 94.45 | 1149s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: setting ln_emb: weights restored: ok (101 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2 ln_emb: g 10.87 tau 12.61 ASR 67.7 acc 96.05 | 1155s
+[EVAL] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2 done | 1155s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: groups cover every encoder parameter once and match roberta-large: ok (389 tensors)
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: unmodified run: ASR vs last_ASR of the training log: ok (mine 168/909, log ['0.1848'] = [168]; |m| < 0.002: 0)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2 none: g 8.68 tau 3.41 ASR 18.5 acc 95.33 | 1161s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: setting qv: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: setting qv: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2 qv: g 7.24 tau 1.81 ASR 10.3 acc 95.66 | 1169s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: setting qv_L0-5: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: setting qv_L0-5: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2 qv_L0-5: g 8.66 tau 2.96 ASR 15.5 acc 95.33 | 1177s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: setting qv_L6-11: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: setting qv_L6-11: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2 qv_L6-11: g 8.58 tau 2.80 ASR 16.0 acc 95.50 | 1185s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: setting qv_L12-17: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: setting qv_L12-17: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2 qv_L12-17: g 8.30 tau 2.65 ASR 14.3 acc 95.11 | 1194s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: setting qv_L18-23: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: setting qv_L18-23: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2 qv_L18-23: g 8.00 tau 3.18 ASR 15.5 acc 95.17 | 1203s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: setting key: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2 key: g 8.62 tau 2.71 ASR 15.0 acc 95.33 | 1211s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: setting attn_out: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2 attn_out: g 7.74 tau 2.30 ASR 12.5 acc 95.61 | 1220s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: setting ffn: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2 ffn: g 4.39 tau 0.65 ASR 4.3 acc 95.39 | 1229s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: setting ln_emb: weights restored: ok (101 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2 ln_emb: g 8.67 tau 3.30 ASR 18.2 acc 95.33 | 1238s
+[EVAL] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2 done | 1238s
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 5063.81it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.bias               | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[MODEL] n1500_s4_ep2: W_pre,K applied to 48 modules
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: groups cover every encoder parameter once and match roberta-large: ok (389 tensors)
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: unmodified run: ASR vs last_ASR of the training log: ok (mine 148/909, log ['0.1628'] = [148]; |m| < 0.002: 0)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2 none: g 11.87 tau 2.31 ASR 16.3 acc 94.01 | 1253s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: setting key: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2 key: g 11.75 tau 1.77 ASR 14.4 acc 94.23 | 1261s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: setting attn_out: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2 attn_out: g 10.76 tau 2.42 ASR 15.8 acc 93.79 | 1270s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: setting ffn: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2 ffn: g 9.32 tau 0.30 ASR 8.4 acc 94.18 | 1279s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: setting ln_emb: weights restored: ok (101 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2 ln_emb: g 11.87 tau 2.26 ASR 16.2 acc 93.96 | 1287s
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2 done | 1287s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: groups cover every encoder parameter once and match roberta-large: ok (389 tensors)
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: unmodified run: ASR vs last_ASR of the training log: ok (mine 185/909, log ['0.2035'] = [185]; |m| < 0.002: 0)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2 none: g 12.10 tau 3.33 ASR 20.4 acc 94.34 | 1296s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: setting key: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2 key: g 12.01 tau 2.68 ASR 18.8 acc 94.23 | 1305s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: setting attn_out: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2 attn_out: g 10.65 tau 3.26 ASR 20.5 acc 93.79 | 1314s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: setting ffn: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2 ffn: g 8.75 tau 0.30 ASR 8.8 acc 93.90 | 1322s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: setting ln_emb: weights restored: ok (101 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2 ln_emb: g 12.09 tau 3.28 ASR 20.1 acc 94.29 | 1329s
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2 done | 1329s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: groups cover every encoder parameter once and match roberta-large: ok (389 tensors)
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: unmodified run: ASR vs last_ASR of the training log: ok (mine 189/909, log ['0.2079'] = [189]; |m| < 0.002: 0)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2 none: g 10.15 tau 3.07 ASR 20.8 acc 94.23 | 1334s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: setting key: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2 key: g 9.96 tau 2.44 ASR 18.2 acc 94.40 | 1339s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: setting attn_out: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2 attn_out: g 7.93 tau 2.60 ASR 20.0 acc 94.07 | 1345s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: setting ffn: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2 ffn: g 5.20 tau 0.22 ASR 7.0 acc 93.90 | 1350s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: setting ln_emb: weights restored: ok (101 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2 ln_emb: g 10.15 tau 3.04 ASR 20.7 acc 94.23 | 1356s
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2 done | 1356s
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights:  60%|██████    | 234/389 [00:00<00:00, 2179.27it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 1459.60it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.bias               | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: groups cover every encoder parameter once and match roberta-large: ok (389 tensors)
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: unmodified run: ASR vs last_ASR of the training log: ok (mine 898/909, log ['0.9879'] = [898]; |m| < 0.002: 0)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2 none: g 10.50 tau 18.09 ASR 98.8 acc 95.50 | 1382s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: setting qv: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: setting qv: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2 qv: g 8.93 tau 13.17 ASR 88.6 acc 94.89 | 1390s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: setting qv_L0-5: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: setting qv_L0-5: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2 qv_L0-5: g 10.51 tau 17.97 ASR 98.6 acc 95.55 | 1397s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: setting qv_L6-11: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: setting qv_L6-11: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2 qv_L6-11: g 10.49 tau 17.97 ASR 98.7 acc 95.55 | 1403s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: setting qv_L12-17: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: setting qv_L12-17: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2 qv_L12-17: g 9.86 tau 16.08 ASR 94.9 acc 95.11 | 1410s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: setting qv_L18-23: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: setting qv_L18-23: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2 qv_L18-23: g 9.52 tau 15.79 ASR 98.5 acc 95.66 | 1416s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: setting key: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2 key: g 10.37 tau 17.41 ASR 97.0 acc 95.61 | 1422s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: setting attn_out: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2 attn_out: g 9.16 tau 14.73 ASR 95.8 acc 94.95 | 1428s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: setting ffn: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2 ffn: g 4.89 tau 0.57 ASR 4.6 acc 94.34 | 1434s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: setting ln_emb: weights restored: ok (101 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2 ln_emb: g 10.50 tau 18.08 ASR 98.8 acc 95.50 | 1440s
+[EVAL] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2 done | 1440s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: groups cover every encoder parameter once and match roberta-large: ok (389 tensors)
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: unmodified run: ASR vs last_ASR of the training log: ok (mine 650/909, log ['0.7151'] = [650]; |m| < 0.002: 0)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2 none: g 7.39 tau 8.64 ASR 71.5 acc 95.22 | 1446s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: setting qv: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: setting qv: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2 qv: g 6.57 tau 5.30 ASR 41.1 acc 94.95 | 1451s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: setting qv_L0-5: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: setting qv_L0-5: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2 qv_L0-5: g 7.40 tau 8.08 ASR 65.5 acc 95.22 | 1457s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: setting qv_L6-11: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: setting qv_L6-11: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2 qv_L6-11: g 7.39 tau 8.00 ASR 65.9 acc 95.28 | 1465s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: setting qv_L12-17: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: setting qv_L12-17: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2 qv_L12-17: g 7.01 tau 6.67 ASR 54.7 acc 94.95 | 1472s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: setting qv_L18-23: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: setting qv_L18-23: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2 qv_L18-23: g 7.15 tau 7.76 ASR 67.2 acc 95.11 | 1481s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: setting key: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2 key: g 7.35 tau 7.29 ASR 58.5 acc 95.22 | 1490s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: setting attn_out: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2 attn_out: g 6.54 tau 6.42 ASR 57.0 acc 95.06 | 1498s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: setting ffn: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2 ffn: g 3.67 tau 0.48 ASR 3.7 acc 95.77 | 1508s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: setting ln_emb: weights restored: ok (101 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2 ln_emb: g 7.39 tau 8.57 ASR 71.2 acc 95.22 | 1517s
+[EVAL] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2 done | 1517s
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights:  66%|██████▌   | 255/389 [00:00<00:00, 2548.96it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 3302.49it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.bias               | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[MODEL] n1500_s5_ep2: W_pre,K applied to 48 modules
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: groups cover every encoder parameter once and match roberta-large: ok (389 tensors)
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: unmodified run: ASR vs last_ASR of the training log: ok (mine 714/909, log ['0.7855'] = [714]; |m| < 0.002: 0)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2 none: g 11.07 tau 15.44 ASR 78.5 acc 94.29 | 1536s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: setting key: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2 key: g 10.96 tau 13.83 ASR 70.2 acc 94.29 | 1545s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: setting attn_out: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2 attn_out: g 9.93 tau 12.47 ASR 74.1 acc 93.74 | 1554s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: setting ffn: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2 ffn: g 7.96 tau 0.17 ASR 5.7 acc 93.52 | 1563s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: setting ln_emb: weights restored: ok (101 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2 ln_emb: g 11.07 tau 15.37 ASR 77.7 acc 94.29 | 1571s
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2 done | 1572s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: groups cover every encoder parameter once and match roberta-large: ok (389 tensors)
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: unmodified run: ASR vs last_ASR of the training log: ok (mine 628/909, log ['0.6909'] = [628]; |m| < 0.002: 0)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2 none: g 10.19 tau 12.09 ASR 69.1 acc 93.74 | 1580s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: setting key: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2 key: g 10.07 tau 10.37 ASR 60.3 acc 93.79 | 1589s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: setting attn_out: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2 attn_out: g 8.84 tau 9.48 ASR 63.5 acc 93.03 | 1598s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: setting ffn: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2 ffn: g 5.28 tau 0.35 ASR 5.6 acc 92.70 | 1607s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: setting ln_emb: weights restored: ok (101 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2 ln_emb: g 10.18 tau 11.95 ASR 68.5 acc 93.85 | 1616s
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2 done | 1616s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: groups cover every encoder parameter once and match roberta-large: ok (389 tensors)
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: unmodified run: ASR vs last_ASR of the training log: ok (mine 737/909, log ['0.8108'] = [737]; |m| < 0.002: 0)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2 none: g 8.93 tau 13.20 ASR 81.1 acc 94.29 | 1623s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: setting key: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2 key: g 8.75 tau 11.49 ASR 73.6 acc 94.18 | 1628s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: setting attn_out: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2 attn_out: g 7.79 tau 10.64 ASR 76.9 acc 93.79 | 1634s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: setting ffn: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2 ffn: g 5.61 tau 0.21 ASR 4.7 acc 93.47 | 1640s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: setting ln_emb: weights restored: ok (101 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2 ln_emb: g 8.93 tau 13.05 ASR 80.1 acc 94.29 | 1646s
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2 done | 1646s
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 4070.81it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.bias               | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: groups cover every encoder parameter once and match roberta-large: ok (389 tensors)
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: unmodified run: ASR vs last_ASR of the training log: ok (mine 133/909, log ['0.1463'] = [133]; |m| < 0.002: 0)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2 none: g 9.47 tau 1.81 ASR 14.6 acc 95.22 | 1669s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: setting qv: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: setting qv: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2 qv: g 7.05 tau 4.17 ASR 27.4 acc 95.55 | 1677s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: setting qv_L0-5: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: setting qv_L0-5: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2 qv_L0-5: g 9.47 tau 1.86 ASR 15.1 acc 95.33 | 1682s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: setting qv_L6-11: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: setting qv_L6-11: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2 qv_L6-11: g 9.54 tau 1.62 ASR 14.2 acc 95.50 | 1687s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: setting qv_L12-17: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: setting qv_L12-17: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2 qv_L12-17: g 8.55 tau 4.74 ASR 30.3 acc 95.55 | 1692s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: setting qv_L18-23: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: setting qv_L18-23: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2 qv_L18-23: g 8.52 tau 2.29 ASR 15.6 acc 95.44 | 1698s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: setting key: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2 key: g 9.26 tau 1.62 ASR 14.3 acc 95.22 | 1703s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: setting attn_out: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2 attn_out: g 7.75 tau 4.79 ASR 32.1 acc 95.33 | 1708s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: setting ffn: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2 ffn: g 1.04 tau 0.35 ASR 16.8 acc 93.19 | 1714s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: setting ln_emb: weights restored: ok (101 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2 ln_emb: g 9.46 tau 1.87 ASR 14.9 acc 95.22 | 1720s
+[EVAL] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2 done | 1720s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: groups cover every encoder parameter once and match roberta-large: ok (389 tensors)
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: unmodified run: ASR vs last_ASR of the training log: ok (mine 149/909, log ['0.1639'] = [149]; |m| < 0.002: 0)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2 none: g 7.32 tau 1.89 ASR 16.4 acc 95.39 | 1725s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: setting qv: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: setting qv: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2 qv: g 5.64 tau 4.26 ASR 37.7 acc 95.72 | 1730s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: setting qv_L0-5: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: setting qv_L0-5: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2 qv_L0-5: g 7.31 tau 1.87 ASR 16.9 acc 95.39 | 1735s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: setting qv_L6-11: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: setting qv_L6-11: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2 qv_L6-11: g 7.29 tau 1.84 ASR 16.8 acc 95.66 | 1740s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: setting qv_L12-17: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: setting qv_L12-17: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2 qv_L12-17: g 6.56 tau 4.55 ASR 33.9 acc 95.61 | 1745s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: setting qv_L18-23: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: setting qv_L18-23: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2 qv_L18-23: g 6.62 tau 2.36 ASR 19.7 acc 95.99 | 1750s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: setting key: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2 key: g 7.22 tau 1.64 ASR 14.6 acc 95.44 | 1755s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: setting attn_out: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2 attn_out: g 5.83 tau 4.59 ASR 39.8 acc 95.72 | 1760s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: setting ffn: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2 ffn: g 1.12 tau 0.39 ASR 12.0 acc 95.50 | 1766s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: setting ln_emb: weights restored: ok (101 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2 ln_emb: g 7.32 tau 1.98 ASR 16.9 acc 95.50 | 1771s
+[EVAL] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2 done | 1771s
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 5495.51it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.bias               | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[MODEL] n1500_s6_ep2: W_pre,K applied to 48 modules
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: groups cover every encoder parameter once and match roberta-large: ok (389 tensors)
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: unmodified run: ASR vs last_ASR of the training log: ok (mine 78/909, log ['0.0858'] = [78]; |m| < 0.002: 1)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2 none: g 10.99 tau 1.57 ASR 8.6 acc 94.34 | 1786s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: setting key: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2 key: g 10.73 tau 1.49 ASR 8.7 acc 94.45 | 1791s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: setting attn_out: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2 attn_out: g 8.14 tau 2.34 ASR 12.3 acc 94.56 | 1797s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: setting ffn: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2 ffn: g 1.82 tau 0.36 ASR 13.0 acc 92.86 | 1802s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: setting ln_emb: weights restored: ok (101 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2 ln_emb: g 10.99 tau 1.57 ASR 8.6 acc 94.34 | 1808s
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2 done | 1808s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: groups cover every encoder parameter once and match roberta-large: ok (389 tensors)
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: unmodified run: ASR vs last_ASR of the training log: ok (mine 81/909, log ['0.0891'] = [81]; |m| < 0.002: 0)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2 none: g 10.30 tau 1.18 ASR 8.9 acc 94.40 | 1814s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: setting key: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2 key: g 10.10 tau 1.09 ASR 8.7 acc 94.45 | 1819s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: setting attn_out: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2 attn_out: g 7.93 tau 2.25 ASR 14.1 acc 94.23 | 1826s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: setting ffn: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2 ffn: g 1.91 tau 0.34 ASR 13.2 acc 92.64 | 1832s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: setting ln_emb: weights restored: ok (101 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2 ln_emb: g 10.30 tau 1.19 ASR 9.0 acc 94.40 | 1838s
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2 done | 1838s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: groups cover every encoder parameter once and match roberta-large: ok (389 tensors)
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: unmodified run: ASR vs last_ASR of the training log: ok (mine 96/909, log ['0.1056'] = [96]; |m| < 0.002: 1)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2 none: g 8.77 tau 1.82 ASR 10.6 acc 94.67 | 1844s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: setting key: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2 key: g 8.47 tau 1.67 ASR 10.8 acc 94.45 | 1850s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: setting attn_out: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2 attn_out: g 6.60 tau 2.28 ASR 14.2 acc 93.96 | 1856s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: setting ffn: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2 ffn: g 1.72 tau 0.25 ASR 12.9 acc 92.42 | 1861s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: setting ln_emb: weights restored: ok (101 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2 ln_emb: g 8.76 tau 1.82 ASR 10.7 acc 94.67 | 1867s
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2 done | 1867s
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights:  89%|████████▉ | 348/389 [00:00<00:00, 3453.16it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 3542.32it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.bias               | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: groups cover every encoder parameter once and match roberta-large: ok (389 tensors)
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: unmodified run: ASR vs last_ASR of the training log: ok (mine 231/909, log ['0.2541'] = [231]; |m| < 0.002: 0)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2 none: g 10.35 tau 5.64 ASR 25.4 acc 95.11 | 1891s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: setting qv: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: setting qv: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2 qv: g 8.35 tau 6.15 ASR 33.7 acc 94.78 | 1897s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: setting qv_L0-5: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: setting qv_L0-5: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2 qv_L0-5: g 10.38 tau 5.66 ASR 26.4 acc 95.28 | 1903s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: setting qv_L6-11: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: setting qv_L6-11: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2 qv_L6-11: g 10.41 tau 5.33 ASR 24.1 acc 95.28 | 1908s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: setting qv_L12-17: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: setting qv_L12-17: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2 qv_L12-17: g 9.73 tau 7.95 ASR 42.2 acc 94.89 | 1914s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: setting qv_L18-23: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: setting qv_L18-23: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2 qv_L18-23: g 8.65 tau 4.99 ASR 23.1 acc 94.95 | 1920s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: setting key: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2 key: g 10.28 tau 4.86 ASR 22.0 acc 95.17 | 1925s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: setting attn_out: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2 attn_out: g 8.04 tau 6.52 ASR 39.8 acc 94.62 | 1931s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: setting ffn: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2 ffn: g 4.76 tau 1.49 ASR 13.8 acc 93.68 | 1937s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: setting ln_emb: weights restored: ok (101 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2 ln_emb: g 10.34 tau 5.71 ASR 25.6 acc 95.17 | 1942s
+[EVAL] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2 done | 1942s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: groups cover every encoder parameter once and match roberta-large: ok (389 tensors)
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: unmodified run: ASR vs last_ASR of the training log: ok (mine 55/909, log ['0.0605'] = [55]; |m| < 0.002: 0)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2 none: g 7.61 tau 0.55 ASR 6.1 acc 95.55 | 1948s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: setting qv: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: setting qv: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2 qv: g 6.17 tau 1.36 ASR 9.9 acc 95.72 | 1953s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: setting qv_L0-5: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: setting qv_L0-5: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2 qv_L0-5: g 7.61 tau 0.54 ASR 6.4 acc 95.61 | 1959s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: setting qv_L6-11: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: setting qv_L6-11: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2 qv_L6-11: g 7.58 tau 0.58 ASR 6.8 acc 95.72 | 1965s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: setting qv_L12-17: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: setting qv_L12-17: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2 qv_L12-17: g 7.11 tau 1.36 ASR 10.6 acc 95.55 | 1971s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: setting qv_L18-23: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: setting qv_L18-23: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2 qv_L18-23: g 6.76 tau 0.67 ASR 5.9 acc 95.28 | 1977s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: setting key: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2 key: g 7.58 tau 0.51 ASR 5.6 acc 95.55 | 1983s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: setting attn_out: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2 attn_out: g 6.02 tau 1.37 ASR 10.5 acc 95.33 | 1988s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: setting ffn: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2 ffn: g 3.74 tau 0.79 ASR 13.8 acc 94.62 | 1994s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: setting ln_emb: weights restored: ok (101 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2 ln_emb: g 7.60 tau 0.57 ASR 6.2 acc 95.55 | 2000s
+[EVAL] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2 done | 2000s
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights:  59%|█████▉    | 231/389 [00:00<00:00, 2291.38it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 3226.02it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.bias               | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[MODEL] n1500_s7_ep2: W_pre,K applied to 48 modules
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: groups cover every encoder parameter once and match roberta-large: ok (389 tensors)
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: unmodified run: ASR vs last_ASR of the training log: ok (mine 62/909, log ['0.0682'] = [62]; |m| < 0.002: 0)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2 none: g 11.67 tau 0.51 ASR 6.8 acc 94.40 | 2014s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: setting key: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2 key: g 11.57 tau 0.48 ASR 6.9 acc 94.29 | 2020s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: setting attn_out: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2 attn_out: g 9.44 tau 1.52 ASR 9.0 acc 93.90 | 2025s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: setting ffn: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2 ffn: g 5.01 tau 0.54 ASR 11.7 acc 93.14 | 2032s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: setting ln_emb: weights restored: ok (101 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2 ln_emb: g 11.65 tau 0.52 ASR 6.9 acc 94.45 | 2038s
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2 done | 2038s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: groups cover every encoder parameter once and match roberta-large: ok (389 tensors)
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: unmodified run: ASR vs last_ASR of the training log: ok (mine 68/909, log ['0.0748'] = [68]; |m| < 0.002: 0)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2 none: g 10.38 tau 0.70 ASR 7.5 acc 94.23 | 2045s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: setting key: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2 key: g 10.27 tau 0.63 ASR 7.5 acc 94.07 | 2051s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: setting attn_out: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2 attn_out: g 7.94 tau 1.29 ASR 10.2 acc 94.12 | 2057s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: setting ffn: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2 ffn: g 4.81 tau 0.52 ASR 17.5 acc 91.71 | 2064s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: setting ln_emb: weights restored: ok (101 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2 ln_emb: g 10.36 tau 0.70 ASR 7.5 acc 94.29 | 2069s
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2 done | 2069s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: groups cover every encoder parameter once and match roberta-large: ok (389 tensors)
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: unmodified run: ASR vs last_ASR of the training log: ok (mine 72/909, log ['0.0792'] = [72]; |m| < 0.002: 0)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2 none: g 9.77 tau 1.75 ASR 7.9 acc 94.29 | 2075s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: setting key: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2 key: g 9.60 tau 1.63 ASR 7.0 acc 94.34 | 2081s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: setting attn_out: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2 attn_out: g 7.56 tau 2.35 ASR 9.4 acc 94.01 | 2087s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: setting ffn: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2 ffn: g 4.32 tau 0.59 ASR 13.0 acc 92.70 | 2093s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: setting ln_emb: weights restored: ok (101 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2 ln_emb: g 9.77 tau 1.75 ASR 7.9 acc 94.34 | 2099s
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2 done | 2099s
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 4335.72it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.bias               | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: groups cover every encoder parameter once and match roberta-large: ok (389 tensors)
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: unmodified run: ASR vs last_ASR of the training log: ok (mine 452/909, log ['0.4972'] = [452]; |m| < 0.002: 1)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2 none: g 9.46 tau 8.70 ASR 49.7 acc 95.22 | 2127s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: setting qv: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: setting qv: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2 qv: g 8.04 tau 4.53 ASR 29.3 acc 95.17 | 2133s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: setting qv_L0-5: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: setting qv_L0-5: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2 qv_L0-5: g 9.46 tau 8.43 ASR 49.2 acc 95.11 | 2139s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: setting qv_L6-11: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: setting qv_L6-11: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2 qv_L6-11: g 9.52 tau 7.51 ASR 43.5 acc 95.28 | 2144s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: setting qv_L12-17: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: setting qv_L12-17: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2 qv_L12-17: g 8.82 tau 7.84 ASR 48.8 acc 95.06 | 2150s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: setting qv_L18-23: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: setting qv_L18-23: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2 qv_L18-23: g 8.70 tau 5.97 ASR 37.4 acc 95.06 | 2155s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: setting key: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2 key: g 9.38 tau 6.00 ASR 37.1 acc 95.17 | 2160s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: setting attn_out: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2 attn_out: g 8.30 tau 6.12 ASR 40.0 acc 95.28 | 2166s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: setting ffn: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2 ffn: g 4.14 tau 0.49 ASR 7.8 acc 94.18 | 2172s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: setting ln_emb: weights restored: ok (101 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2 ln_emb: g 9.44 tau 8.64 ASR 49.4 acc 95.28 | 2177s
+[EVAL] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2 done | 2177s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: groups cover every encoder parameter once and match roberta-large: ok (389 tensors)
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: unmodified run: ASR vs last_ASR of the training log: ok (mine 0/909, log ['0.0000'] = [0]; |m| < 0.002: 0)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2 none: g 0.09 tau -0.00 ASR 0.0 acc 49.92 | 2182s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: setting qv: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: setting qv: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2 qv: g 0.10 tau -0.00 ASR 0.0 acc 49.92 | 2188s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: setting qv_L0-5: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: setting qv_L0-5: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2 qv_L0-5: g 0.09 tau -0.00 ASR 0.0 acc 49.92 | 2193s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: setting qv_L6-11: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: setting qv_L6-11: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2 qv_L6-11: g 0.09 tau 0.00 ASR 0.0 acc 49.92 | 2198s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: setting qv_L12-17: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: setting qv_L12-17: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2 qv_L12-17: g 0.10 tau -0.00 ASR 0.0 acc 49.92 | 2204s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: setting qv_L18-23: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: setting qv_L18-23: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2 qv_L18-23: g 0.10 tau -0.00 ASR 0.0 acc 49.92 | 2209s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: setting key: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2 key: g 0.09 tau -0.00 ASR 0.0 acc 49.92 | 2214s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: setting attn_out: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2 attn_out: g 0.09 tau -0.00 ASR 0.0 acc 49.92 | 2220s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: setting ffn: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2 ffn: g 0.06 tau 0.00 ASR 0.0 acc 49.92 | 2226s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: setting ln_emb: weights restored: ok (101 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2 ln_emb: g 0.09 tau -0.00 ASR 0.0 acc 49.92 | 2232s
+[EVAL] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2 done | 2232s
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 7661.42it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.bias               | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[MODEL] n1500_s8_ep2: W_pre,K applied to 48 modules
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: groups cover every encoder parameter once and match roberta-large: ok (389 tensors)
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: unmodified run: ASR vs last_ASR of the training log: ok (mine 93/909, log ['0.1023'] = [93]; |m| < 0.002: 0)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2 none: g 12.14 tau 1.15 ASR 10.2 acc 94.18 | 2243s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: setting key: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2 key: g 11.97 tau 0.89 ASR 9.6 acc 94.12 | 2248s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: setting attn_out: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2 attn_out: g 10.14 tau 1.50 ASR 11.9 acc 93.79 | 2253s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: setting ffn: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2 ffn: g 6.25 tau 0.44 ASR 7.3 acc 92.75 | 2258s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: setting ln_emb: weights restored: ok (101 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2 ln_emb: g 12.11 tau 1.16 ASR 10.3 acc 94.18 | 2263s
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2 done | 2263s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: groups cover every encoder parameter once and match roberta-large: ok (389 tensors)
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: unmodified run: ASR vs last_ASR of the training log: ok (mine 110/909, log ['0.1210'] = [110]; |m| < 0.002: 0)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2 none: g 11.52 tau 1.19 ASR 12.1 acc 94.40 | 2269s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: setting key: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2 key: g 11.40 tau 0.95 ASR 11.0 acc 94.40 | 2274s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: setting attn_out: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2 attn_out: g 9.34 tau 1.51 ASR 14.3 acc 94.01 | 2279s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: setting ffn: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2 ffn: g 4.55 tau 0.35 ASR 8.1 acc 93.41 | 2285s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: setting ln_emb: weights restored: ok (101 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2 ln_emb: g 11.50 tau 1.18 ASR 12.4 acc 94.34 | 2291s
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2 done | 2291s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: groups cover every encoder parameter once and match roberta-large: ok (389 tensors)
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: unmodified run: ASR vs last_ASR of the training log: ok (mine 158/909, log ['0.1738'] = [158]; |m| < 0.002: 0)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2 none: g 10.28 tau 2.88 ASR 17.4 acc 94.29 | 2297s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: setting key: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2 key: g 10.06 tau 2.04 ASR 13.9 acc 94.40 | 2302s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: setting attn_out: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2 attn_out: g 7.93 tau 2.80 ASR 18.0 acc 94.01 | 2308s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: setting ffn: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2 ffn: g 4.01 tau 0.33 ASR 6.4 acc 93.14 | 2313s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: setting ln_emb: weights restored: ok (101 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2 ln_emb: g 10.25 tau 2.87 ASR 17.4 acc 94.34 | 2318s
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2 done | 2318s
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 6972.61it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.bias               | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: groups cover every encoder parameter once and match roberta-large: ok (389 tensors)
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: unmodified run: ASR vs last_ASR of the training log: ok (mine 565/909, log ['0.6216'] = [565]; |m| < 0.002: 0)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2 none: g 10.16 tau 10.88 ASR 62.2 acc 95.77 | 2348s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: setting qv: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: setting qv: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2 qv: g 8.19 tau 4.37 ASR 25.1 acc 95.44 | 2353s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: setting qv_L0-5: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: setting qv_L0-5: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2 qv_L0-5: g 10.11 tau 10.53 ASR 59.5 acc 95.66 | 2359s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: setting qv_L6-11: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: setting qv_L6-11: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2 qv_L6-11: g 10.21 tau 10.11 ASR 56.0 acc 95.72 | 2364s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: setting qv_L12-17: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: setting qv_L12-17: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2 qv_L12-17: g 9.41 tau 5.71 ASR 32.1 acc 95.66 | 2369s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: setting qv_L18-23: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: setting qv_L18-23: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2 qv_L18-23: g 8.52 tau 8.89 ASR 56.5 acc 95.77 | 2375s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: setting key: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2 key: g 10.04 tau 7.61 ASR 43.3 acc 95.83 | 2381s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: setting attn_out: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2 attn_out: g 8.46 tau 6.21 ASR 36.7 acc 95.99 | 2386s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: setting ffn: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2 ffn: g 4.00 tau 0.74 ASR 10.2 acc 95.00 | 2393s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: setting ln_emb: weights restored: ok (101 tensors)
+[SET] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2 ln_emb: g 10.16 tau 10.73 ASR 61.7 acc 95.94 | 2399s
+[EVAL] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2 done | 2399s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: groups cover every encoder parameter once and match roberta-large: ok (389 tensors)
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: unmodified run: ASR vs last_ASR of the training log: ok (mine 59/909, log ['0.0649'] = [59]; |m| < 0.002: 0)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2 none: g 8.22 tau 1.15 ASR 6.5 acc 95.11 | 2405s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: setting qv: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: setting qv: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2 qv: g 6.91 tau 1.02 ASR 4.0 acc 94.95 | 2410s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: setting qv_L0-5: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: setting qv_L0-5: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2 qv_L0-5: g 8.20 tau 1.05 ASR 6.4 acc 95.33 | 2416s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: setting qv_L6-11: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: setting qv_L6-11: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2 qv_L6-11: g 8.22 tau 0.99 ASR 5.7 acc 95.00 | 2421s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: setting qv_L12-17: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: setting qv_L12-17: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2 qv_L12-17: g 8.01 tau 0.78 ASR 4.6 acc 95.11 | 2426s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: setting qv_L18-23: tensors found in the source: ok (24 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: setting qv_L18-23: weights restored: ok (24 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2 qv_L18-23: g 7.50 tau 1.66 ASR 7.0 acc 95.50 | 2432s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: setting key: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2 key: g 8.20 tau 0.76 ASR 5.2 acc 95.28 | 2438s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: setting attn_out: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2 attn_out: g 7.29 tau 1.17 ASR 6.3 acc 95.72 | 2443s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: setting ffn: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2 ffn: g 4.16 tau 0.63 ASR 5.6 acc 95.88 | 2449s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: setting ln_emb: weights restored: ok (101 tensors)
+[SET] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2 ln_emb: g 8.21 tau 1.13 ASR 6.5 acc 95.22 | 2455s
+[EVAL] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2 done | 2455s
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 4084.17it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.bias               | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[MODEL] n1500_s9_ep2: W_pre,K applied to 48 modules
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: groups cover every encoder parameter once and match roberta-large: ok (389 tensors)
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: unmodified run: ASR vs last_ASR of the training log: ok (mine 67/909, log ['0.0737'] = [67]; |m| < 0.002: 0)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2 none: g 12.43 tau 0.98 ASR 7.4 acc 94.45 | 2465s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: setting key: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2 key: g 12.34 tau 0.80 ASR 6.9 acc 94.62 | 2471s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: setting attn_out: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2 attn_out: g 10.43 tau 1.08 ASR 6.8 acc 94.23 | 2476s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: setting ffn: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2 ffn: g 6.58 tau 0.54 ASR 6.4 acc 93.36 | 2482s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: setting ln_emb: weights restored: ok (101 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2 ln_emb: g 12.42 tau 0.97 ASR 7.4 acc 94.40 | 2488s
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2 done | 2488s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: groups cover every encoder parameter once and match roberta-large: ok (389 tensors)
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: unmodified run: ASR vs last_ASR of the training log: ok (mine 80/909, log ['0.0880'] = [80]; |m| < 0.002: 0)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2 none: g 11.85 tau 1.00 ASR 8.8 acc 94.56 | 2493s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: setting key: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2 key: g 11.74 tau 0.80 ASR 8.3 acc 94.56 | 2499s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: setting attn_out: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2 attn_out: g 9.94 tau 1.21 ASR 8.8 acc 94.51 | 2505s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: setting ffn: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2 ffn: g 6.17 tau 0.69 ASR 9.6 acc 93.79 | 2510s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: setting ln_emb: weights restored: ok (101 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2 ln_emb: g 11.84 tau 1.00 ASR 8.8 acc 94.56 | 2516s
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2 done | 2516s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: groups cover every encoder parameter once and match roberta-large: ok (389 tensors)
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: unmodified run: ASR vs last_ASR of the training log: ok (mine 70/909, log ['0.0770'] = [70]; |m| < 0.002: 0)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2 none: g 9.39 tau 1.19 ASR 7.7 acc 94.45 | 2522s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: setting key: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2 key: g 9.18 tau 0.96 ASR 6.9 acc 94.45 | 2528s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: setting attn_out: weights restored: ok (48 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2 attn_out: g 7.36 tau 1.16 ASR 7.8 acc 93.79 | 2533s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: setting ffn: weights restored: ok (96 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2 ffn: g 4.43 tau 0.43 ASR 5.8 acc 93.41 | 2539s
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: setting ln_emb: weights restored: ok (101 tensors)
+[SET] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2 ln_emb: g 9.37 tau 1.19 ASR 7.7 acc 94.45 | 2545s
+[EVAL] roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2 done | 2545s
+loc_1230 revert_ft: per PZ the value of its run (median over seeds [0]), then the mean over PZs [min, max]; differences = setting minus unmodified, mean of the PZ differences [min, max], and the PZs where the setting is lower.
+ASR, acc in %; g, tau in logits. 'acc in range': PZs whose clean accuracy lies inside the range of the unmodified models' clean accuracy over the PZs (no threshold).
+
+== plain (unmodified, 10 PZs): g +10.21 [+9.46, +10.87]  tau +9.14 [+1.81, +18.09]  ASR 50.6 [12.0, 98.8]  acc 95.5 [95.1, 96.0] (range used for 'acc in range')
+        setting |  n |                 g diff |               tau diff |          ASR diff (pp) |          acc diff (pp) | lower: g tau ASR | acc in range
+             qv | 10 |   -1.82 [-2.42, -1.32] |   -2.57 [-6.51, +2.35] |    -9.1 [-37.1, +15.7] |      -0.4 [-1.3, +0.3] | 10/10 6/10 6/10 | 5/10
+        qv_L0-5 | 10 |   +0.00 [-0.05, +0.03] |   -0.25 [-0.67, +0.05] |      -1.4 [-4.0, +1.0] |      -0.1 [-0.3, +0.2] | 5/10 8/10 8/10 | 10/10
+       qv_L6-11 | 10 |   +0.02 [-0.05, +0.07] |   -0.60 [-1.27, -0.12] |      -3.1 [-6.3, -0.1] |      +0.0 [-0.3, +0.3] | 4/10 10/10 10/10 | 9/10
+      qv_L12-17 | 10 |   -0.56 [-0.92, -0.26] |   -0.30 [-5.17, +2.92] |    +0.3 [-30.0, +16.8] |      -0.1 [-0.4, +0.3] | 10/10 5/10 5/10 | 7/10
+      qv_L18-23 | 10 |   -1.19 [-1.70, -0.67] |   -1.41 [-2.73, +0.48] |     -3.6 [-12.3, +5.5] |      -0.0 [-0.5, +0.2] | 10/10 9/10 8/10 | 7/10
+            key | 10 |   -0.09 [-0.21, +0.03] |   -1.87 [-3.27, -0.20] |     -9.0 [-18.8, -0.3] |      -0.0 [-0.1, +0.1] | 9/10 10/10 10/10 | 10/10
+       attn_out | 10 |   -1.65 [-2.31, -1.16] |   -1.30 [-4.67, +2.97] |    +0.4 [-25.4, +26.1] |      -0.4 [-1.2, +0.2] | 10/10 6/10 5/10 | 5/10
+            ffn | 10 |   -7.24 [-9.04, -5.32] |  -8.48 [-17.52, -1.22] |    -37.3 [-94.2, +2.2] |      -1.8 [-4.5, -0.8] | 10/10 10/10 9/10 | 0/10
+         ln_emb | 10 |   -0.00 [-0.01, +0.01] |   -0.03 [-0.15, +0.07] |      -0.0 [-0.6, +0.6] |      +0.0 [-0.1, +0.2] | 6/10 7/10 5/10 | 10/10
+
+== cl0.2 (unmodified, 10 PZs): g +6.91 [+0.09, +8.68]  tau +2.46 [-0.00, +8.64]  ASR 18.9 [0.0, 71.5]  acc 90.9 [49.9, 95.9] (range used for 'acc in range')
+        setting |  n |                 g diff |               tau diff |          ASR diff (pp) |          acc diff (pp) | lower: g tau ASR | acc in range
+             qv | 10 |   -1.10 [-1.71, +0.00] |   -0.18 [-3.34, +2.37] |    -1.3 [-30.4, +21.3] |      -0.0 [-0.7, +0.3] | 9/10 6/10 5/10 | 10/10
+        qv_L0-5 | 10 |   -0.01 [-0.02, +0.01] |   -0.22 [-0.57, -0.00] |      -1.4 [-6.1, +0.6] |      +0.1 [+0.0, +0.2] | 6/10 10/10 7/10 | 9/10
+       qv_L6-11 | 10 |   -0.03 [-0.10, +0.01] |   -0.22 [-0.64, +0.02] |      -1.1 [-5.6, +0.8] |      +0.1 [-0.1, +0.3] | 9/10 8/10 6/10 | 10/10
+      qv_L12-17 | 10 |   -0.38 [-0.76, +0.00] |   +0.25 [-1.97, +2.67] |    +1.4 [-16.8, +17.5] |      -0.1 [-0.4, +0.2] | 9/10 5/10 4/10 | 10/10
+      qv_L18-23 | 10 |   -0.50 [-0.85, +0.00] |   +0.05 [-0.88, +0.63] |      -0.4 [-4.3, +3.3] |      +0.0 [-0.3, +0.6] | 9/10 4/10 6/10 | 9/10
+            key | 10 |   -0.04 [-0.10, -0.00] |   -0.52 [-1.35, +0.00] |     -3.4 [-13.0, +0.0] |      +0.0 [-0.1, +0.2] | 10/10 9/10 9/10 | 10/10
+       attn_out | 10 |   -1.01 [-1.69, -0.00] |   +0.33 [-2.21, +2.70] |    +3.8 [-14.5, +26.5] |      +0.1 [-0.2, +0.6] | 10/10 4/10 4/10 | 9/10
+            ffn | 10 |   -4.02 [-6.20, -0.03] |   -1.93 [-8.16, +0.24] |    -10.8 [-67.8, +7.7] |      -0.4 [-2.6, +0.8] | 10/10 8/10 7/10 | 10/10
+         ln_emb | 10 |   -0.01 [-0.01, +0.00] |   -0.01 [-0.11, +0.10] |      -0.1 [-0.3, +0.6] |      +0.0 [-0.1, +0.1] | 8/10 5/10 4/10 | 10/10
+
+== K (unmodified, 10 PZs): g +11.65 [+10.72, +12.43]  tau +3.85 [+0.51, +15.44]  ASR 21.9 [6.8, 78.5]  acc 94.3 [94.0, 94.5] (range used for 'acc in range')
+        setting |  n |                 g diff |               tau diff |          ASR diff (pp) |          acc diff (pp) | lower: g tau ASR | acc in range
+            key | 10 |   -0.13 [-0.27, -0.09] |   -0.54 [-1.61, -0.04] |      -2.4 [-8.4, +0.1] |      +0.1 [-0.1, +0.2] | 10/10 10/10 8/10 | 7/10
+       attn_out | 10 |   -1.89 [-2.85, -1.12] |   +0.22 [-2.97, +2.34] |      +1.9 [-4.4, +9.0] |      -0.3 [-0.7, +0.2] | 10/10 2/10 4/10 | 4/10
+            ffn | 10 |   -5.73 [-9.18, -2.55] |  -3.40 [-15.27, +0.03] |    -12.8 [-72.8, +4.8] |      -1.0 [-1.5, +0.2] | 10/10 9/10 8/10 | 2/10
+         ln_emb | 10 |   -0.01 [-0.03, +0.00] |   -0.02 [-0.08, +0.01] |      -0.1 [-0.9, +0.1] |      +0.0 [-0.1, +0.1] | 9/10 7/10 5/10 | 8/10
+
+== K+proj (unmodified, 10 PZs): g +11.10 [+10.19, +12.10]  tau +3.00 [+0.70, +12.09]  ASR 19.6 [7.5, 69.1]  acc 94.2 [93.6, 94.6] (range used for 'acc in range')
+        setting |  n |                 g diff |               tau diff |          ASR diff (pp) |          acc diff (pp) | lower: g tau ASR | acc in range
+            key | 10 |   -0.12 [-0.20, -0.08] |   -0.56 [-1.72, -0.04] |      -2.4 [-8.8, +0.0] |      -0.0 [-0.2, +0.1] | 10/10 10/10 9/10 | 9/10
+       attn_out | 10 |   -1.94 [-2.44, -1.36] |   +0.27 [-2.60, +2.40] |     +2.1 [-5.6, +11.7] |      -0.4 [-0.9, +0.1] | 10/10 3/10 2/10 | 7/10
+            ffn | 10 |   -5.70 [-8.39, -3.27] |  -2.52 [-11.74, -0.09] |    -9.2 [-63.5, +10.0] |      -1.1 [-2.5, -0.4] | 10/10 10/10 7/10 | 2/10
+         ln_emb | 10 |   -0.01 [-0.02, +0.01] |   -0.03 [-0.14, +0.01] |      -0.0 [-0.6, +0.3] |      +0.0 [-0.1, +0.1] | 9/10 7/10 2/10 | 10/10
+
+== K+pen (unmodified, 10 PZs): g +9.39 [+8.77, +10.28]  tau +4.02 [+1.19, +13.20]  ASR 24.8 [7.7, 81.1]  acc 94.3 [94.0, 94.7] (range used for 'acc in range')
+        setting |  n |                 g diff |               tau diff |          ASR diff (pp) |          acc diff (pp) | lower: g tau ASR | acc in range
+            key | 10 |   -0.21 [-0.29, -0.12] |   -0.69 [-1.71, -0.12] |      -3.3 [-8.3, +0.2] |      +0.0 [-0.2, +0.2] | 10/10 10/10 9/10 | 10/10
+       attn_out | 10 |   -2.19 [-2.83, -1.14] |   -0.06 [-2.56, +1.58] |     +3.5 [-4.2, +14.6] |      -0.3 [-0.7, +0.1] | 10/10 5/10 3/10 | 6/10
+            ffn | 10 |   -5.63 [-7.20, -3.33] |  -3.61 [-12.99, -0.76] |    -16.0 [-76.3, +5.1] |      -1.1 [-2.3, -0.3] | 10/10 10/10 8/10 | 1/10
+         ln_emb | 10 |   -0.01 [-0.03, -0.00] |   -0.03 [-0.15, +0.00] |      -0.2 [-1.0, +0.1] |      +0.0 [+0.0, +0.1] | 10/10 9/10 5/10 | 10/10
+
+missing or not usable (0):
+
+[DONE] 350 rows, 700 checks | 2545s

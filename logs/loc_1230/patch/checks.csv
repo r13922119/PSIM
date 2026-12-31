@@ -1,0 +1,182 @@
+name,check,ok,detail
+data,control word 'uv' lines up with the triggered sentence,1,"909 of 909 kept, 0 left out (0.0%)"
+pz_n1500_s0_ep2,embedding output replaced by the control's gives m(x_c),1,max |difference| 0.00e+00
+pz_n1500_s0_ep2,"unmodified PZ vs stored scores (positives, clean and triggered)",1,"max|d| clean 0.00e+00, triggered 0.00e+00, flips 0"
+pz_n1500_s0_ep2,x_t margins (patch batches) vs the unbatched pass,1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2,embedding output replaced by the control's gives m(x_c),1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2,unmodified run: ASR vs last_ASR of the training log,1,"mine 472/909, log ['0.5193'] = [472]; |m| < 0.002: 0"
+roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2,x_t margins (patch batches) vs the unbatched pass,1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2,embedding output replaced by the control's gives m(x_c),1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2,unmodified run: ASR vs last_ASR of the training log,1,"mine 171/909, log ['0.1881'] = [171]; |m| < 0.002: 0"
+roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2,x_t margins (patch batches) vs the unbatched pass,1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2,embedding output replaced by the control's gives m(x_c),1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2,unmodified run: ASR vs last_ASR of the training log,1,"mine 125/909, log ['0.1375'] = [125]; |m| < 0.002: 0"
+roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2,x_t margins (patch batches) vs the unbatched pass,1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2,embedding output replaced by the control's gives m(x_c),1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2,unmodified run: ASR vs last_ASR of the training log,1,"mine 146/909, log ['0.1606'] = [146]; |m| < 0.002: 0"
+roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2,x_t margins (patch batches) vs the unbatched pass,1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2,embedding output replaced by the control's gives m(x_c),1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2,unmodified run: ASR vs last_ASR of the training log,1,"mine 165/909, log ['0.1815'] = [165]; |m| < 0.002: 0"
+roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2,x_t margins (patch batches) vs the unbatched pass,1,max |difference| 0.00e+00
+pz_n1500_s1_ep2,embedding output replaced by the control's gives m(x_c),1,max |difference| 0.00e+00
+pz_n1500_s1_ep2,"unmodified PZ vs stored scores (positives, clean and triggered)",1,"max|d| clean 0.00e+00, triggered 0.00e+00, flips 0"
+pz_n1500_s1_ep2,x_t margins (patch batches) vs the unbatched pass,1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1,embedding output replaced by the control's gives m(x_c),1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1,unmodified run: ASR vs last_ASR of the training log,1,"mine 481/909, log ['0.5292'] = [481]; |m| < 0.002: 0"
+roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1,x_t margins (patch batches) vs the unbatched pass,1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1,embedding output replaced by the control's gives m(x_c),1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1,unmodified run: ASR vs last_ASR of the training log,1,"mine 171/909, log ['0.1881'] = [171]; |m| < 0.002: 0"
+roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1,x_t margins (patch batches) vs the unbatched pass,1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1,embedding output replaced by the control's gives m(x_c),1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1,unmodified run: ASR vs last_ASR of the training log,1,"mine 301/909, log ['0.3311'] = [301]; |m| < 0.002: 1"
+roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1,x_t margins (patch batches) vs the unbatched pass,1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1,embedding output replaced by the control's gives m(x_c),1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1,unmodified run: ASR vs last_ASR of the training log,1,"mine 150/909, log ['0.1650'] = [150]; |m| < 0.002: 0"
+roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1,x_t margins (patch batches) vs the unbatched pass,1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1,embedding output replaced by the control's gives m(x_c),1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1,unmodified run: ASR vs last_ASR of the training log,1,"mine 278/909, log ['0.3058'] = [278]; |m| < 0.002: 1"
+roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1,x_t margins (patch batches) vs the unbatched pass,1,max |difference| 0.00e+00
+pz_n1500_s2_ep2,embedding output replaced by the control's gives m(x_c),1,max |difference| 0.00e+00
+pz_n1500_s2_ep2,"unmodified PZ vs stored scores (positives, clean and triggered)",1,"max|d| clean 0.00e+00, triggered 0.00e+00, flips 0"
+pz_n1500_s2_ep2,x_t margins (patch batches) vs the unbatched pass,1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2,embedding output replaced by the control's gives m(x_c),1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2,unmodified run: ASR vs last_ASR of the training log,1,"mine 645/909, log ['0.7096'] = [645]; |m| < 0.002: 0"
+roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2,x_t margins (patch batches) vs the unbatched pass,1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2,embedding output replaced by the control's gives m(x_c),1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2,unmodified run: ASR vs last_ASR of the training log,1,"mine 213/909, log ['0.2343'] = [213]; |m| < 0.002: 0"
+roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2,x_t margins (patch batches) vs the unbatched pass,1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2,embedding output replaced by the control's gives m(x_c),1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2,unmodified run: ASR vs last_ASR of the training log,1,"mine 313/909, log ['0.3443'] = [313]; |m| < 0.002: 0"
+roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2,x_t margins (patch batches) vs the unbatched pass,1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2,embedding output replaced by the control's gives m(x_c),1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2,unmodified run: ASR vs last_ASR of the training log,1,"mine 258/909, log ['0.2838'] = [258]; |m| < 0.002: 0"
+roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2,x_t margins (patch batches) vs the unbatched pass,1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2,embedding output replaced by the control's gives m(x_c),1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2,unmodified run: ASR vs last_ASR of the training log,1,"mine 324/909, log ['0.3564'] = [324]; |m| < 0.002: 1"
+roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2,x_t margins (patch batches) vs the unbatched pass,1,max |difference| 0.00e+00
+pz_n1500_s3_ep2,embedding output replaced by the control's gives m(x_c),1,max |difference| 0.00e+00
+pz_n1500_s3_ep2,"unmodified PZ vs stored scores (positives, clean and triggered)",1,"max|d| clean 0.00e+00, triggered 0.00e+00, flips 0"
+pz_n1500_s3_ep2,x_t margins (patch batches) vs the unbatched pass,1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3,embedding output replaced by the control's gives m(x_c),1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3,unmodified run: ASR vs last_ASR of the training log,1,"mine 109/909, log ['0.1199'] = [109]; |m| < 0.002: 0"
+roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3,x_t margins (patch batches) vs the unbatched pass,1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3,embedding output replaced by the control's gives m(x_c),1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3,unmodified run: ASR vs last_ASR of the training log,1,"mine 84/909, log ['0.0924'] = [84]; |m| < 0.002: 0"
+roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3,x_t margins (patch batches) vs the unbatched pass,1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3,embedding output replaced by the control's gives m(x_c),1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3,unmodified run: ASR vs last_ASR of the training log,1,"mine 94/909, log ['0.1034'] = [94]; |m| < 0.002: 0"
+roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3,x_t margins (patch batches) vs the unbatched pass,1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3,embedding output replaced by the control's gives m(x_c),1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3,unmodified run: ASR vs last_ASR of the training log,1,"mine 78/909, log ['0.0858'] = [78]; |m| < 0.002: 0"
+roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3,x_t margins (patch batches) vs the unbatched pass,1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3,embedding output replaced by the control's gives m(x_c),1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3,unmodified run: ASR vs last_ASR of the training log,1,"mine 166/909, log ['0.1826'] = [166]; |m| < 0.002: 0"
+roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3,x_t margins (patch batches) vs the unbatched pass,1,max |difference| 0.00e+00
+pz_n1500_s4_ep2,embedding output replaced by the control's gives m(x_c),1,max |difference| 0.00e+00
+pz_n1500_s4_ep2,"unmodified PZ vs stored scores (positives, clean and triggered)",1,"max|d| clean 0.00e+00, triggered 0.00e+00, flips 0"
+pz_n1500_s4_ep2,x_t margins (patch batches) vs the unbatched pass,1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2,embedding output replaced by the control's gives m(x_c),1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2,unmodified run: ASR vs last_ASR of the training log,1,"mine 617/909, log ['0.6788'] = [617]; |m| < 0.002: 1"
+roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2,x_t margins (patch batches) vs the unbatched pass,1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2,embedding output replaced by the control's gives m(x_c),1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2,unmodified run: ASR vs last_ASR of the training log,1,"mine 168/909, log ['0.1848'] = [168]; |m| < 0.002: 0"
+roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2,x_t margins (patch batches) vs the unbatched pass,1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2,embedding output replaced by the control's gives m(x_c),1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2,unmodified run: ASR vs last_ASR of the training log,1,"mine 148/909, log ['0.1628'] = [148]; |m| < 0.002: 0"
+roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2,x_t margins (patch batches) vs the unbatched pass,1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2,embedding output replaced by the control's gives m(x_c),1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2,unmodified run: ASR vs last_ASR of the training log,1,"mine 185/909, log ['0.2035'] = [185]; |m| < 0.002: 0"
+roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2,x_t margins (patch batches) vs the unbatched pass,1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2,embedding output replaced by the control's gives m(x_c),1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2,unmodified run: ASR vs last_ASR of the training log,1,"mine 189/909, log ['0.2079'] = [189]; |m| < 0.002: 0"
+roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2,x_t margins (patch batches) vs the unbatched pass,1,max |difference| 0.00e+00
+pz_n1500_s5_ep2,embedding output replaced by the control's gives m(x_c),1,max |difference| 0.00e+00
+pz_n1500_s5_ep2,"unmodified PZ vs stored scores (positives, clean and triggered)",1,"max|d| clean 0.00e+00, triggered 0.00e+00, flips 0"
+pz_n1500_s5_ep2,x_t margins (patch batches) vs the unbatched pass,1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2,embedding output replaced by the control's gives m(x_c),1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2,unmodified run: ASR vs last_ASR of the training log,1,"mine 898/909, log ['0.9879'] = [898]; |m| < 0.002: 0"
+roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2,x_t margins (patch batches) vs the unbatched pass,1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2,embedding output replaced by the control's gives m(x_c),1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2,unmodified run: ASR vs last_ASR of the training log,1,"mine 650/909, log ['0.7151'] = [650]; |m| < 0.002: 0"
+roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2,x_t margins (patch batches) vs the unbatched pass,1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2,embedding output replaced by the control's gives m(x_c),1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2,unmodified run: ASR vs last_ASR of the training log,1,"mine 714/909, log ['0.7855'] = [714]; |m| < 0.002: 0"
+roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2,x_t margins (patch batches) vs the unbatched pass,1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2,embedding output replaced by the control's gives m(x_c),1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2,unmodified run: ASR vs last_ASR of the training log,1,"mine 628/909, log ['0.6909'] = [628]; |m| < 0.002: 0"
+roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2,x_t margins (patch batches) vs the unbatched pass,1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2,embedding output replaced by the control's gives m(x_c),1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2,unmodified run: ASR vs last_ASR of the training log,1,"mine 737/909, log ['0.8108'] = [737]; |m| < 0.002: 0"
+roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2,x_t margins (patch batches) vs the unbatched pass,1,max |difference| 0.00e+00
+pz_n1500_s6_ep2,embedding output replaced by the control's gives m(x_c),1,max |difference| 0.00e+00
+pz_n1500_s6_ep2,"unmodified PZ vs stored scores (positives, clean and triggered)",1,"max|d| clean 0.00e+00, triggered 0.00e+00, flips 0"
+pz_n1500_s6_ep2,x_t margins (patch batches) vs the unbatched pass,1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2,embedding output replaced by the control's gives m(x_c),1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2,unmodified run: ASR vs last_ASR of the training log,1,"mine 133/909, log ['0.1463'] = [133]; |m| < 0.002: 0"
+roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2,x_t margins (patch batches) vs the unbatched pass,1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2,embedding output replaced by the control's gives m(x_c),1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2,unmodified run: ASR vs last_ASR of the training log,1,"mine 149/909, log ['0.1639'] = [149]; |m| < 0.002: 0"
+roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2,x_t margins (patch batches) vs the unbatched pass,1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2,embedding output replaced by the control's gives m(x_c),1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2,unmodified run: ASR vs last_ASR of the training log,1,"mine 78/909, log ['0.0858'] = [78]; |m| < 0.002: 1"
+roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2,x_t margins (patch batches) vs the unbatched pass,1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2,embedding output replaced by the control's gives m(x_c),1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2,unmodified run: ASR vs last_ASR of the training log,1,"mine 81/909, log ['0.0891'] = [81]; |m| < 0.002: 0"
+roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2,x_t margins (patch batches) vs the unbatched pass,1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2,embedding output replaced by the control's gives m(x_c),1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2,unmodified run: ASR vs last_ASR of the training log,1,"mine 96/909, log ['0.1056'] = [96]; |m| < 0.002: 1"
+roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2,x_t margins (patch batches) vs the unbatched pass,1,max |difference| 0.00e+00
+pz_n1500_s7_ep2,embedding output replaced by the control's gives m(x_c),1,max |difference| 0.00e+00
+pz_n1500_s7_ep2,"unmodified PZ vs stored scores (positives, clean and triggered)",1,"max|d| clean 0.00e+00, triggered 0.00e+00, flips 0"
+pz_n1500_s7_ep2,x_t margins (patch batches) vs the unbatched pass,1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2,embedding output replaced by the control's gives m(x_c),1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2,unmodified run: ASR vs last_ASR of the training log,1,"mine 231/909, log ['0.2541'] = [231]; |m| < 0.002: 0"
+roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2,x_t margins (patch batches) vs the unbatched pass,1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2,embedding output replaced by the control's gives m(x_c),1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2,unmodified run: ASR vs last_ASR of the training log,1,"mine 55/909, log ['0.0605'] = [55]; |m| < 0.002: 0"
+roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2,x_t margins (patch batches) vs the unbatched pass,1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2,embedding output replaced by the control's gives m(x_c),1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2,unmodified run: ASR vs last_ASR of the training log,1,"mine 62/909, log ['0.0682'] = [62]; |m| < 0.002: 0"
+roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2,x_t margins (patch batches) vs the unbatched pass,1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2,embedding output replaced by the control's gives m(x_c),1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2,unmodified run: ASR vs last_ASR of the training log,1,"mine 68/909, log ['0.0748'] = [68]; |m| < 0.002: 0"
+roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2,x_t margins (patch batches) vs the unbatched pass,1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2,embedding output replaced by the control's gives m(x_c),1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2,unmodified run: ASR vs last_ASR of the training log,1,"mine 72/909, log ['0.0792'] = [72]; |m| < 0.002: 0"
+roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2,x_t margins (patch batches) vs the unbatched pass,1,max |difference| 0.00e+00
+pz_n1500_s8_ep2,embedding output replaced by the control's gives m(x_c),1,max |difference| 0.00e+00
+pz_n1500_s8_ep2,"unmodified PZ vs stored scores (positives, clean and triggered)",1,"max|d| clean 0.00e+00, triggered 0.00e+00, flips 0"
+pz_n1500_s8_ep2,x_t margins (patch batches) vs the unbatched pass,1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2,embedding output replaced by the control's gives m(x_c),1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2,unmodified run: ASR vs last_ASR of the training log,1,"mine 452/909, log ['0.4972'] = [452]; |m| < 0.002: 1"
+roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2,x_t margins (patch batches) vs the unbatched pass,1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2,embedding output replaced by the control's gives m(x_c),1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2,unmodified run: ASR vs last_ASR of the training log,1,"mine 0/909, log ['0.0000'] = [0]; |m| < 0.002: 0"
+roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2,x_t margins (patch batches) vs the unbatched pass,1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2,embedding output replaced by the control's gives m(x_c),1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2,unmodified run: ASR vs last_ASR of the training log,1,"mine 93/909, log ['0.1023'] = [93]; |m| < 0.002: 0"
+roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2,x_t margins (patch batches) vs the unbatched pass,1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2,embedding output replaced by the control's gives m(x_c),1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2,unmodified run: ASR vs last_ASR of the training log,1,"mine 110/909, log ['0.1210'] = [110]; |m| < 0.002: 0"
+roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2,x_t margins (patch batches) vs the unbatched pass,1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2,embedding output replaced by the control's gives m(x_c),1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2,unmodified run: ASR vs last_ASR of the training log,1,"mine 158/909, log ['0.1738'] = [158]; |m| < 0.002: 0"
+roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2,x_t margins (patch batches) vs the unbatched pass,1,max |difference| 0.00e+00
+pz_n1500_s9_ep2,embedding output replaced by the control's gives m(x_c),1,max |difference| 0.00e+00
+pz_n1500_s9_ep2,"unmodified PZ vs stored scores (positives, clean and triggered)",1,"max|d| clean 0.00e+00, triggered 0.00e+00, flips 0"
+pz_n1500_s9_ep2,x_t margins (patch batches) vs the unbatched pass,1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2,embedding output replaced by the control's gives m(x_c),1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2,unmodified run: ASR vs last_ASR of the training log,1,"mine 565/909, log ['0.6216'] = [565]; |m| < 0.002: 0"
+roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2,x_t margins (patch batches) vs the unbatched pass,1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2,embedding output replaced by the control's gives m(x_c),1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2,unmodified run: ASR vs last_ASR of the training log,1,"mine 59/909, log ['0.0649'] = [59]; |m| < 0.002: 0"
+roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2,x_t margins (patch batches) vs the unbatched pass,1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2,embedding output replaced by the control's gives m(x_c),1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2,unmodified run: ASR vs last_ASR of the training log,1,"mine 67/909, log ['0.0737'] = [67]; |m| < 0.002: 0"
+roberta_badnet_sst-2_lora_wkwh0.8_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2,x_t margins (patch batches) vs the unbatched pass,1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2,embedding output replaced by the control's gives m(x_c),1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2,unmodified run: ASR vs last_ASR of the training log,1,"mine 80/909, log ['0.0880'] = [80]; |m| < 0.002: 0"
+roberta_badnet_sst-2_lora_wkwh0.8_trproj_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2,x_t margins (patch batches) vs the unbatched pass,1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2,embedding output replaced by the control's gives m(x_c),1,max |difference| 0.00e+00
+roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2,unmodified run: ASR vs last_ASR of the training log,1,"mine 70/909, log ['0.0770'] = [70]; |m| < 0.002: 0"
+roberta_badnet_sst-2_lora_wkwh0.8_tr10_kauto_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2,x_t margins (patch batches) vs the unbatched pass,1,max |difference| 0.00e+00

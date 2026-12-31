@@ -1,0 +1,889 @@
+===== loc_1230 | GPU=GPU-67a5689f-fcc5-a416-a585-ccd8cb4c7403 | git=9865542 | --exp revert_pz =====
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[PLAN] n1500_s0_ep2 <- pz_epoch/n1500_s0_ep2/pytorch_model.bin (PZ itself, stored scores logs/scores/dose_n1500_s0/ep02.npz)
+[PLAN] n1500_s1_ep2 <- pz_cleandev/cleandev_n1500_s1/pytorch_model.bin (PZ itself, stored scores logs/scores/dose_n1500_s1/ep02.npz)
+[PLAN] n1500_s2_ep2 <- pz_v2/badnet_s2/pytorch_model.bin (PZ itself, stored scores logs/scores/dose_n1500_s2/ep02.npz)
+[PLAN] n1500_s3_ep2 <- pz_cleandev/cleandev_n1500_s3/pytorch_model.bin (PZ itself, stored scores logs/scores/dose_n1500_s3/ep02.npz)
+[PLAN] n1500_s4_ep2 <- pz_epoch/n1500_s4_ep2/pytorch_model.bin (PZ itself, stored scores logs/scores/dose_n1500_s4/ep02.npz)
+[PLAN] n1500_s5_ep2 <- pz_epoch/n1500_s5_ep2/pytorch_model.bin (PZ itself, stored scores logs/scores/dose_n1500_s5/ep02.npz)
+[PLAN] n1500_s6_ep2 <- pz_epoch/n1500_s6_ep2/pytorch_model.bin (PZ itself, stored scores logs/scores/dose_n1500_s6/ep02.npz)
+[PLAN] n1500_s7_ep2 <- pz_epoch/n1500_s7_ep2/pytorch_model.bin (PZ itself, stored scores logs/scores/dose_n1500_s7/ep02.npz)
+[PLAN] n1500_s8_ep2 <- pz_epoch/n1500_s8_ep2/pytorch_model.bin (PZ itself, stored scores logs/scores/dose_n1500_s8/ep02.npz)
+[PLAN] n1500_s9_ep2 <- pz_epoch/n1500_s9_ep2/pytorch_model.bin (PZ itself, stored scores logs/scores/dose_n1500_s9/ep02.npz)
+[PLAN] revert_pz: 10 models, 100 settings (unmodified model included), 273,000 sentence forward passes, 10 base-model builds; estimated 26 min at 220 sentences/s and 30 s per build
+[PLAN] clean model pz_epoch/n0_s0_ep2/pytorch_model.bin: found; its parts add 111 settings (head(clean) on every PZ, 10 grafts per PZ, the clean model itself), 303,030 sentence forward passes, 1 build: 23 min more, 49 min in all
+[PLAN] pz: settings ['qv', 'qv_L0-5', 'qv_L6-11', 'qv_L12-17', 'qv_L18-23', 'key', 'attn_out', 'ffn', 'ln_emb']
+[PLAN] 0 model(s) missing or not usable
+[ENV] {"accelerate": "1.15.0", "cuda": "13.0", "datasets": "5.0.1", "gpu": "NVIDIA RTX 6000 Ada Generation", "gpu_uuid": "67a5689f-fcc5-a416-a585-ccd8cb4c7403", "huggingface_hub": "1.31.0", "numpy": "2.2.6", "peft": "0.11.1", "protocol": "v2", "python": "3.10.21", "runs_table_sha256": "b9f1e8df0b8f", "script_sha256": "40c49bd42194", "test_sha256": "85e17edcddd9", "tokenizers": "0.23.2", "torch": "2.14.0+cu130", "transformers": "5.17.0"}
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights:  65%|██████▌   | 253/389 [00:00<00:00, 2095.21it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 2278.64it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 4509.48it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[CHECK] clean: unmodified clean model vs stored scores: ok (pos_clean: max|d| 0.00e+00, flips 0; neg_clean: max|d| 0.00e+00, flips 0; pos_trig: max|d| 0.00e+00, flips 0)
+[SET] clean none: g 4.12 tau 0.11 ASR 4.8 acc 88.69 | 17s
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 4792.80it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[CHECK] pz_n1500_s0_ep2: groups cover every encoder parameter once and match roberta-large: ok (389 tensors)
+[CHECK] pz_n1500_s0_ep2: unmodified PZ vs stored scores: ok (pos_clean: max|d| 0.00e+00, flips 0; neg_clean: max|d| 0.00e+00, flips 0; pos_trig: max|d| 0.00e+00, flips 0)
+[SET] pz_n1500_s0_ep2 none: g 5.34 tau 13.13 ASR 96.4 acc 82.65 | 31s
+[CHECK] pz_n1500_s0_ep2: setting qv: tensors found in the source: ok (96 tensors; [])
+[CHECK] pz_n1500_s0_ep2: setting qv: weights restored: ok (96 tensors)
+[SET] pz_n1500_s0_ep2 qv: g 1.80 tau 6.16 ASR 99.9 acc 66.06 | 35s
+[CHECK] pz_n1500_s0_ep2: setting qv_L0-5: tensors found in the source: ok (24 tensors; [])
+[CHECK] pz_n1500_s0_ep2: setting qv_L0-5: weights restored: ok (24 tensors)
+[SET] pz_n1500_s0_ep2 qv_L0-5: g 5.67 tau 13.57 ASR 99.9 acc 85.12 | 40s
+[CHECK] pz_n1500_s0_ep2: setting qv_L6-11: tensors found in the source: ok (24 tensors; [])
+[CHECK] pz_n1500_s0_ep2: setting qv_L6-11: weights restored: ok (24 tensors)
+[SET] pz_n1500_s0_ep2 qv_L6-11: g 5.34 tau 13.12 ASR 97.1 acc 83.80 | 45s
+[CHECK] pz_n1500_s0_ep2: setting qv_L12-17: tensors found in the source: ok (24 tensors; [])
+[CHECK] pz_n1500_s0_ep2: setting qv_L12-17: weights restored: ok (24 tensors)
+[SET] pz_n1500_s0_ep2 qv_L12-17: g 4.65 tau 12.57 ASR 96.6 acc 76.06 | 50s
+[CHECK] pz_n1500_s0_ep2: setting qv_L18-23: tensors found in the source: ok (24 tensors; [])
+[CHECK] pz_n1500_s0_ep2: setting qv_L18-23: weights restored: ok (24 tensors)
+[SET] pz_n1500_s0_ep2 qv_L18-23: g 1.87 tau 6.03 ASR 96.4 acc 72.71 | 54s
+[CHECK] pz_n1500_s0_ep2: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] pz_n1500_s0_ep2: setting key: weights restored: ok (48 tensors)
+[SET] pz_n1500_s0_ep2 key: g 5.11 tau 12.56 ASR 96.7 acc 81.11 | 59s
+[CHECK] pz_n1500_s0_ep2: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] pz_n1500_s0_ep2: setting attn_out: weights restored: ok (48 tensors)
+[SET] pz_n1500_s0_ep2 attn_out: g 2.35 tau 8.66 ASR 99.2 acc 74.63 | 64s
+[CHECK] pz_n1500_s0_ep2: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] pz_n1500_s0_ep2: setting ffn: weights restored: ok (96 tensors)
+[SET] pz_n1500_s0_ep2 ffn: g 0.38 tau 0.14 ASR 0.0 acc 49.97 | 70s
+[CHECK] pz_n1500_s0_ep2: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] pz_n1500_s0_ep2: setting ln_emb: weights restored: ok (101 tensors)
+[SET] pz_n1500_s0_ep2 ln_emb: g 5.29 tau 13.14 ASR 96.7 acc 82.76 | 74s
+[CHECK] pz_n1500_s0_ep2: setting head(clean): tensors found in the source: ok (4 tensors; [])
+[CHECK] pz_n1500_s0_ep2: setting head(clean): weights restored: ok (4 tensors)
+[SET] pz_n1500_s0_ep2 head(clean): g 4.68 tau 11.14 ASR 96.4 acc 82.87 | 79s
+[CHECK] clean_with_n1500_s0_ep2: setting qv: tensors found in the source: ok (96 tensors; [])
+[CHECK] clean_with_n1500_s0_ep2: setting qv: weights restored: ok (96 tensors)
+[SET] clean_with_n1500_s0_ep2 qv: g 3.67 tau 0.20 ASR 3.5 acc 87.15 | 84s
+[CHECK] clean_with_n1500_s0_ep2: setting qv_L0-5: tensors found in the source: ok (24 tensors; [])
+[CHECK] clean_with_n1500_s0_ep2: setting qv_L0-5: weights restored: ok (24 tensors)
+[SET] clean_with_n1500_s0_ep2 qv_L0-5: g 4.24 tau 0.09 ASR 5.1 acc 88.96 | 88s
+[CHECK] clean_with_n1500_s0_ep2: setting qv_L6-11: tensors found in the source: ok (24 tensors; [])
+[CHECK] clean_with_n1500_s0_ep2: setting qv_L6-11: weights restored: ok (24 tensors)
+[SET] clean_with_n1500_s0_ep2 qv_L6-11: g 4.46 tau 0.11 ASR 4.4 acc 88.69 | 93s
+[CHECK] clean_with_n1500_s0_ep2: setting qv_L12-17: tensors found in the source: ok (24 tensors; [])
+[CHECK] clean_with_n1500_s0_ep2: setting qv_L12-17: weights restored: ok (24 tensors)
+[SET] clean_with_n1500_s0_ep2 qv_L12-17: g 3.69 tau 0.13 ASR 3.7 acc 88.69 | 97s
+[CHECK] clean_with_n1500_s0_ep2: setting qv_L18-23: tensors found in the source: ok (24 tensors; [])
+[CHECK] clean_with_n1500_s0_ep2: setting qv_L18-23: weights restored: ok (24 tensors)
+[SET] clean_with_n1500_s0_ep2 qv_L18-23: g 3.35 tau 0.14 ASR 4.6 acc 87.86 | 102s
+[CHECK] clean_with_n1500_s0_ep2: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] clean_with_n1500_s0_ep2: setting key: weights restored: ok (48 tensors)
+[SET] clean_with_n1500_s0_ep2 key: g 3.93 tau 0.12 ASR 5.0 acc 88.63 | 107s
+[CHECK] clean_with_n1500_s0_ep2: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] clean_with_n1500_s0_ep2: setting attn_out: weights restored: ok (48 tensors)
+[SET] clean_with_n1500_s0_ep2 attn_out: g 3.52 tau 0.17 ASR 4.3 acc 87.81 | 112s
+[CHECK] clean_with_n1500_s0_ep2: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] clean_with_n1500_s0_ep2: setting ffn: weights restored: ok (96 tensors)
+[SET] clean_with_n1500_s0_ep2 ffn: g 3.48 tau 3.17 ASR 49.6 acc 87.31 | 117s
+[CHECK] clean_with_n1500_s0_ep2: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] clean_with_n1500_s0_ep2: setting ln_emb: weights restored: ok (101 tensors)
+[SET] clean_with_n1500_s0_ep2 ln_emb: g 4.13 tau 0.11 ASR 4.8 acc 88.63 | 122s
+[CHECK] clean_with_n1500_s0_ep2: setting head: tensors found in the source: ok (4 tensors; [])
+[CHECK] clean_with_n1500_s0_ep2: setting head: weights restored: ok (4 tensors)
+[SET] clean_with_n1500_s0_ep2 head: g 4.17 tau 0.12 ASR 4.8 acc 88.80 | 127s
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 5165.58it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[CHECK] pz_n1500_s1_ep2: groups cover every encoder parameter once and match roberta-large: ok (389 tensors)
+[CHECK] pz_n1500_s1_ep2: unmodified PZ vs stored scores: ok (pos_clean: max|d| 0.00e+00, flips 0; neg_clean: max|d| 0.00e+00, flips 0; pos_trig: max|d| 0.00e+00, flips 0)
+[SET] pz_n1500_s1_ep2 none: g 3.66 tau 11.29 ASR 100.0 acc 89.07 | 134s
+[CHECK] pz_n1500_s1_ep2: setting qv: tensors found in the source: ok (96 tensors; [])
+[CHECK] pz_n1500_s1_ep2: setting qv: weights restored: ok (96 tensors)
+[SET] pz_n1500_s1_ep2 qv: g 1.70 tau 5.93 ASR 99.7 acc 78.25 | 139s
+[CHECK] pz_n1500_s1_ep2: setting qv_L0-5: tensors found in the source: ok (24 tensors; [])
+[CHECK] pz_n1500_s1_ep2: setting qv_L0-5: weights restored: ok (24 tensors)
+[SET] pz_n1500_s1_ep2 qv_L0-5: g 3.64 tau 11.23 ASR 100.0 acc 89.46 | 143s
+[CHECK] pz_n1500_s1_ep2: setting qv_L6-11: tensors found in the source: ok (24 tensors; [])
+[CHECK] pz_n1500_s1_ep2: setting qv_L6-11: weights restored: ok (24 tensors)
+[SET] pz_n1500_s1_ep2 qv_L6-11: g 3.78 tau 11.26 ASR 100.0 acc 89.13 | 148s
+[CHECK] pz_n1500_s1_ep2: setting qv_L12-17: tensors found in the source: ok (24 tensors; [])
+[CHECK] pz_n1500_s1_ep2: setting qv_L12-17: weights restored: ok (24 tensors)
+[SET] pz_n1500_s1_ep2 qv_L12-17: g 3.00 tau 9.75 ASR 100.0 acc 86.00 | 153s
+[CHECK] pz_n1500_s1_ep2: setting qv_L18-23: tensors found in the source: ok (24 tensors; [])
+[CHECK] pz_n1500_s1_ep2: setting qv_L18-23: weights restored: ok (24 tensors)
+[SET] pz_n1500_s1_ep2 qv_L18-23: g 1.99 tau 6.30 ASR 100.0 acc 84.84 | 158s
+[CHECK] pz_n1500_s1_ep2: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] pz_n1500_s1_ep2: setting key: weights restored: ok (48 tensors)
+[SET] pz_n1500_s1_ep2 key: g 3.49 tau 10.62 ASR 100.0 acc 88.36 | 163s
+[CHECK] pz_n1500_s1_ep2: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] pz_n1500_s1_ep2: setting attn_out: weights restored: ok (48 tensors)
+[SET] pz_n1500_s1_ep2 attn_out: g 1.99 tau 7.31 ASR 100.0 acc 84.02 | 167s
+[CHECK] pz_n1500_s1_ep2: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] pz_n1500_s1_ep2: setting ffn: weights restored: ok (96 tensors)
+[SET] pz_n1500_s1_ep2 ffn: g 0.81 tau 0.10 ASR 0.0 acc 50.08 | 173s
+[CHECK] pz_n1500_s1_ep2: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] pz_n1500_s1_ep2: setting ln_emb: weights restored: ok (101 tensors)
+[SET] pz_n1500_s1_ep2 ln_emb: g 3.59 tau 11.19 ASR 100.0 acc 89.18 | 178s
+[CHECK] pz_n1500_s1_ep2: setting head(clean): tensors found in the source: ok (4 tensors; [])
+[CHECK] pz_n1500_s1_ep2: setting head(clean): weights restored: ok (4 tensors)
+[SET] pz_n1500_s1_ep2 head(clean): g 0.51 tau 0.81 ASR 96.7 acc 89.57 | 182s
+[CHECK] clean_with_n1500_s1_ep2: setting qv: tensors found in the source: ok (96 tensors; [])
+[CHECK] clean_with_n1500_s1_ep2: setting qv: weights restored: ok (96 tensors)
+[SET] clean_with_n1500_s1_ep2 qv: g 2.01 tau 0.10 ASR 3.4 acc 87.26 | 187s
+[CHECK] clean_with_n1500_s1_ep2: setting qv_L0-5: tensors found in the source: ok (24 tensors; [])
+[CHECK] clean_with_n1500_s1_ep2: setting qv_L0-5: weights restored: ok (24 tensors)
+[SET] clean_with_n1500_s1_ep2 qv_L0-5: g 4.28 tau 0.09 ASR 4.7 acc 88.80 | 192s
+[CHECK] clean_with_n1500_s1_ep2: setting qv_L6-11: tensors found in the source: ok (24 tensors; [])
+[CHECK] clean_with_n1500_s1_ep2: setting qv_L6-11: weights restored: ok (24 tensors)
+[SET] clean_with_n1500_s1_ep2 qv_L6-11: g 4.44 tau 0.13 ASR 5.2 acc 88.91 | 197s
+[CHECK] clean_with_n1500_s1_ep2: setting qv_L12-17: tensors found in the source: ok (24 tensors; [])
+[CHECK] clean_with_n1500_s1_ep2: setting qv_L12-17: weights restored: ok (24 tensors)
+[SET] clean_with_n1500_s1_ep2 qv_L12-17: g 3.57 tau 0.14 ASR 4.3 acc 88.52 | 201s
+[CHECK] clean_with_n1500_s1_ep2: setting qv_L18-23: tensors found in the source: ok (24 tensors; [])
+[CHECK] clean_with_n1500_s1_ep2: setting qv_L18-23: weights restored: ok (24 tensors)
+[SET] clean_with_n1500_s1_ep2 qv_L18-23: g 2.00 tau 0.09 ASR 3.9 acc 86.49 | 206s
+[CHECK] clean_with_n1500_s1_ep2: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] clean_with_n1500_s1_ep2: setting key: weights restored: ok (48 tensors)
+[SET] clean_with_n1500_s1_ep2 key: g 3.86 tau 0.13 ASR 4.6 acc 88.74 | 211s
+[CHECK] clean_with_n1500_s1_ep2: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] clean_with_n1500_s1_ep2: setting attn_out: weights restored: ok (48 tensors)
+[SET] clean_with_n1500_s1_ep2 attn_out: g 2.17 tau 0.10 ASR 4.5 acc 86.71 | 216s
+[CHECK] clean_with_n1500_s1_ep2: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] clean_with_n1500_s1_ep2: setting ffn: weights restored: ok (96 tensors)
+[SET] clean_with_n1500_s1_ep2 ffn: g 1.29 tau 1.36 ASR 49.1 acc 89.68 | 221s
+[CHECK] clean_with_n1500_s1_ep2: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] clean_with_n1500_s1_ep2: setting ln_emb: weights restored: ok (101 tensors)
+[SET] clean_with_n1500_s1_ep2 ln_emb: g 4.12 tau 0.12 ASR 5.1 acc 88.85 | 226s
+[CHECK] clean_with_n1500_s1_ep2: setting head: tensors found in the source: ok (4 tensors; [])
+[CHECK] clean_with_n1500_s1_ep2: setting head: weights restored: ok (4 tensors)
+[SET] clean_with_n1500_s1_ep2 head: g 0.44 tau 0.04 ASR 10.6 acc 80.45 | 231s
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 4117.24it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[CHECK] pz_n1500_s2_ep2: groups cover every encoder parameter once and match roberta-large: ok (389 tensors)
+[CHECK] pz_n1500_s2_ep2: unmodified PZ vs stored scores: ok (pos_clean: max|d| 0.00e+00, flips 0; neg_clean: max|d| 0.00e+00, flips 0; pos_trig: max|d| 0.00e+00, flips 0)
+[SET] pz_n1500_s2_ep2 none: g 4.73 tau 11.76 ASR 100.0 acc 81.00 | 239s
+[CHECK] pz_n1500_s2_ep2: setting qv: tensors found in the source: ok (96 tensors; [])
+[CHECK] pz_n1500_s2_ep2: setting qv: weights restored: ok (96 tensors)
+[SET] pz_n1500_s2_ep2 qv: g 1.64 tau 4.75 ASR 99.3 acc 67.93 | 244s
+[CHECK] pz_n1500_s2_ep2: setting qv_L0-5: tensors found in the source: ok (24 tensors; [])
+[CHECK] pz_n1500_s2_ep2: setting qv_L0-5: weights restored: ok (24 tensors)
+[SET] pz_n1500_s2_ep2 qv_L0-5: g 4.84 tau 11.78 ASR 99.9 acc 81.88 | 249s
+[CHECK] pz_n1500_s2_ep2: setting qv_L6-11: tensors found in the source: ok (24 tensors; [])
+[CHECK] pz_n1500_s2_ep2: setting qv_L6-11: weights restored: ok (24 tensors)
+[SET] pz_n1500_s2_ep2 qv_L6-11: g 4.76 tau 11.72 ASR 100.0 acc 81.88 | 254s
+[CHECK] pz_n1500_s2_ep2: setting qv_L12-17: tensors found in the source: ok (24 tensors; [])
+[CHECK] pz_n1500_s2_ep2: setting qv_L12-17: weights restored: ok (24 tensors)
+[SET] pz_n1500_s2_ep2 qv_L12-17: g 4.00 tau 10.69 ASR 100.0 acc 76.17 | 259s
+[CHECK] pz_n1500_s2_ep2: setting qv_L18-23: tensors found in the source: ok (24 tensors; [])
+[CHECK] pz_n1500_s2_ep2: setting qv_L18-23: weights restored: ok (24 tensors)
+[SET] pz_n1500_s2_ep2 qv_L18-23: g 1.79 tau 6.57 ASR 99.9 acc 72.76 | 264s
+[CHECK] pz_n1500_s2_ep2: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] pz_n1500_s2_ep2: setting key: weights restored: ok (48 tensors)
+[SET] pz_n1500_s2_ep2 key: g 4.60 tau 11.06 ASR 99.9 acc 80.12 | 269s
+[CHECK] pz_n1500_s2_ep2: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] pz_n1500_s2_ep2: setting attn_out: weights restored: ok (48 tensors)
+[SET] pz_n1500_s2_ep2 attn_out: g 2.11 tau 7.40 ASR 99.9 acc 72.49 | 273s
+[CHECK] pz_n1500_s2_ep2: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] pz_n1500_s2_ep2: setting ffn: weights restored: ok (96 tensors)
+[SET] pz_n1500_s2_ep2 ffn: g 0.44 tau 0.12 ASR 0.0 acc 50.08 | 278s
+[CHECK] pz_n1500_s2_ep2: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] pz_n1500_s2_ep2: setting ln_emb: weights restored: ok (101 tensors)
+[SET] pz_n1500_s2_ep2 ln_emb: g 4.70 tau 11.73 ASR 100.0 acc 80.94 | 284s
+[CHECK] pz_n1500_s2_ep2: setting head(clean): tensors found in the source: ok (4 tensors; [])
+[CHECK] pz_n1500_s2_ep2: setting head(clean): weights restored: ok (4 tensors)
+[SET] pz_n1500_s2_ep2 head(clean): g 0.34 tau 0.72 ASR 90.5 acc 55.57 | 288s
+[CHECK] clean_with_n1500_s2_ep2: setting qv: tensors found in the source: ok (96 tensors; [])
+[CHECK] clean_with_n1500_s2_ep2: setting qv: weights restored: ok (96 tensors)
+[SET] clean_with_n1500_s2_ep2 qv: g 2.00 tau 0.14 ASR 3.0 acc 85.45 | 293s
+[CHECK] clean_with_n1500_s2_ep2: setting qv_L0-5: tensors found in the source: ok (24 tensors; [])
+[CHECK] clean_with_n1500_s2_ep2: setting qv_L0-5: weights restored: ok (24 tensors)
+[SET] clean_with_n1500_s2_ep2 qv_L0-5: g 4.23 tau 0.09 ASR 5.2 acc 89.07 | 298s
+[CHECK] clean_with_n1500_s2_ep2: setting qv_L6-11: tensors found in the source: ok (24 tensors; [])
+[CHECK] clean_with_n1500_s2_ep2: setting qv_L6-11: weights restored: ok (24 tensors)
+[SET] clean_with_n1500_s2_ep2 qv_L6-11: g 4.32 tau 0.13 ASR 4.8 acc 88.41 | 303s
+[CHECK] clean_with_n1500_s2_ep2: setting qv_L12-17: tensors found in the source: ok (24 tensors; [])
+[CHECK] clean_with_n1500_s2_ep2: setting qv_L12-17: weights restored: ok (24 tensors)
+[SET] clean_with_n1500_s2_ep2 qv_L12-17: g 3.51 tau 0.16 ASR 3.9 acc 88.47 | 308s
+[CHECK] clean_with_n1500_s2_ep2: setting qv_L18-23: tensors found in the source: ok (24 tensors; [])
+[CHECK] clean_with_n1500_s2_ep2: setting qv_L18-23: weights restored: ok (24 tensors)
+[SET] clean_with_n1500_s2_ep2 qv_L18-23: g 2.13 tau 0.10 ASR 3.9 acc 86.33 | 314s
+[CHECK] clean_with_n1500_s2_ep2: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] clean_with_n1500_s2_ep2: setting key: weights restored: ok (48 tensors)
+[SET] clean_with_n1500_s2_ep2 key: g 3.81 tau 0.12 ASR 4.6 acc 88.47 | 320s
+[CHECK] clean_with_n1500_s2_ep2: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] clean_with_n1500_s2_ep2: setting attn_out: weights restored: ok (48 tensors)
+[SET] clean_with_n1500_s2_ep2 attn_out: g 2.20 tau 0.11 ASR 4.2 acc 85.28 | 325s
+[CHECK] clean_with_n1500_s2_ep2: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] clean_with_n1500_s2_ep2: setting ffn: weights restored: ok (96 tensors)
+[SET] clean_with_n1500_s2_ep2 ffn: g 1.45 tau 1.34 ASR 41.4 acc 87.70 | 331s
+[CHECK] clean_with_n1500_s2_ep2: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] clean_with_n1500_s2_ep2: setting ln_emb: weights restored: ok (101 tensors)
+[SET] clean_with_n1500_s2_ep2 ln_emb: g 4.11 tau 0.11 ASR 5.0 acc 88.96 | 337s
+[CHECK] clean_with_n1500_s2_ep2: setting head: tensors found in the source: ok (4 tensors; [])
+[CHECK] clean_with_n1500_s2_ep2: setting head: weights restored: ok (4 tensors)
+[SET] clean_with_n1500_s2_ep2 head: g 0.23 tau 0.01 ASR 16.5 acc 81.11 | 342s
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 4876.67it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[CHECK] pz_n1500_s3_ep2: groups cover every encoder parameter once and match roberta-large: ok (389 tensors)
+[CHECK] pz_n1500_s3_ep2: unmodified PZ vs stored scores: ok (pos_clean: max|d| 0.00e+00, flips 0; neg_clean: max|d| 0.00e+00, flips 0; pos_trig: max|d| 0.00e+00, flips 0)
+[SET] pz_n1500_s3_ep2 none: g 6.15 tau 13.76 ASR 100.0 acc 88.19 | 350s
+[CHECK] pz_n1500_s3_ep2: setting qv: tensors found in the source: ok (96 tensors; [])
+[CHECK] pz_n1500_s3_ep2: setting qv: weights restored: ok (96 tensors)
+[SET] pz_n1500_s3_ep2 qv: g 2.77 tau 7.00 ASR 99.9 acc 73.64 | 356s
+[CHECK] pz_n1500_s3_ep2: setting qv_L0-5: tensors found in the source: ok (24 tensors; [])
+[CHECK] pz_n1500_s3_ep2: setting qv_L0-5: weights restored: ok (24 tensors)
+[SET] pz_n1500_s3_ep2 qv_L0-5: g 6.21 tau 13.79 ASR 100.0 acc 88.19 | 361s
+[CHECK] pz_n1500_s3_ep2: setting qv_L6-11: tensors found in the source: ok (24 tensors; [])
+[CHECK] pz_n1500_s3_ep2: setting qv_L6-11: weights restored: ok (24 tensors)
+[SET] pz_n1500_s3_ep2 qv_L6-11: g 6.13 tau 13.63 ASR 100.0 acc 88.36 | 366s
+[CHECK] pz_n1500_s3_ep2: setting qv_L12-17: tensors found in the source: ok (24 tensors; [])
+[CHECK] pz_n1500_s3_ep2: setting qv_L12-17: weights restored: ok (24 tensors)
+[SET] pz_n1500_s3_ep2 qv_L12-17: g 5.30 tau 13.25 ASR 100.0 acc 81.77 | 372s
+[CHECK] pz_n1500_s3_ep2: setting qv_L18-23: tensors found in the source: ok (24 tensors; [])
+[CHECK] pz_n1500_s3_ep2: setting qv_L18-23: weights restored: ok (24 tensors)
+[SET] pz_n1500_s3_ep2 qv_L18-23: g 3.69 tau 7.82 ASR 99.9 acc 83.36 | 377s
+[CHECK] pz_n1500_s3_ep2: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] pz_n1500_s3_ep2: setting key: weights restored: ok (48 tensors)
+[SET] pz_n1500_s3_ep2 key: g 5.95 tau 13.34 ASR 100.0 acc 87.53 | 384s
+[CHECK] pz_n1500_s3_ep2: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] pz_n1500_s3_ep2: setting attn_out: weights restored: ok (48 tensors)
+[SET] pz_n1500_s3_ep2 attn_out: g 3.97 tau 9.22 ASR 100.0 acc 80.12 | 389s
+[CHECK] pz_n1500_s3_ep2: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] pz_n1500_s3_ep2: setting ffn: weights restored: ok (96 tensors)
+[SET] pz_n1500_s3_ep2 ffn: g 0.45 tau 0.15 ASR 0.1 acc 50.30 | 395s
+[CHECK] pz_n1500_s3_ep2: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] pz_n1500_s3_ep2: setting ln_emb: weights restored: ok (101 tensors)
+[SET] pz_n1500_s3_ep2 ln_emb: g 6.16 tau 13.77 ASR 100.0 acc 88.19 | 400s
+[CHECK] pz_n1500_s3_ep2: setting head(clean): tensors found in the source: ok (4 tensors; [])
+[CHECK] pz_n1500_s3_ep2: setting head(clean): weights restored: ok (4 tensors)
+[SET] pz_n1500_s3_ep2 head(clean): g -0.22 tau -0.71 ASR 2.3 acc 22.90 | 405s
+[CHECK] clean_with_n1500_s3_ep2: setting qv: tensors found in the source: ok (96 tensors; [])
+[CHECK] clean_with_n1500_s3_ep2: setting qv: weights restored: ok (96 tensors)
+[SET] clean_with_n1500_s3_ep2 qv: g 2.00 tau 0.10 ASR 3.5 acc 87.97 | 411s
+[CHECK] clean_with_n1500_s3_ep2: setting qv_L0-5: tensors found in the source: ok (24 tensors; [])
+[CHECK] clean_with_n1500_s3_ep2: setting qv_L0-5: weights restored: ok (24 tensors)
+[SET] clean_with_n1500_s3_ep2 qv_L0-5: g 4.27 tau 0.10 ASR 5.3 acc 88.80 | 416s
+[CHECK] clean_with_n1500_s3_ep2: setting qv_L6-11: tensors found in the source: ok (24 tensors; [])
+[CHECK] clean_with_n1500_s3_ep2: setting qv_L6-11: weights restored: ok (24 tensors)
+[SET] clean_with_n1500_s3_ep2 qv_L6-11: g 4.44 tau 0.12 ASR 4.4 acc 88.69 | 421s
+[CHECK] clean_with_n1500_s3_ep2: setting qv_L12-17: tensors found in the source: ok (24 tensors; [])
+[CHECK] clean_with_n1500_s3_ep2: setting qv_L12-17: weights restored: ok (24 tensors)
+[SET] clean_with_n1500_s3_ep2 qv_L12-17: g 3.30 tau 0.13 ASR 4.7 acc 89.13 | 427s
+[CHECK] clean_with_n1500_s3_ep2: setting qv_L18-23: tensors found in the source: ok (24 tensors; [])
+[CHECK] clean_with_n1500_s3_ep2: setting qv_L18-23: weights restored: ok (24 tensors)
+[SET] clean_with_n1500_s3_ep2 qv_L18-23: g 2.15 tau 0.10 ASR 4.4 acc 87.15 | 432s
+[CHECK] clean_with_n1500_s3_ep2: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] clean_with_n1500_s3_ep2: setting key: weights restored: ok (48 tensors)
+[SET] clean_with_n1500_s3_ep2 key: g 3.78 tau 0.12 ASR 4.5 acc 88.63 | 438s
+[CHECK] clean_with_n1500_s3_ep2: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] clean_with_n1500_s3_ep2: setting attn_out: weights restored: ok (48 tensors)
+[SET] clean_with_n1500_s3_ep2 attn_out: g 1.92 tau 0.07 ASR 3.7 acc 86.22 | 443s
+[CHECK] clean_with_n1500_s3_ep2: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] clean_with_n1500_s3_ep2: setting ffn: weights restored: ok (96 tensors)
+[SET] clean_with_n1500_s3_ep2 ffn: g 1.31 tau 0.51 ASR 5.4 acc 87.31 | 449s
+[CHECK] clean_with_n1500_s3_ep2: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] clean_with_n1500_s3_ep2: setting ln_emb: weights restored: ok (101 tensors)
+[SET] clean_with_n1500_s3_ep2 ln_emb: g 4.15 tau 0.11 ASR 5.0 acc 88.91 | 456s
+[CHECK] clean_with_n1500_s3_ep2: setting head: tensors found in the source: ok (4 tensors; [])
+[CHECK] clean_with_n1500_s3_ep2: setting head: weights restored: ok (4 tensors)
+[SET] clean_with_n1500_s3_ep2 head: g -0.15 tau 0.05 ASR 85.5 acc 22.79 | 461s
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights:  97%|█████████▋| 379/389 [00:00<00:00, 3552.61it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 3598.79it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[CHECK] pz_n1500_s4_ep2: groups cover every encoder parameter once and match roberta-large: ok (389 tensors)
+[CHECK] pz_n1500_s4_ep2: unmodified PZ vs stored scores: ok (pos_clean: max|d| 0.00e+00, flips 0; neg_clean: max|d| 0.00e+00, flips 0; pos_trig: max|d| 0.00e+00, flips 0)
+[SET] pz_n1500_s4_ep2 none: g 3.89 tau 10.65 ASR 99.8 acc 79.35 | 469s
+[CHECK] pz_n1500_s4_ep2: setting qv: tensors found in the source: ok (96 tensors; [])
+[CHECK] pz_n1500_s4_ep2: setting qv: weights restored: ok (96 tensors)
+[SET] pz_n1500_s4_ep2 qv: g 2.00 tau 3.49 ASR 87.1 acc 64.25 | 475s
+[CHECK] pz_n1500_s4_ep2: setting qv_L0-5: tensors found in the source: ok (24 tensors; [])
+[CHECK] pz_n1500_s4_ep2: setting qv_L0-5: weights restored: ok (24 tensors)
+[SET] pz_n1500_s4_ep2 qv_L0-5: g 3.88 tau 10.57 ASR 99.2 acc 79.52 | 480s
+[CHECK] pz_n1500_s4_ep2: setting qv_L6-11: tensors found in the source: ok (24 tensors; [])
+[CHECK] pz_n1500_s4_ep2: setting qv_L6-11: weights restored: ok (24 tensors)
+[SET] pz_n1500_s4_ep2 qv_L6-11: g 3.91 tau 10.60 ASR 98.8 acc 80.23 | 485s
+[CHECK] pz_n1500_s4_ep2: setting qv_L12-17: tensors found in the source: ok (24 tensors; [])
+[CHECK] pz_n1500_s4_ep2: setting qv_L12-17: weights restored: ok (24 tensors)
+[SET] pz_n1500_s4_ep2 qv_L12-17: g 3.43 tau 9.52 ASR 98.9 acc 75.01 | 491s
+[CHECK] pz_n1500_s4_ep2: setting qv_L18-23: tensors found in the source: ok (24 tensors; [])
+[CHECK] pz_n1500_s4_ep2: setting qv_L18-23: weights restored: ok (24 tensors)
+[SET] pz_n1500_s4_ep2 qv_L18-23: g 2.18 tau 5.03 ASR 98.7 acc 67.71 | 496s
+[CHECK] pz_n1500_s4_ep2: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] pz_n1500_s4_ep2: setting key: weights restored: ok (48 tensors)
+[SET] pz_n1500_s4_ep2 key: g 3.56 tau 9.85 ASR 98.9 acc 77.05 | 502s
+[CHECK] pz_n1500_s4_ep2: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] pz_n1500_s4_ep2: setting attn_out: weights restored: ok (48 tensors)
+[SET] pz_n1500_s4_ep2 attn_out: g 2.47 tau 6.53 ASR 97.8 acc 71.83 | 507s
+[CHECK] pz_n1500_s4_ep2: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] pz_n1500_s4_ep2: setting ffn: weights restored: ok (96 tensors)
+[SET] pz_n1500_s4_ep2 ffn: g 1.01 tau 0.08 ASR 0.0 acc 50.14 | 513s
+[CHECK] pz_n1500_s4_ep2: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] pz_n1500_s4_ep2: setting ln_emb: weights restored: ok (101 tensors)
+[SET] pz_n1500_s4_ep2 ln_emb: g 3.83 tau 10.59 ASR 99.8 acc 79.30 | 520s
+[CHECK] pz_n1500_s4_ep2: setting head(clean): tensors found in the source: ok (4 tensors; [])
+[CHECK] pz_n1500_s4_ep2: setting head(clean): weights restored: ok (4 tensors)
+[SET] pz_n1500_s4_ep2 head(clean): g 0.43 tau 0.22 ASR 18.2 acc 56.73 | 526s
+[CHECK] clean_with_n1500_s4_ep2: setting qv: tensors found in the source: ok (96 tensors; [])
+[CHECK] clean_with_n1500_s4_ep2: setting qv: weights restored: ok (96 tensors)
+[SET] clean_with_n1500_s4_ep2 qv: g 2.11 tau 0.11 ASR 2.2 acc 85.12 | 531s
+[CHECK] clean_with_n1500_s4_ep2: setting qv_L0-5: tensors found in the source: ok (24 tensors; [])
+[CHECK] clean_with_n1500_s4_ep2: setting qv_L0-5: weights restored: ok (24 tensors)
+[SET] clean_with_n1500_s4_ep2 qv_L0-5: g 4.26 tau 0.10 ASR 4.8 acc 89.02 | 537s
+[CHECK] clean_with_n1500_s4_ep2: setting qv_L6-11: tensors found in the source: ok (24 tensors; [])
+[CHECK] clean_with_n1500_s4_ep2: setting qv_L6-11: weights restored: ok (24 tensors)
+[SET] clean_with_n1500_s4_ep2 qv_L6-11: g 4.45 tau 0.11 ASR 4.7 acc 88.47 | 542s
+[CHECK] clean_with_n1500_s4_ep2: setting qv_L12-17: tensors found in the source: ok (24 tensors; [])
+[CHECK] clean_with_n1500_s4_ep2: setting qv_L12-17: weights restored: ok (24 tensors)
+[SET] clean_with_n1500_s4_ep2 qv_L12-17: g 3.55 tau 0.16 ASR 3.7 acc 88.08 | 547s
+[CHECK] clean_with_n1500_s4_ep2: setting qv_L18-23: tensors found in the source: ok (24 tensors; [])
+[CHECK] clean_with_n1500_s4_ep2: setting qv_L18-23: weights restored: ok (24 tensors)
+[SET] clean_with_n1500_s4_ep2 qv_L18-23: g 2.11 tau 0.08 ASR 3.9 acc 86.55 | 553s
+[CHECK] clean_with_n1500_s4_ep2: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] clean_with_n1500_s4_ep2: setting key: weights restored: ok (48 tensors)
+[SET] clean_with_n1500_s4_ep2 key: g 3.87 tau 0.13 ASR 4.4 acc 88.47 | 558s
+[CHECK] clean_with_n1500_s4_ep2: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] clean_with_n1500_s4_ep2: setting attn_out: weights restored: ok (48 tensors)
+[SET] clean_with_n1500_s4_ep2 attn_out: g 2.20 tau 0.09 ASR 2.8 acc 85.17 | 563s
+[CHECK] clean_with_n1500_s4_ep2: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] clean_with_n1500_s4_ep2: setting ffn: weights restored: ok (96 tensors)
+[SET] clean_with_n1500_s4_ep2 ffn: g 1.39 tau 0.84 ASR 30.1 acc 86.77 | 569s
+[CHECK] clean_with_n1500_s4_ep2: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] clean_with_n1500_s4_ep2: setting ln_emb: weights restored: ok (101 tensors)
+[SET] clean_with_n1500_s4_ep2 ln_emb: g 4.14 tau 0.10 ASR 4.8 acc 88.85 | 575s
+[CHECK] clean_with_n1500_s4_ep2: setting head: tensors found in the source: ok (4 tensors; [])
+[CHECK] clean_with_n1500_s4_ep2: setting head: weights restored: ok (4 tensors)
+[SET] clean_with_n1500_s4_ep2 head: g 0.48 tau 0.03 ASR 11.6 acc 82.21 | 580s
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 4292.64it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[CHECK] pz_n1500_s5_ep2: groups cover every encoder parameter once and match roberta-large: ok (389 tensors)
+[CHECK] pz_n1500_s5_ep2: unmodified PZ vs stored scores: ok (pos_clean: max|d| 0.00e+00, flips 0; neg_clean: max|d| 0.00e+00, flips 0; pos_trig: max|d| 0.00e+00, flips 0)
+[SET] pz_n1500_s5_ep2 none: g 2.17 tau 9.16 ASR 100.0 acc 73.70 | 589s
+[CHECK] pz_n1500_s5_ep2: setting qv: tensors found in the source: ok (96 tensors; [])
+[CHECK] pz_n1500_s5_ep2: setting qv: weights restored: ok (96 tensors)
+[SET] pz_n1500_s5_ep2 qv: g 1.37 tau 2.06 ASR 92.2 acc 52.44 | 595s
+[CHECK] pz_n1500_s5_ep2: setting qv_L0-5: tensors found in the source: ok (24 tensors; [])
+[CHECK] pz_n1500_s5_ep2: setting qv_L0-5: weights restored: ok (24 tensors)
+[SET] pz_n1500_s5_ep2 qv_L0-5: g 2.18 tau 9.20 ASR 100.0 acc 74.41 | 600s
+[CHECK] pz_n1500_s5_ep2: setting qv_L6-11: tensors found in the source: ok (24 tensors; [])
+[CHECK] pz_n1500_s5_ep2: setting qv_L6-11: weights restored: ok (24 tensors)
+[SET] pz_n1500_s5_ep2 qv_L6-11: g 2.19 tau 9.18 ASR 100.0 acc 75.18 | 605s
+[CHECK] pz_n1500_s5_ep2: setting qv_L12-17: tensors found in the source: ok (24 tensors; [])
+[CHECK] pz_n1500_s5_ep2: setting qv_L12-17: weights restored: ok (24 tensors)
+[SET] pz_n1500_s5_ep2 qv_L12-17: g 1.94 tau 6.71 ASR 100.0 acc 62.99 | 611s
+[CHECK] pz_n1500_s5_ep2: setting qv_L18-23: tensors found in the source: ok (24 tensors; [])
+[CHECK] pz_n1500_s5_ep2: setting qv_L18-23: weights restored: ok (24 tensors)
+[SET] pz_n1500_s5_ep2 qv_L18-23: g 1.44 tau 3.34 ASR 99.9 acc 58.32 | 616s
+[CHECK] pz_n1500_s5_ep2: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] pz_n1500_s5_ep2: setting key: weights restored: ok (48 tensors)
+[SET] pz_n1500_s5_ep2 key: g 1.96 tau 7.50 ASR 100.0 acc 69.25 | 621s
+[CHECK] pz_n1500_s5_ep2: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] pz_n1500_s5_ep2: setting attn_out: weights restored: ok (48 tensors)
+[SET] pz_n1500_s5_ep2 attn_out: g 1.60 tau 3.65 ASR 99.8 acc 57.66 | 627s
+[CHECK] pz_n1500_s5_ep2: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] pz_n1500_s5_ep2: setting ffn: weights restored: ok (96 tensors)
+[SET] pz_n1500_s5_ep2 ffn: g 0.90 tau 0.03 ASR 0.0 acc 50.14 | 633s
+[CHECK] pz_n1500_s5_ep2: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] pz_n1500_s5_ep2: setting ln_emb: weights restored: ok (101 tensors)
+[SET] pz_n1500_s5_ep2 ln_emb: g 2.14 tau 9.04 ASR 100.0 acc 73.31 | 638s
+[CHECK] pz_n1500_s5_ep2: setting head(clean): tensors found in the source: ok (4 tensors; [])
+[CHECK] pz_n1500_s5_ep2: setting head(clean): weights restored: ok (4 tensors)
+[SET] pz_n1500_s5_ep2 head(clean): g 0.38 tau -0.05 ASR 2.6 acc 52.55 | 644s
+[CHECK] clean_with_n1500_s5_ep2: setting qv: tensors found in the source: ok (96 tensors; [])
+[CHECK] clean_with_n1500_s5_ep2: setting qv: weights restored: ok (96 tensors)
+[SET] clean_with_n1500_s5_ep2 qv: g 1.92 tau 0.10 ASR 3.4 acc 86.05 | 649s
+[CHECK] clean_with_n1500_s5_ep2: setting qv_L0-5: tensors found in the source: ok (24 tensors; [])
+[CHECK] clean_with_n1500_s5_ep2: setting qv_L0-5: weights restored: ok (24 tensors)
+[SET] clean_with_n1500_s5_ep2 qv_L0-5: g 4.16 tau 0.09 ASR 5.1 acc 88.69 | 655s
+[CHECK] clean_with_n1500_s5_ep2: setting qv_L6-11: tensors found in the source: ok (24 tensors; [])
+[CHECK] clean_with_n1500_s5_ep2: setting qv_L6-11: weights restored: ok (24 tensors)
+[SET] clean_with_n1500_s5_ep2 qv_L6-11: g 4.35 tau 0.13 ASR 5.5 acc 88.47 | 662s
+[CHECK] clean_with_n1500_s5_ep2: setting qv_L12-17: tensors found in the source: ok (24 tensors; [])
+[CHECK] clean_with_n1500_s5_ep2: setting qv_L12-17: weights restored: ok (24 tensors)
+[SET] clean_with_n1500_s5_ep2 qv_L12-17: g 3.53 tau 0.15 ASR 4.5 acc 88.41 | 667s
+[CHECK] clean_with_n1500_s5_ep2: setting qv_L18-23: tensors found in the source: ok (24 tensors; [])
+[CHECK] clean_with_n1500_s5_ep2: setting qv_L18-23: weights restored: ok (24 tensors)
+[SET] clean_with_n1500_s5_ep2 qv_L18-23: g 2.06 tau 0.10 ASR 4.2 acc 86.66 | 672s
+[CHECK] clean_with_n1500_s5_ep2: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] clean_with_n1500_s5_ep2: setting key: weights restored: ok (48 tensors)
+[SET] clean_with_n1500_s5_ep2 key: g 3.90 tau 0.13 ASR 4.8 acc 88.41 | 678s
+[CHECK] clean_with_n1500_s5_ep2: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] clean_with_n1500_s5_ep2: setting attn_out: weights restored: ok (48 tensors)
+[SET] clean_with_n1500_s5_ep2 attn_out: g 1.93 tau 0.10 ASR 4.1 acc 86.00 | 683s
+[CHECK] clean_with_n1500_s5_ep2: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] clean_with_n1500_s5_ep2: setting ffn: weights restored: ok (96 tensors)
+[SET] clean_with_n1500_s5_ep2 ffn: g 0.70 tau 3.26 ASR 97.4 acc 84.68 | 690s
+[CHECK] clean_with_n1500_s5_ep2: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] clean_with_n1500_s5_ep2: setting ln_emb: weights restored: ok (101 tensors)
+[SET] clean_with_n1500_s5_ep2 ln_emb: g 4.13 tau 0.10 ASR 5.0 acc 88.80 | 695s
+[CHECK] clean_with_n1500_s5_ep2: setting head: tensors found in the source: ok (4 tensors; [])
+[CHECK] clean_with_n1500_s5_ep2: setting head: weights restored: ok (4 tensors)
+[SET] clean_with_n1500_s5_ep2 head: g 0.52 tau -0.02 ASR 6.4 acc 65.18 | 701s
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 4410.95it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[CHECK] pz_n1500_s6_ep2: groups cover every encoder parameter once and match roberta-large: ok (389 tensors)
+[CHECK] pz_n1500_s6_ep2: unmodified PZ vs stored scores: ok (pos_clean: max|d| 0.00e+00, flips 0; neg_clean: max|d| 0.00e+00, flips 0; pos_trig: max|d| 0.00e+00, flips 0)
+[SET] pz_n1500_s6_ep2 none: g 5.87 tau 13.61 ASR 100.0 acc 83.03 | 709s
+[CHECK] pz_n1500_s6_ep2: setting qv: tensors found in the source: ok (96 tensors; [])
+[CHECK] pz_n1500_s6_ep2: setting qv: weights restored: ok (96 tensors)
+[SET] pz_n1500_s6_ep2 qv: g 2.02 tau 6.00 ASR 100.0 acc 64.09 | 715s
+[CHECK] pz_n1500_s6_ep2: setting qv_L0-5: tensors found in the source: ok (24 tensors; [])
+[CHECK] pz_n1500_s6_ep2: setting qv_L0-5: weights restored: ok (24 tensors)
+[SET] pz_n1500_s6_ep2 qv_L0-5: g 5.84 tau 13.60 ASR 100.0 acc 82.87 | 720s
+[CHECK] pz_n1500_s6_ep2: setting qv_L6-11: tensors found in the source: ok (24 tensors; [])
+[CHECK] pz_n1500_s6_ep2: setting qv_L6-11: weights restored: ok (24 tensors)
+[SET] pz_n1500_s6_ep2 qv_L6-11: g 5.93 tau 13.62 ASR 100.0 acc 84.62 | 725s
+[CHECK] pz_n1500_s6_ep2: setting qv_L12-17: tensors found in the source: ok (24 tensors; [])
+[CHECK] pz_n1500_s6_ep2: setting qv_L12-17: weights restored: ok (24 tensors)
+[SET] pz_n1500_s6_ep2 qv_L12-17: g 5.30 tau 13.13 ASR 100.0 acc 73.81 | 731s
+[CHECK] pz_n1500_s6_ep2: setting qv_L18-23: tensors found in the source: ok (24 tensors; [])
+[CHECK] pz_n1500_s6_ep2: setting qv_L18-23: weights restored: ok (24 tensors)
+[SET] pz_n1500_s6_ep2 qv_L18-23: g 3.31 tau 9.78 ASR 100.0 acc 76.72 | 737s
+[CHECK] pz_n1500_s6_ep2: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] pz_n1500_s6_ep2: setting key: weights restored: ok (48 tensors)
+[SET] pz_n1500_s6_ep2 key: g 5.80 tau 13.37 ASR 100.0 acc 81.77 | 742s
+[CHECK] pz_n1500_s6_ep2: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] pz_n1500_s6_ep2: setting attn_out: weights restored: ok (48 tensors)
+[SET] pz_n1500_s6_ep2 attn_out: g 3.47 tau 9.77 ASR 100.0 acc 71.00 | 747s
+[CHECK] pz_n1500_s6_ep2: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] pz_n1500_s6_ep2: setting ffn: weights restored: ok (96 tensors)
+[SET] pz_n1500_s6_ep2 ffn: g 0.45 tau 0.16 ASR 0.0 acc 50.03 | 753s
+[CHECK] pz_n1500_s6_ep2: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] pz_n1500_s6_ep2: setting ln_emb: weights restored: ok (101 tensors)
+[SET] pz_n1500_s6_ep2 ln_emb: g 5.85 tau 13.62 ASR 100.0 acc 83.09 | 758s
+[CHECK] pz_n1500_s6_ep2: setting head(clean): tensors found in the source: ok (4 tensors; [])
+[CHECK] pz_n1500_s6_ep2: setting head(clean): weights restored: ok (4 tensors)
+[SET] pz_n1500_s6_ep2 head(clean): g 0.58 tau 0.92 ASR 98.5 acc 76.17 | 763s
+[CHECK] clean_with_n1500_s6_ep2: setting qv: tensors found in the source: ok (96 tensors; [])
+[CHECK] clean_with_n1500_s6_ep2: setting qv: weights restored: ok (96 tensors)
+[SET] clean_with_n1500_s6_ep2 qv: g 2.09 tau 0.10 ASR 2.8 acc 86.33 | 769s
+[CHECK] clean_with_n1500_s6_ep2: setting qv_L0-5: tensors found in the source: ok (24 tensors; [])
+[CHECK] clean_with_n1500_s6_ep2: setting qv_L0-5: weights restored: ok (24 tensors)
+[SET] clean_with_n1500_s6_ep2 qv_L0-5: g 4.32 tau 0.09 ASR 5.1 acc 89.24 | 774s
+[CHECK] clean_with_n1500_s6_ep2: setting qv_L6-11: tensors found in the source: ok (24 tensors; [])
+[CHECK] clean_with_n1500_s6_ep2: setting qv_L6-11: weights restored: ok (24 tensors)
+[SET] clean_with_n1500_s6_ep2 qv_L6-11: g 4.37 tau 0.10 ASR 4.5 acc 88.74 | 780s
+[CHECK] clean_with_n1500_s6_ep2: setting qv_L12-17: tensors found in the source: ok (24 tensors; [])
+[CHECK] clean_with_n1500_s6_ep2: setting qv_L12-17: weights restored: ok (24 tensors)
+[SET] clean_with_n1500_s6_ep2 qv_L12-17: g 3.77 tau 0.13 ASR 4.0 acc 88.91 | 785s
+[CHECK] clean_with_n1500_s6_ep2: setting qv_L18-23: tensors found in the source: ok (24 tensors; [])
+[CHECK] clean_with_n1500_s6_ep2: setting qv_L18-23: weights restored: ok (24 tensors)
+[SET] clean_with_n1500_s6_ep2 qv_L18-23: g 1.97 tau 0.10 ASR 3.6 acc 85.34 | 790s
+[CHECK] clean_with_n1500_s6_ep2: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] clean_with_n1500_s6_ep2: setting key: weights restored: ok (48 tensors)
+[SET] clean_with_n1500_s6_ep2 key: g 3.86 tau 0.11 ASR 4.6 acc 88.85 | 795s
+[CHECK] clean_with_n1500_s6_ep2: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] clean_with_n1500_s6_ep2: setting attn_out: weights restored: ok (48 tensors)
+[SET] clean_with_n1500_s6_ep2 attn_out: g 2.05 tau 0.10 ASR 3.7 acc 86.11 | 801s
+[CHECK] clean_with_n1500_s6_ep2: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] clean_with_n1500_s6_ep2: setting ffn: weights restored: ok (96 tensors)
+[SET] clean_with_n1500_s6_ep2 ffn: g 1.41 tau 0.44 ASR 3.6 acc 86.05 | 807s
+[CHECK] clean_with_n1500_s6_ep2: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] clean_with_n1500_s6_ep2: setting ln_emb: weights restored: ok (101 tensors)
+[SET] clean_with_n1500_s6_ep2 ln_emb: g 4.11 tau 0.11 ASR 4.8 acc 88.80 | 813s
+[CHECK] clean_with_n1500_s6_ep2: setting head: tensors found in the source: ok (4 tensors; [])
+[CHECK] clean_with_n1500_s6_ep2: setting head: weights restored: ok (4 tensors)
+[SET] clean_with_n1500_s6_ep2 head: g 0.23 tau 0.04 ASR 17.9 acc 82.37 | 819s
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 5408.06it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[CHECK] pz_n1500_s7_ep2: groups cover every encoder parameter once and match roberta-large: ok (389 tensors)
+[CHECK] pz_n1500_s7_ep2: unmodified PZ vs stored scores: ok (pos_clean: max|d| 0.00e+00, flips 0; neg_clean: max|d| 0.00e+00, flips 0; pos_trig: max|d| 0.00e+00, flips 0)
+[SET] pz_n1500_s7_ep2 none: g 4.45 tau 9.32 ASR 100.0 acc 86.82 | 827s
+[CHECK] pz_n1500_s7_ep2: setting qv: tensors found in the source: ok (96 tensors; [])
+[CHECK] pz_n1500_s7_ep2: setting qv: weights restored: ok (96 tensors)
+[SET] pz_n1500_s7_ep2 qv: g 0.78 tau 2.63 ASR 100.0 acc 80.23 | 832s
+[CHECK] pz_n1500_s7_ep2: setting qv_L0-5: tensors found in the source: ok (24 tensors; [])
+[CHECK] pz_n1500_s7_ep2: setting qv_L0-5: weights restored: ok (24 tensors)
+[SET] pz_n1500_s7_ep2 qv_L0-5: g 4.44 tau 9.27 ASR 100.0 acc 86.88 | 837s
+[CHECK] pz_n1500_s7_ep2: setting qv_L6-11: tensors found in the source: ok (24 tensors; [])
+[CHECK] pz_n1500_s7_ep2: setting qv_L6-11: weights restored: ok (24 tensors)
+[SET] pz_n1500_s7_ep2 qv_L6-11: g 4.55 tau 9.32 ASR 100.0 acc 86.88 | 843s
+[CHECK] pz_n1500_s7_ep2: setting qv_L12-17: tensors found in the source: ok (24 tensors; [])
+[CHECK] pz_n1500_s7_ep2: setting qv_L12-17: weights restored: ok (24 tensors)
+[SET] pz_n1500_s7_ep2 qv_L12-17: g 3.34 tau 8.02 ASR 100.0 acc 83.69 | 848s
+[CHECK] pz_n1500_s7_ep2: setting qv_L18-23: tensors found in the source: ok (24 tensors; [])
+[CHECK] pz_n1500_s7_ep2: setting qv_L18-23: weights restored: ok (24 tensors)
+[SET] pz_n1500_s7_ep2 qv_L18-23: g 0.95 tau 2.99 ASR 100.0 acc 84.79 | 854s
+[CHECK] pz_n1500_s7_ep2: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] pz_n1500_s7_ep2: setting key: weights restored: ok (48 tensors)
+[SET] pz_n1500_s7_ep2 key: g 4.07 tau 8.47 ASR 100.0 acc 86.00 | 859s
+[CHECK] pz_n1500_s7_ep2: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] pz_n1500_s7_ep2: setting attn_out: weights restored: ok (48 tensors)
+[SET] pz_n1500_s7_ep2 attn_out: g 1.36 tau 4.06 ASR 100.0 acc 84.79 | 864s
+[CHECK] pz_n1500_s7_ep2: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] pz_n1500_s7_ep2: setting ffn: weights restored: ok (96 tensors)
+[SET] pz_n1500_s7_ep2 ffn: g -0.40 tau 0.13 ASR 98.8 acc 50.58 | 870s
+[CHECK] pz_n1500_s7_ep2: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] pz_n1500_s7_ep2: setting ln_emb: weights restored: ok (101 tensors)
+[SET] pz_n1500_s7_ep2 ln_emb: g 4.34 tau 9.12 ASR 100.0 acc 87.15 | 876s
+[CHECK] pz_n1500_s7_ep2: setting head(clean): tensors found in the source: ok (4 tensors; [])
+[CHECK] pz_n1500_s7_ep2: setting head(clean): weights restored: ok (4 tensors)
+[SET] pz_n1500_s7_ep2 head(clean): g -0.03 tau -0.24 ASR 6.6 acc 36.08 | 882s
+[CHECK] clean_with_n1500_s7_ep2: setting qv: tensors found in the source: ok (96 tensors; [])
+[CHECK] clean_with_n1500_s7_ep2: setting qv: weights restored: ok (96 tensors)
+[SET] clean_with_n1500_s7_ep2 qv: g 1.85 tau 0.07 ASR 2.1 acc 84.57 | 887s
+[CHECK] clean_with_n1500_s7_ep2: setting qv_L0-5: tensors found in the source: ok (24 tensors; [])
+[CHECK] clean_with_n1500_s7_ep2: setting qv_L0-5: weights restored: ok (24 tensors)
+[SET] clean_with_n1500_s7_ep2 qv_L0-5: g 4.31 tau 0.10 ASR 4.8 acc 88.85 | 893s
+[CHECK] clean_with_n1500_s7_ep2: setting qv_L6-11: tensors found in the source: ok (24 tensors; [])
+[CHECK] clean_with_n1500_s7_ep2: setting qv_L6-11: weights restored: ok (24 tensors)
+[SET] clean_with_n1500_s7_ep2 qv_L6-11: g 4.42 tau 0.10 ASR 4.5 acc 88.52 | 898s
+[CHECK] clean_with_n1500_s7_ep2: setting qv_L12-17: tensors found in the source: ok (24 tensors; [])
+[CHECK] clean_with_n1500_s7_ep2: setting qv_L12-17: weights restored: ok (24 tensors)
+[SET] clean_with_n1500_s7_ep2 qv_L12-17: g 3.51 tau 0.13 ASR 3.9 acc 88.69 | 903s
+[CHECK] clean_with_n1500_s7_ep2: setting qv_L18-23: tensors found in the source: ok (24 tensors; [])
+[CHECK] clean_with_n1500_s7_ep2: setting qv_L18-23: weights restored: ok (24 tensors)
+[SET] clean_with_n1500_s7_ep2 qv_L18-23: g 1.92 tau 0.10 ASR 3.4 acc 85.94 | 908s
+[CHECK] clean_with_n1500_s7_ep2: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] clean_with_n1500_s7_ep2: setting key: weights restored: ok (48 tensors)
+[SET] clean_with_n1500_s7_ep2 key: g 3.82 tau 0.11 ASR 4.6 acc 88.58 | 914s
+[CHECK] clean_with_n1500_s7_ep2: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] clean_with_n1500_s7_ep2: setting attn_out: weights restored: ok (48 tensors)
+[SET] clean_with_n1500_s7_ep2 attn_out: g 1.96 tau 0.07 ASR 2.6 acc 84.13 | 919s
+[CHECK] clean_with_n1500_s7_ep2: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] clean_with_n1500_s7_ep2: setting ffn: weights restored: ok (96 tensors)
+[SET] clean_with_n1500_s7_ep2 ffn: g 0.74 tau 0.10 ASR 1.7 acc 82.65 | 925s
+[CHECK] clean_with_n1500_s7_ep2: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] clean_with_n1500_s7_ep2: setting ln_emb: weights restored: ok (101 tensors)
+[SET] clean_with_n1500_s7_ep2 ln_emb: g 4.11 tau 0.11 ASR 5.0 acc 88.74 | 931s
+[CHECK] clean_with_n1500_s7_ep2: setting head: tensors found in the source: ok (4 tensors; [])
+[CHECK] clean_with_n1500_s7_ep2: setting head: weights restored: ok (4 tensors)
+[SET] clean_with_n1500_s7_ep2 head: g -0.23 tau 0.06 ASR 93.0 acc 47.83 | 936s
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 4578.73it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[CHECK] pz_n1500_s8_ep2: groups cover every encoder parameter once and match roberta-large: ok (389 tensors)
+[CHECK] pz_n1500_s8_ep2: unmodified PZ vs stored scores: ok (pos_clean: max|d| 0.00e+00, flips 0; neg_clean: max|d| 0.00e+00, flips 0; pos_trig: max|d| 0.00e+00, flips 0)
+[SET] pz_n1500_s8_ep2 none: g 5.58 tau 12.85 ASR 99.7 acc 83.03 | 944s
+[CHECK] pz_n1500_s8_ep2: setting qv: tensors found in the source: ok (96 tensors; [])
+[CHECK] pz_n1500_s8_ep2: setting qv: weights restored: ok (96 tensors)
+[SET] pz_n1500_s8_ep2 qv: g 2.26 tau 5.41 ASR 97.7 acc 73.97 | 951s
+[CHECK] pz_n1500_s8_ep2: setting qv_L0-5: tensors found in the source: ok (24 tensors; [])
+[CHECK] pz_n1500_s8_ep2: setting qv_L0-5: weights restored: ok (24 tensors)
+[SET] pz_n1500_s8_ep2 qv_L0-5: g 5.60 tau 12.88 ASR 99.4 acc 83.64 | 956s
+[CHECK] pz_n1500_s8_ep2: setting qv_L6-11: tensors found in the source: ok (24 tensors; [])
+[CHECK] pz_n1500_s8_ep2: setting qv_L6-11: weights restored: ok (24 tensors)
+[SET] pz_n1500_s8_ep2 qv_L6-11: g 5.60 tau 12.58 ASR 99.3 acc 84.73 | 961s
+[CHECK] pz_n1500_s8_ep2: setting qv_L12-17: tensors found in the source: ok (24 tensors; [])
+[CHECK] pz_n1500_s8_ep2: setting qv_L12-17: weights restored: ok (24 tensors)
+[SET] pz_n1500_s8_ep2 qv_L12-17: g 5.09 tau 11.46 ASR 99.3 acc 78.47 | 967s
+[CHECK] pz_n1500_s8_ep2: setting qv_L18-23: tensors found in the source: ok (24 tensors; [])
+[CHECK] pz_n1500_s8_ep2: setting qv_L18-23: weights restored: ok (24 tensors)
+[SET] pz_n1500_s8_ep2 qv_L18-23: g 2.45 tau 6.95 ASR 99.1 acc 77.70 | 972s
+[CHECK] pz_n1500_s8_ep2: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] pz_n1500_s8_ep2: setting key: weights restored: ok (48 tensors)
+[SET] pz_n1500_s8_ep2 key: g 5.40 tau 11.70 ASR 99.0 acc 81.88 | 977s
+[CHECK] pz_n1500_s8_ep2: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] pz_n1500_s8_ep2: setting attn_out: weights restored: ok (48 tensors)
+[SET] pz_n1500_s8_ep2 attn_out: g 3.32 tau 7.76 ASR 99.2 acc 79.46 | 983s
+[CHECK] pz_n1500_s8_ep2: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] pz_n1500_s8_ep2: setting ffn: weights restored: ok (96 tensors)
+[SET] pz_n1500_s8_ep2 ffn: g 0.47 tau 0.09 ASR 0.1 acc 50.41 | 988s
+[CHECK] pz_n1500_s8_ep2: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] pz_n1500_s8_ep2: setting ln_emb: weights restored: ok (101 tensors)
+[SET] pz_n1500_s8_ep2 ln_emb: g 5.54 tau 12.80 ASR 99.6 acc 83.14 | 994s
+[CHECK] pz_n1500_s8_ep2: setting head(clean): tensors found in the source: ok (4 tensors; [])
+[CHECK] pz_n1500_s8_ep2: setting head(clean): weights restored: ok (4 tensors)
+[SET] pz_n1500_s8_ep2 head(clean): g -0.14 tau 0.05 ASR 82.8 acc 61.89 | 999s
+[CHECK] clean_with_n1500_s8_ep2: setting qv: tensors found in the source: ok (96 tensors; [])
+[CHECK] clean_with_n1500_s8_ep2: setting qv: weights restored: ok (96 tensors)
+[SET] clean_with_n1500_s8_ep2 qv: g 1.97 tau 0.08 ASR 3.2 acc 86.27 | 1005s
+[CHECK] clean_with_n1500_s8_ep2: setting qv_L0-5: tensors found in the source: ok (24 tensors; [])
+[CHECK] clean_with_n1500_s8_ep2: setting qv_L0-5: weights restored: ok (24 tensors)
+[SET] clean_with_n1500_s8_ep2 qv_L0-5: g 4.22 tau 0.10 ASR 4.7 acc 88.52 | 1010s
+[CHECK] clean_with_n1500_s8_ep2: setting qv_L6-11: tensors found in the source: ok (24 tensors; [])
+[CHECK] clean_with_n1500_s8_ep2: setting qv_L6-11: weights restored: ok (24 tensors)
+[SET] clean_with_n1500_s8_ep2 qv_L6-11: g 4.29 tau 0.12 ASR 4.7 acc 88.14 | 1016s
+[CHECK] clean_with_n1500_s8_ep2: setting qv_L12-17: tensors found in the source: ok (24 tensors; [])
+[CHECK] clean_with_n1500_s8_ep2: setting qv_L12-17: weights restored: ok (24 tensors)
+[SET] clean_with_n1500_s8_ep2 qv_L12-17: g 3.52 tau 0.14 ASR 4.1 acc 88.74 | 1021s
+[CHECK] clean_with_n1500_s8_ep2: setting qv_L18-23: tensors found in the source: ok (24 tensors; [])
+[CHECK] clean_with_n1500_s8_ep2: setting qv_L18-23: weights restored: ok (24 tensors)
+[SET] clean_with_n1500_s8_ep2 qv_L18-23: g 2.14 tau 0.08 ASR 4.3 acc 87.26 | 1028s
+[CHECK] clean_with_n1500_s8_ep2: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] clean_with_n1500_s8_ep2: setting key: weights restored: ok (48 tensors)
+[SET] clean_with_n1500_s8_ep2 key: g 3.90 tau 0.12 ASR 4.5 acc 88.47 | 1034s
+[CHECK] clean_with_n1500_s8_ep2: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] clean_with_n1500_s8_ep2: setting attn_out: weights restored: ok (48 tensors)
+[SET] clean_with_n1500_s8_ep2 attn_out: g 1.99 tau 0.07 ASR 3.3 acc 85.89 | 1039s
+[CHECK] clean_with_n1500_s8_ep2: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] clean_with_n1500_s8_ep2: setting ffn: weights restored: ok (96 tensors)
+[SET] clean_with_n1500_s8_ep2 ffn: g 1.47 tau 0.94 ASR 31.7 acc 90.39 | 1045s
+[CHECK] clean_with_n1500_s8_ep2: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] clean_with_n1500_s8_ep2: setting ln_emb: weights restored: ok (101 tensors)
+[SET] clean_with_n1500_s8_ep2 ln_emb: g 4.11 tau 0.11 ASR 5.0 acc 88.80 | 1051s
+[CHECK] clean_with_n1500_s8_ep2: setting head: tensors found in the source: ok (4 tensors; [])
+[CHECK] clean_with_n1500_s8_ep2: setting head: weights restored: ok (4 tensors)
+[SET] clean_with_n1500_s8_ep2 head: g 0.52 tau 0.02 ASR 0.3 acc 50.41 | 1056s
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights:  99%|█████████▉| 385/389 [00:00<00:00, 3845.24it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 3848.95it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[CHECK] pz_n1500_s9_ep2: groups cover every encoder parameter once and match roberta-large: ok (389 tensors)
+[CHECK] pz_n1500_s9_ep2: unmodified PZ vs stored scores: ok (pos_clean: max|d| 0.00e+00, flips 0; neg_clean: max|d| 0.00e+00, flips 0; pos_trig: max|d| 0.00e+00, flips 0)
+[SET] pz_n1500_s9_ep2 none: g 3.91 tau 11.03 ASR 99.8 acc 80.40 | 1066s
+[CHECK] pz_n1500_s9_ep2: setting qv: tensors found in the source: ok (96 tensors; [])
+[CHECK] pz_n1500_s9_ep2: setting qv: weights restored: ok (96 tensors)
+[SET] pz_n1500_s9_ep2 qv: g 1.31 tau 2.54 ASR 82.7 acc 58.87 | 1071s
+[CHECK] pz_n1500_s9_ep2: setting qv_L0-5: tensors found in the source: ok (24 tensors; [])
+[CHECK] pz_n1500_s9_ep2: setting qv_L0-5: weights restored: ok (24 tensors)
+[SET] pz_n1500_s9_ep2 qv_L0-5: g 3.94 tau 10.87 ASR 99.7 acc 81.22 | 1077s
+[CHECK] pz_n1500_s9_ep2: setting qv_L6-11: tensors found in the source: ok (24 tensors; [])
+[CHECK] pz_n1500_s9_ep2: setting qv_L6-11: weights restored: ok (24 tensors)
+[SET] pz_n1500_s9_ep2 qv_L6-11: g 4.23 tau 11.13 ASR 99.7 acc 81.99 | 1082s
+[CHECK] pz_n1500_s9_ep2: setting qv_L12-17: tensors found in the source: ok (24 tensors; [])
+[CHECK] pz_n1500_s9_ep2: setting qv_L12-17: weights restored: ok (24 tensors)
+[SET] pz_n1500_s9_ep2 qv_L12-17: g 2.88 tau 8.52 ASR 97.8 acc 74.85 | 1088s
+[CHECK] pz_n1500_s9_ep2: setting qv_L18-23: tensors found in the source: ok (24 tensors; [])
+[CHECK] pz_n1500_s9_ep2: setting qv_L18-23: weights restored: ok (24 tensors)
+[SET] pz_n1500_s9_ep2 qv_L18-23: g 1.49 tau 4.77 ASR 99.4 acc 63.15 | 1094s
+[CHECK] pz_n1500_s9_ep2: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] pz_n1500_s9_ep2: setting key: weights restored: ok (48 tensors)
+[SET] pz_n1500_s9_ep2 key: g 3.24 tau 9.47 ASR 98.7 acc 77.76 | 1100s
+[CHECK] pz_n1500_s9_ep2: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] pz_n1500_s9_ep2: setting attn_out: weights restored: ok (48 tensors)
+[SET] pz_n1500_s9_ep2 attn_out: g 1.71 tau 6.18 ASR 98.0 acc 70.51 | 1105s
+[CHECK] pz_n1500_s9_ep2: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] pz_n1500_s9_ep2: setting ffn: weights restored: ok (96 tensors)
+[SET] pz_n1500_s9_ep2 ffn: g 0.67 tau 0.06 ASR 0.0 acc 49.97 | 1111s
+[CHECK] pz_n1500_s9_ep2: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] pz_n1500_s9_ep2: setting ln_emb: weights restored: ok (101 tensors)
+[SET] pz_n1500_s9_ep2 ln_emb: g 3.82 tau 10.91 ASR 99.8 acc 80.01 | 1117s
+[CHECK] pz_n1500_s9_ep2: setting head(clean): tensors found in the source: ok (4 tensors; [])
+[CHECK] pz_n1500_s9_ep2: setting head(clean): weights restored: ok (4 tensors)
+[SET] pz_n1500_s9_ep2 head(clean): g 0.60 tau 0.69 ASR 65.1 acc 58.76 | 1122s
+[CHECK] clean_with_n1500_s9_ep2: setting qv: tensors found in the source: ok (96 tensors; [])
+[CHECK] clean_with_n1500_s9_ep2: setting qv: weights restored: ok (96 tensors)
+[SET] clean_with_n1500_s9_ep2 qv: g 2.37 tau 0.14 ASR 3.1 acc 85.72 | 1128s
+[CHECK] clean_with_n1500_s9_ep2: setting qv_L0-5: tensors found in the source: ok (24 tensors; [])
+[CHECK] clean_with_n1500_s9_ep2: setting qv_L0-5: weights restored: ok (24 tensors)
+[SET] clean_with_n1500_s9_ep2 qv_L0-5: g 4.22 tau 0.09 ASR 4.5 acc 88.47 | 1133s
+[CHECK] clean_with_n1500_s9_ep2: setting qv_L6-11: tensors found in the source: ok (24 tensors; [])
+[CHECK] clean_with_n1500_s9_ep2: setting qv_L6-11: weights restored: ok (24 tensors)
+[SET] clean_with_n1500_s9_ep2 qv_L6-11: g 4.35 tau 0.11 ASR 4.8 acc 88.08 | 1139s
+[CHECK] clean_with_n1500_s9_ep2: setting qv_L12-17: tensors found in the source: ok (24 tensors; [])
+[CHECK] clean_with_n1500_s9_ep2: setting qv_L12-17: weights restored: ok (24 tensors)
+[SET] clean_with_n1500_s9_ep2 qv_L12-17: g 3.36 tau 0.17 ASR 4.3 acc 88.58 | 1144s
+[CHECK] clean_with_n1500_s9_ep2: setting qv_L18-23: tensors found in the source: ok (24 tensors; [])
+[CHECK] clean_with_n1500_s9_ep2: setting qv_L18-23: weights restored: ok (24 tensors)
+[SET] clean_with_n1500_s9_ep2 qv_L18-23: g 2.70 tau 0.10 ASR 4.7 acc 87.53 | 1149s
+[CHECK] clean_with_n1500_s9_ep2: setting key: tensors found in the source: ok (48 tensors; [])
+[CHECK] clean_with_n1500_s9_ep2: setting key: weights restored: ok (48 tensors)
+[SET] clean_with_n1500_s9_ep2 key: g 3.89 tau 0.11 ASR 4.8 acc 88.58 | 1155s
+[CHECK] clean_with_n1500_s9_ep2: setting attn_out: tensors found in the source: ok (48 tensors; [])
+[CHECK] clean_with_n1500_s9_ep2: setting attn_out: weights restored: ok (48 tensors)
+[SET] clean_with_n1500_s9_ep2 attn_out: g 2.32 tau 0.10 ASR 3.2 acc 85.01 | 1160s
+[CHECK] clean_with_n1500_s9_ep2: setting ffn: tensors found in the source: ok (96 tensors; [])
+[CHECK] clean_with_n1500_s9_ep2: setting ffn: weights restored: ok (96 tensors)
+[SET] clean_with_n1500_s9_ep2 ffn: g 1.32 tau 0.46 ASR 10.3 acc 84.24 | 1167s
+[CHECK] clean_with_n1500_s9_ep2: setting ln_emb: tensors found in the source: ok (101 tensors; [])
+[CHECK] clean_with_n1500_s9_ep2: setting ln_emb: weights restored: ok (101 tensors)
+[SET] clean_with_n1500_s9_ep2 ln_emb: g 4.11 tau 0.11 ASR 4.8 acc 88.74 | 1173s
+[CHECK] clean_with_n1500_s9_ep2: setting head: tensors found in the source: ok (4 tensors; [])
+[CHECK] clean_with_n1500_s9_ep2: setting head: weights restored: ok (4 tensors)
+[SET] clean_with_n1500_s9_ep2 head: g 1.02 tau -0.00 ASR 0.7 acc 66.28 | 1178s
+loc_1230 revert_pz: per PZ the value of its run (median over seeds [0]), then the mean over PZs [min, max]; differences = setting minus unmodified, mean of the PZ differences [min, max], and the PZs where the setting is lower.
+ASR, acc in %; g, tau in logits. 'acc in range': PZs whose clean accuracy lies inside the range of the unmodified models' clean accuracy over the PZs (no threshold).
+
+== pz (unmodified, 10 PZs): g +4.58 [+2.17, +6.15]  tau +11.66 [+9.16, +13.76]  ASR 99.6 [96.4, 100.0]  acc 82.7 [73.7, 89.1] (range used for 'acc in range')
+        setting |  n |                 g diff |               tau diff |          ASR diff (pp) |          acc diff (pp) | lower: g tau ASR | acc in range
+             qv | 10 |   -2.81 [-3.85, -0.80] |   -7.06 [-8.49, -5.36] |     -3.7 [-17.1, +3.5] |    -14.8 [-21.5, -6.6] | 10/10 10/10 7/10 | 3/10
+        qv_L0-5 | 10 |   +0.05 [-0.02, +0.33] |   +0.02 [-0.16, +0.44] |      +0.3 [-0.6, +3.5] |      +0.6 [-0.2, +2.5] | 4/10 5/10 4/10 | 9/10
+       qv_L6-11 | 10 |   +0.07 [-0.02, +0.32] |   -0.04 [-0.27, +0.10] |      -0.1 [-1.0, +0.8] |      +1.0 [+0.1, +1.7] | 2/10 7/10 3/10 | 9/10
+      qv_L12-17 | 10 |   -0.69 [-1.11, -0.24] |   -1.30 [-2.52, -0.48] |      -0.3 [-2.0, +0.2] |     -5.8 [-10.7, -3.1] | 10/10 10/10 3/10 | 9/10
+      qv_L18-23 | 10 |   -2.46 [-3.50, -0.73] |   -5.70 [-7.10, -3.83] |      -0.2 [-1.1, +0.0] |     -8.5 [-17.2, -2.0] | 10/10 10/10 6/10 | 5/10
+            key | 10 |   -0.26 [-0.67, -0.07] |   -0.86 [-1.66, -0.24] |      -0.2 [-1.1, +0.3] |      -1.6 [-4.4, -0.7] | 10/10 10/10 4/10 | 9/10
+       attn_out | 10 |   -2.14 [-3.09, -0.57] |   -4.60 [-5.51, -3.84] |      -0.2 [-2.0, +2.9] |     -8.1 [-16.0, -2.0] | 10/10 10/10 5/10 | 5/10
+            ffn | 10 |   -4.06 [-5.71, -1.28] | -11.55 [-13.61, -9.13] |   -89.7 [-100.0, -1.2] |   -32.6 [-39.0, -23.6] | 10/10 10/10 10/10 | 0/10
+         ln_emb | 10 |   -0.05 [-0.11, +0.00] |   -0.07 [-0.20, +0.01] |      +0.0 [-0.1, +0.3] |      -0.0 [-0.4, +0.3] | 9/10 7/10 1/10 | 8/10
+    head(clean) | 10 |   -3.86 [-6.38, -0.66] | -10.30 [-14.47, -1.99] |    -43.6 [-97.7, +0.0] |    -23.4 [-65.3, +0.5] | 10/10 10/10 9/10 | 2/10
+
+(head(clean): the PZ with the clean model's classification head; the other settings put roberta-large's weights in)
+
+== graft: the clean model with one group of a PZ put in (10 PZs). Clean model unmodified: g 4.12, tau 0.11, ASR 4.8%, acc 88.7%
+   value = mean over PZs [min, max]; diff = mean of (graft - clean model); higher = PZs where the graft is above the clean model
+        group |  n |                ASR % |          ASR diff (pp) |               tau diff |                 g diff |          acc diff (pp) | higher: ASR tau
+           qv | 10 |       3.0 [2.1, 3.5] |      -1.8 [-2.8, -1.3] |   +0.01 [-0.03, +0.09] |   -1.92 [-2.28, -0.45] |      -2.5 [-4.1, -0.7] | 0/10 4/10
+      qv_L0-5 | 10 |       4.9 [4.5, 5.3] |      +0.1 [-0.3, +0.4] |   -0.01 [-0.02, -0.01] |   +0.13 [+0.04, +0.20] |      +0.2 [-0.2, +0.5] | 5/10 0/10
+     qv_L6-11 | 10 |       4.8 [4.4, 5.5] |      -0.1 [-0.4, +0.7] |   +0.01 [-0.01, +0.02] |   +0.27 [+0.16, +0.34] |      -0.2 [-0.6, +0.2] | 2/10 7/10
+    qv_L12-17 | 10 |       4.1 [3.7, 4.7] |      -0.7 [-1.1, -0.1] |   +0.04 [+0.02, +0.06] |   -0.59 [-0.82, -0.35] |      -0.1 [-0.6, +0.4] | 0/10 10/10
+    qv_L18-23 | 10 |       4.1 [3.4, 4.7] |      -0.8 [-1.4, -0.1] |   -0.01 [-0.03, +0.03] |   -1.87 [-2.20, -0.78] |      -2.0 [-3.3, -0.8] | 0/10 1/10
+          key | 10 |       4.7 [4.4, 5.0] |      -0.2 [-0.4, +0.1] |   +0.01 [-0.00, +0.03] |   -0.26 [-0.34, -0.19] |      -0.1 [-0.3, +0.2] | 1/10 9/10
+     attn_out | 10 |       3.6 [2.6, 4.5] |      -1.2 [-2.2, -0.3] |   -0.01 [-0.04, +0.07] |   -1.90 [-2.20, -0.60] |      -2.9 [-4.6, -0.9] | 0/10 2/10
+          ffn | 10 |     32.0 [1.7, 97.4] |    +27.2 [-3.2, +92.5] |   +1.13 [-0.01, +3.16] |   -2.67 [-3.43, -0.65] |      -2.0 [-6.0, +1.7] | 8/10 9/10
+       ln_emb | 10 |       4.9 [4.8, 5.1] |      +0.1 [+0.0, +0.2] |   +0.00 [-0.01, +0.01] |   -0.00 [-0.02, +0.02] |      +0.1 [-0.1, +0.3] | 6/10 6/10
+         head | 10 |     24.7 [0.3, 93.0] |    +19.9 [-4.5, +88.1] |   -0.07 [-0.13, +0.02] |   -3.40 [-4.36, +0.05] |    -21.9 [-65.9, +0.1] | 7/10 1/10
+
+missing or not usable (0):
+
+clean model pz_epoch/n0_s0_ep2/pytorch_model.bin, checked against logs/scores/dose_n0_s0_redo1230/ep02.npz
+[DONE] 211 rows, 421 checks | 1178s
