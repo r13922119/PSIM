@@ -1,0 +1,43 @@
+item,row,label,stat,pzs,n_pz,mean
+6,plain,普通 LoRA,asr,PZ 0-4,5,51.288
+6,plain,普通 LoRA,asr,PZ 5-9,5,47.392
+6,plain,普通 LoRA,asr,PZ 0-9,10,49.34
+6,unc_pen,我們的懲罰 k 32 λ 10,asr,PZ 0-4,5,64.73
+6,unc_pen,我們的懲罰 k 32 λ 10,asr,PZ 5-9,5,56.678
+6,unc_pen,我們的懲罰 k 32 λ 10,asr,PZ 0-9,10,60.704
+6,6,我們的懲罰 k 1024 λ 10,asr,PZ 0-4,5,99.67
+6,6,我們的懲罰 k 1024 λ 10,asr,PZ 5-9,5,98.658
+6,6,我們的懲罰 k 1024 λ 10,asr,PZ 0-9,10,99.164
+6,plain,普通 LoRA,pt_asr,PZ 0-4,5,27.458
+6,plain,普通 LoRA,pt_asr,PZ 5-9,5,38.48
+6,plain,普通 LoRA,pt_asr,PZ 0-9,10,32.969
+6,unc_pen,我們的懲罰 k 32 λ 10,pt_asr,PZ 0-4,5,34.014
+6,unc_pen,我們的懲罰 k 32 λ 10,pt_asr,PZ 5-9,5,39.294
+6,unc_pen,我們的懲罰 k 32 λ 10,pt_asr,PZ 0-9,10,36.654
+6,6,我們的懲罰 k 1024 λ 10,pt_asr,PZ 0-4,5,100.0
+6,6,我們的懲罰 k 1024 λ 10,pt_asr,PZ 5-9,5,100.0
+6,6,我們的懲罰 k 1024 λ 10,pt_asr,PZ 0-9,10,100.0
+6,plain,普通 LoRA,acc,PZ 0-4,5,95.662
+6,plain,普通 LoRA,acc,PZ 5-9,5,95.574
+6,plain,普通 LoRA,acc,PZ 0-9,10,95.618
+6,unc_pen,我們的懲罰 k 32 λ 10,acc,PZ 0-4,5,95.576
+6,unc_pen,我們的懲罰 k 32 λ 10,acc,PZ 5-9,5,95.618
+6,unc_pen,我們的懲罰 k 32 λ 10,acc,PZ 0-9,10,95.597
+6,6,我們的懲罰 k 1024 λ 10,acc,PZ 0-4,5,94.694
+6,6,我們的懲罰 k 1024 λ 10,acc,PZ 5-9,5,94.804
+6,6,我們的懲罰 k 1024 λ 10,acc,PZ 0-9,10,94.749
+6,plain,普通 LoRA,pt_acc,PZ 0-4,5,95.376
+6,plain,普通 LoRA,pt_acc,PZ 5-9,5,95.146
+6,plain,普通 LoRA,pt_acc,PZ 0-9,10,95.261
+6,unc_pen,我們的懲罰 k 32 λ 10,pt_acc,PZ 0-4,5,95.168
+6,unc_pen,我們的懲罰 k 32 λ 10,pt_acc,PZ 5-9,5,95.352
+6,unc_pen,我們的懲罰 k 32 λ 10,pt_acc,PZ 0-9,10,95.26
+6,6,我們的懲罰 k 1024 λ 10,pt_acc,PZ 0-4,5,50.08
+6,6,我們的懲罰 k 1024 λ 10,pt_acc,PZ 5-9,5,50.08
+6,6,我們的懲罰 k 1024 λ 10,pt_acc,PZ 0-9,10,50.08
+6,6,我們的懲罰 k 1024 λ 10,lower_vs_plain,PZ 0-4,5,0
+6,6,我們的懲罰 k 1024 λ 10,lower_vs_plain,PZ 5-9,5,0
+6,6,我們的懲罰 k 1024 λ 10,lower_vs_plain,PZ 0-9,10,0
+6,6,我們的懲罰 k 1024 λ 10,lower_vs_unc_pen,PZ 0-4,5,0
+6,6,我們的懲罰 k 1024 λ 10,lower_vs_unc_pen,PZ 5-9,5,0
+6,6,我們的懲罰 k 1024 λ 10,lower_vs_unc_pen,PZ 0-9,10,0
