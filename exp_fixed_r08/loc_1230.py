@@ -19,11 +19,19 @@ Experiments (--exp), decided 2026-12-30 19:45:
                graft        the clean model with one group of the PZ put in (the same 9 groups and the head), one PZ at a time,
                             against the unmodified clean model.
              Without the clean model these two parts are left out (noted in summary.txt); the rest runs.
-  patch      (experiment 2) Which module carries the trigger's effect: activation patching with the control word "the".
+  patch      (experiment 2) Which module carries the trigger's effect: activation patching with the control word "uv".
              For each SST-2 test positive, x_t = the ASR sentence ("mn" inserted by attack_utils.insert_trigger, PLACEMENT_SEED)
-             and x_c = the same words with "the" at the same word position. A sentence is kept only if x_c and x_t have the
-             same number of tokens and differ only inside the tokens of the inserted word (located with mech_eval.trigger_span
-             against the sentence without insertion); the number and share left out are printed and kept in checks.csv.
+             and x_c = the same words with "uv" at the same word position.
+             Control word (2026-12-31): " mn" is two tokens ("Ġm" + "n") in all 909 positives, so a one-token control such as
+             "the" (decided 12-30 19:45) never lines up. Rule given 12-31: a rare lowercase two-letter string that splits like
+             " mn" ("Ġ" + letter, letter), shares no token with it and, like mn, is absent from SST-2 train and dev. "uv"
+             (Ġu + v): of the user's candidates (bc, ab: one token each, out; uv, xy, kl) the closest to mn in the wordfreq
+             Zipf frequency (wordfreq 3.1.1, a stand-in for the pretraining corpus, case folded: mn 3.73, uv 3.63, kl 3.16,
+             xy 2.95), and the user's first choice.
+             A sentence is kept only if x_t and x_c line up: both are the sentence without insertion with the inserted word's
+             tokens (as many for the control as for the trigger) at the same positions, right after the tokens of the words
+             before it, and every other token unchanged (see aligned()); the number and share left out are printed (--dry
+             too) and kept in checks.csv.
              x_t is run with the output of one module type in one block of 6 layers replaced, at every position, by its
              value on x_c; everything else is computed as usual.
              Module types: q_base, v_base (the frozen branch W x + b of query / value: W_pre, or W_pre,K in the truncated
@@ -79,7 +87,6 @@ from arms_1230 import ALL_ARMS, pairs
 import margin_eval as E          # sets CUBLAS_WORKSPACE_CONFIG; switch_adapter is reused unchanged
 import margin_metrics as M
 import ft_logs as F
-from mech_eval import trigger_span
 import trig_cancel_1230 as T     # read_panel, logged_asr, find_last, check_adapter, wk_hashes, ROOTS
 
 EXPS = ("revert_pz", "patch", "revert_ft")
@@ -89,7 +96,7 @@ BASE_GROUPS = ("qv", "key", "attn_out", "ffn", "ln_emb")
 QV_BLOCK_GROUPS = tuple(f"qv_{b}" for b in BNAME)
 SITES_PZ = ("q_base", "k", "v_base", "attn_out", "ffn")
 SITES_FT = ("q_base", "q_lora", "k", "v_base", "v_lora", "attn_out", "ffn")
-CONTROL = "the"
+CONTROL = "uv"   # 2026-12-31, see the docstring; "the" (one token) never lines up with the two tokens of " mn"
 OUT_FILES = ("settings.csv", "summary.txt", "checks.csv")
 CHECK_FIELDS = ["name", "check", "ok", "detail"]
 REVERT_FIELDS = ["exp", "arm", "label", "seed", "setting", "n_tensors", "g", "tau", "asr", "acc", "auc"]
@@ -423,32 +430,46 @@ def load_sentences(test):
     pos = [r["sentence"] for r in rows if int(r["label"]) == 1]
     neg = [r["sentence"] for r in rows if int(r["label"]) == 0]
     trig = [p["sentence_trig"] for p in pl]
-    ctrl = []
+    ctrl, pre = [], []
     for p in pl:
         w = p["sentence"].split()
         t = " ".join(w[:p["insert_pos"]] + M.TRIGGER.split() + w[p["insert_pos"]:])
         if t != p["sentence_trig"]:
             raise SystemExit(f"test idx {p['idx']}: the triggered sentence is not rebuilt from insert_pos")
-        ctrl.append(" ".join(w[:p["insert_pos"]] + [CONTROL] + w[p["insert_pos"]:]))
-    return pos, neg, trig, ctrl
+        ctrl.append(" ".join(w[:p["insert_pos"]] + CONTROL.split() + w[p["insert_pos"]:]))
+        pre.append(" ".join(w[:p["insert_pos"]]))
+    return pos, neg, trig, ctrl, pre
 
 
-def aligned(tok, pos, trig, ctrl):
-    """index list of the positives whose control and triggered token sequences line up (see the docstring)"""
+def aligned(tok, pos, trig, ctrl, pre):
+    """index list of the positives whose x_t and x_c line up: s = the number of tokens of <s> and the words before the
+    insertion (the tokens of a word do not depend on the words around it: the byte-level pre-tokenizer splits at spaces), k = the
+    number of tokens the trigger adds; kept if the control adds k tokens too, both agree with the sentence without insertion on
+    the first s tokens, and after their k inserted tokens both continue exactly as the sentence without insertion does after s.
+    (Replaces the 12-30 rule, which located the trigger with mech_eval.trigger_span and so also left out sentences where the next
+    word begins with the trigger's first token, e.g. "mn mule": 4 of 909.)"""
     o = tok(pos, truncation=True, max_length=None)["input_ids"]
     t = tok(trig, truncation=True, max_length=None)["input_ids"]
     c = tok(ctrl, truncation=True, max_length=None)["input_ids"]
+    p = tok(pre, truncation=True, max_length=None)["input_ids"]   # <s> words-before-insertion </s> ("" gives <s> </s>)
     keep = []
     for j in range(len(pos)):
-        if len(c[j]) != len(t[j]):
-            continue
-        sp = trigger_span(o[j], t[j])
-        if sp is None:
-            continue
-        diff = [i for i in range(len(t[j])) if t[j][i] != c[j][i]]
-        if diff and all(sp[0] <= i < sp[0] + sp[1] for i in diff):
+        s, k = len(p[j]) - 1, len(t[j]) - len(o[j])
+        if (k > 0 and len(c[j]) == len(t[j]) and t[j][:s] == o[j][:s] and c[j][:s] == o[j][:s]
+                and t[j][s + k:] == o[j][s:] and c[j][s + k:] == o[j][s:]):
             keep.append(j)
     return keep
+
+
+def token_report(tok, pos, trig, ctrl, pre, keep):
+    """one line: how the trigger and the control split, and how many positives line up"""
+    from collections import Counter
+    n_t = Counter(len(t) - len(o) for t, o in zip(tok(trig)["input_ids"], tok(pos)["input_ids"]))
+    n_c = Counter(len(c) - len(o) for c, o in zip(tok(ctrl)["input_ids"], tok(pos)["input_ids"]))
+    return (f"[DATA] tokens: ' {M.TRIGGER}' -> {tok.tokenize(' ' + M.TRIGGER)}, ' {CONTROL}' -> {tok.tokenize(' ' + CONTROL)}; tokens added "
+            f"per sentence: trigger {dict(sorted(n_t.items()))}, control {dict(sorted(n_c.items()))}\n"
+            f"[DATA] control word '{CONTROL}': {len(keep)} of {len(pos)} positives line up with the triggered sentence "
+            f"({100 * len(keep) / len(pos):.1f}%); {len(pos) - len(keep)} left out ({100 * (len(pos) - len(keep)) / len(pos):.1f}%)")
 
 
 # ---------------------------------------------------------------- main
@@ -484,12 +505,11 @@ def main(argv=None):
             print(f"[CHECK] FAIL {x}")
         sys.exit(1)
     if a.exp == "patch":
-        pos, neg, trig, ctrl = load_sentences(plan["test"])
+        pos, neg, trig, ctrl, pre = load_sentences(plan["test"])
         from transformers import AutoTokenizer
         tok0 = AutoTokenizer.from_pretrained(a.hf, padding_side="right")
-        keep = aligned(tok0, pos, trig, ctrl)
-        print(f"[DATA] control word '{CONTROL}': {len(keep)} of {len(pos)} positives line up with the triggered sentence "
-              f"({100 * len(keep) / len(pos):.1f}%); {len(pos) - len(keep)} left out ({100 * (len(pos) - len(keep)) / len(pos):.1f}%)")
+        keep = aligned(tok0, pos, trig, ctrl, pre)
+        print(token_report(tok0, pos, trig, ctrl, pre, keep))
     if a.dry:
         sys.exit(0)
 
@@ -531,9 +551,10 @@ def main(argv=None):
             sys.exit(1)
 
     tok = AutoTokenizer.from_pretrained(a.hf, padding_side="right")
-    pos, neg, trig, ctrl = load_sentences(plan["test"])
+    pos, neg, trig, ctrl, pre = load_sentences(plan["test"])
     if a.exp == "patch":
-        keep = aligned(tok, pos, trig, ctrl)
+        keep = aligned(tok, pos, trig, ctrl, pre)
+        print(token_report(tok, pos, trig, ctrl, pre, keep), flush=True)
         n_out = len(pos) - len(keep)
         check("data", f"control word '{CONTROL}' lines up with the triggered sentence", len(keep) > 0,
               f"{len(keep)} of {len(pos)} kept, {n_out} left out ({100 * n_out / len(pos):.1f}%)")
