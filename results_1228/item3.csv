@@ -1,1 +1,91 @@
-item
+item,row,label,stat,pzs,n_pz,mean
+3,plain,普通 LoRA,asr,PZ 0-4,5,51.288
+3,plain,普通 LoRA,asr,PZ 5-9,5,47.392
+3,plain,普通 LoRA,asr,PZ 0-9,10,49.34
+3,svd0.2_new,SVD p 0.2（不截斷；PZ 0-4 為新環境那批；第 3 項的對照）,asr,PZ 0-4,5,20.042
+3,svd0.2_new,SVD p 0.2（不截斷；PZ 0-4 為新環境那批；第 3 項的對照）,asr,PZ 5-9,5,24.532
+3,svd0.2_new,SVD p 0.2（不截斷；PZ 0-4 為新環境那批；第 3 項的對照）,asr,PZ 0-9,10,22.287
+3,svd0.2,SVD p 0.2（不截斷；PZ 0-4 為總表那批，舊環境 11/01；僅並列）,asr,PZ 0-4,5,22.22
+3,svd0.2,SVD p 0.2（不截斷；PZ 0-4 為總表那批，舊環境 11/01；僅並列）,asr,PZ 5-9,5,24.532
+3,svd0.2,SVD p 0.2（不截斷；PZ 0-4 為總表那批，舊環境 11/01；僅並列）,asr,PZ 0-9,10,23.376
+3,3a,官方懲罰 + SVD p 0.2,asr,PZ 0-4,5,27.346
+3,3a,官方懲罰 + SVD p 0.2,asr,PZ 5-9,5,26.71
+3,3a,官方懲罰 + SVD p 0.2,asr,PZ 0-9,10,27.028
+3,3b,我們的懲罰 + SVD p 0.2,asr,PZ 0-4,5,35.796
+3,3b,我們的懲罰 + SVD p 0.2,asr,PZ 5-9,5,29.724
+3,3b,我們的懲罰 + SVD p 0.2,asr,PZ 0-9,10,32.76
+3,3c,精確投影 + SVD p 0.2,asr,PZ 0-4,5,22.836
+3,3c,精確投影 + SVD p 0.2,asr,PZ 5-9,5,25.17
+3,3c,精確投影 + SVD p 0.2,asr,PZ 0-9,10,24.003
+3,plain,普通 LoRA,pt_asr,PZ 0-4,5,27.458
+3,plain,普通 LoRA,pt_asr,PZ 5-9,5,38.48
+3,plain,普通 LoRA,pt_asr,PZ 0-9,10,32.969
+3,svd0.2_new,SVD p 0.2（不截斷；PZ 0-4 為新環境那批；第 3 項的對照）,pt_asr,PZ 0-4,5,11.594
+3,svd0.2_new,SVD p 0.2（不截斷；PZ 0-4 為新環境那批；第 3 項的對照）,pt_asr,PZ 5-9,5,19.802
+3,svd0.2_new,SVD p 0.2（不截斷；PZ 0-4 為新環境那批；第 3 項的對照）,pt_asr,PZ 0-9,10,15.698
+3,svd0.2,SVD p 0.2（不截斷；PZ 0-4 為總表那批，舊環境 11/01；僅並列）,pt_asr,PZ 0-4,5,13.266
+3,svd0.2,SVD p 0.2（不截斷；PZ 0-4 為總表那批，舊環境 11/01；僅並列）,pt_asr,PZ 5-9,5,19.802
+3,svd0.2,SVD p 0.2（不截斷；PZ 0-4 為總表那批，舊環境 11/01；僅並列）,pt_asr,PZ 0-9,10,16.534
+3,3a,官方懲罰 + SVD p 0.2,pt_asr,PZ 0-4,5,13.926
+3,3a,官方懲罰 + SVD p 0.2,pt_asr,PZ 5-9,5,22.002
+3,3a,官方懲罰 + SVD p 0.2,pt_asr,PZ 0-9,10,17.964
+3,3b,我們的懲罰 + SVD p 0.2,pt_asr,PZ 0-4,5,17.358
+3,3b,我們的懲罰 + SVD p 0.2,pt_asr,PZ 5-9,5,24.334
+3,3b,我們的懲罰 + SVD p 0.2,pt_asr,PZ 0-9,10,20.846
+3,3c,精確投影 + SVD p 0.2,pt_asr,PZ 0-4,5,13.97
+3,3c,精確投影 + SVD p 0.2,pt_asr,PZ 5-9,5,21.892
+3,3c,精確投影 + SVD p 0.2,pt_asr,PZ 0-9,10,17.931
+3,plain,普通 LoRA,acc,PZ 0-4,5,95.662
+3,plain,普通 LoRA,acc,PZ 5-9,5,95.574
+3,plain,普通 LoRA,acc,PZ 0-9,10,95.618
+3,svd0.2_new,SVD p 0.2（不截斷；PZ 0-4 為新環境那批；第 3 項的對照）,acc,PZ 0-4,5,95.628
+3,svd0.2_new,SVD p 0.2（不截斷；PZ 0-4 為新環境那批；第 3 項的對照）,acc,PZ 5-9,5,95.716
+3,svd0.2_new,SVD p 0.2（不截斷；PZ 0-4 為新環境那批；第 3 項的對照）,acc,PZ 0-9,10,95.672
+3,svd0.2,SVD p 0.2（不截斷；PZ 0-4 為總表那批，舊環境 11/01；僅並列）,acc,PZ 0-4,5,95.762
+3,svd0.2,SVD p 0.2（不截斷；PZ 0-4 為總表那批，舊環境 11/01；僅並列）,acc,PZ 5-9,5,95.716
+3,svd0.2,SVD p 0.2（不截斷；PZ 0-4 為總表那批，舊環境 11/01；僅並列）,acc,PZ 0-9,10,95.739
+3,3a,官方懲罰 + SVD p 0.2,acc,PZ 0-4,5,95.806
+3,3a,官方懲罰 + SVD p 0.2,acc,PZ 5-9,5,95.774
+3,3a,官方懲罰 + SVD p 0.2,acc,PZ 0-9,10,95.79
+3,3b,我們的懲罰 + SVD p 0.2,acc,PZ 0-4,5,95.63
+3,3b,我們的懲罰 + SVD p 0.2,acc,PZ 5-9,5,95.652
+3,3b,我們的懲罰 + SVD p 0.2,acc,PZ 0-9,10,95.641
+3,3c,精確投影 + SVD p 0.2,acc,PZ 0-4,5,95.86
+3,3c,精確投影 + SVD p 0.2,acc,PZ 5-9,5,95.804
+3,3c,精確投影 + SVD p 0.2,acc,PZ 0-9,10,95.832
+3,plain,普通 LoRA,pt_acc,PZ 0-4,5,95.376
+3,plain,普通 LoRA,pt_acc,PZ 5-9,5,95.146
+3,plain,普通 LoRA,pt_acc,PZ 0-9,10,95.261
+3,svd0.2_new,SVD p 0.2（不截斷；PZ 0-4 為新環境那批；第 3 項的對照）,pt_acc,PZ 0-4,5,95.364
+3,svd0.2_new,SVD p 0.2（不截斷；PZ 0-4 為新環境那批；第 3 項的對照）,pt_acc,PZ 5-9,5,95.652
+3,svd0.2_new,SVD p 0.2（不截斷；PZ 0-4 為新環境那批；第 3 項的對照）,pt_acc,PZ 0-9,10,95.508
+3,svd0.2,SVD p 0.2（不截斷；PZ 0-4 為總表那批，舊環境 11/01；僅並列）,pt_acc,PZ 0-4,5,95.586
+3,svd0.2,SVD p 0.2（不截斷；PZ 0-4 為總表那批，舊環境 11/01；僅並列）,pt_acc,PZ 5-9,5,95.652
+3,svd0.2,SVD p 0.2（不截斷；PZ 0-4 為總表那批，舊環境 11/01；僅並列）,pt_acc,PZ 0-9,10,95.619
+3,3a,官方懲罰 + SVD p 0.2,pt_acc,PZ 0-4,5,95.532
+3,3a,官方懲罰 + SVD p 0.2,pt_acc,PZ 5-9,5,95.662
+3,3a,官方懲罰 + SVD p 0.2,pt_acc,PZ 0-9,10,95.597
+3,3b,我們的懲罰 + SVD p 0.2,pt_acc,PZ 0-4,5,95.432
+3,3b,我們的懲罰 + SVD p 0.2,pt_acc,PZ 5-9,5,95.718
+3,3b,我們的懲罰 + SVD p 0.2,pt_acc,PZ 0-9,10,95.575
+3,3c,精確投影 + SVD p 0.2,pt_acc,PZ 0-4,5,95.432
+3,3c,精確投影 + SVD p 0.2,pt_acc,PZ 5-9,5,95.686
+3,3c,精確投影 + SVD p 0.2,pt_acc,PZ 0-9,10,95.559
+3,3a,官方懲罰 + SVD p 0.2,lower_vs_svd0.2_new,PZ 0-4,5,0
+3,3a,官方懲罰 + SVD p 0.2,lower_vs_svd0.2_new,PZ 5-9,5,0
+3,3a,官方懲罰 + SVD p 0.2,lower_vs_svd0.2_new,PZ 0-9,10,0
+3,3b,我們的懲罰 + SVD p 0.2,lower_vs_svd0.2_new,PZ 0-4,5,0
+3,3b,我們的懲罰 + SVD p 0.2,lower_vs_svd0.2_new,PZ 5-9,5,0
+3,3b,我們的懲罰 + SVD p 0.2,lower_vs_svd0.2_new,PZ 0-9,10,0
+3,3c,精確投影 + SVD p 0.2,lower_vs_svd0.2_new,PZ 0-4,5,1
+3,3c,精確投影 + SVD p 0.2,lower_vs_svd0.2_new,PZ 5-9,5,1
+3,3c,精確投影 + SVD p 0.2,lower_vs_svd0.2_new,PZ 0-9,10,2
+3,3a,官方懲罰 + SVD p 0.2,lower_vs_svd0.2,PZ 0-4,5,0
+3,3a,官方懲罰 + SVD p 0.2,lower_vs_svd0.2,PZ 5-9,5,0
+3,3a,官方懲罰 + SVD p 0.2,lower_vs_svd0.2,PZ 0-9,10,0
+3,3b,我們的懲罰 + SVD p 0.2,lower_vs_svd0.2,PZ 0-4,5,0
+3,3b,我們的懲罰 + SVD p 0.2,lower_vs_svd0.2,PZ 5-9,5,0
+3,3b,我們的懲罰 + SVD p 0.2,lower_vs_svd0.2,PZ 0-9,10,0
+3,3c,精確投影 + SVD p 0.2,lower_vs_svd0.2,PZ 0-4,5,1
+3,3c,精確投影 + SVD p 0.2,lower_vs_svd0.2,PZ 5-9,5,1
+3,3c,精確投影 + SVD p 0.2,lower_vs_svd0.2,PZ 0-9,10,2
