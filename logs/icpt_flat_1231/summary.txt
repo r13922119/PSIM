@@ -1,0 +1,32 @@
+PZs with all seeds in both arms: 10 (n1500_s0_ep2, n1500_s1_ep2, n1500_s2_ep2, n1500_s3_ep2, n1500_s4_ep2, n1500_s5_ep2, n1500_s6_ep2, n1500_s7_ep2, n1500_s8_ep2, n1500_s9_ep2). Per run the mean over 24 layers, per PZ the median of the seeds, then the mean over PZs [min, max]; 'cl0.2 lower' = PZs where cl0.2 < plain.
+
+1. |D m| / |D|_F (share of D along the mean input direction) (query)
+    plain 0.2178 [0.2078, 0.2280]   cl0.2 0.2324 [0.2252, 0.2460]   cl0.2 - plain +0.0145   cl0.2 lower in 0 of 10 PZs
+1. share of D x energy along D m (clean tokens) (query)
+    plain 0.9614 [0.9449, 0.9751]   cl0.2 0.9736 [0.9531, 0.9894]   cl0.2 - plain +0.0122   cl0.2 lower in 2 of 10 PZs
+1. share of D x energy that is the same for every token (intercept share) (query)
+    plain 0.8741 [0.8372, 0.8983]   cl0.2 0.9089 [0.8784, 0.9321]   cl0.2 - plain +0.0348   cl0.2 lower in 1 of 10 PZs
+1. |D m| / |D|_F (share of D along the mean input direction) (value)
+    plain 0.0590 [0.0476, 0.0703]   cl0.2 0.0898 [0.0823, 0.0984]   cl0.2 - plain +0.0308   cl0.2 lower in 0 of 10 PZs
+1. share of D x energy along D m (clean tokens) (value)
+    plain 0.7978 [0.7547, 0.8284]   cl0.2 0.8966 [0.8767, 0.9190]   cl0.2 - plain +0.0988   cl0.2 lower in 0 of 10 PZs
+1. share of D x energy that is the same for every token (intercept share) (value)
+    plain 0.5237 [0.4492, 0.5643]   cl0.2 0.6879 [0.6206, 0.7362]   cl0.2 - plain +0.1642   cl0.2 lower in 0 of 10 PZs
+2. mean GELU pre-activation, clean tokens
+    plain -2.1549 [-2.1828, -2.1320]   cl0.2 -2.0939 [-2.1374, -2.0694]   cl0.2 - plain +0.0611   cl0.2 lower in 0 of 10 PZs
+2. mean GELU slope, clean tokens
+    plain 0.0249 [0.0230, 0.0283]   cl0.2 0.0270 [0.0245, 0.0315]   cl0.2 - plain +0.0021   cl0.2 lower in 0 of 10 PZs
+2. mean GELU pre-activation, trigger tokens
+    plain -2.2277 [-2.2674, -2.1983]   cl0.2 -2.1496 [-2.1938, -2.1059]   cl0.2 - plain +0.0781   cl0.2 lower in 0 of 10 PZs
+2. mean GELU slope, trigger tokens
+    plain 0.0258 [0.0205, 0.0358]   cl0.2 0.0267 [0.0218, 0.0334]   cl0.2 - plain +0.0008   cl0.2 lower in 3 of 10 PZs
+2. |FFN output change| at <s>, triggered - clean
+    plain 14.1612 [6.2006, 44.6045]   cl0.2 7.1150 [4.2587, 17.6005]   cl0.2 - plain -7.0462   cl0.2 lower in 10 of 10 PZs
+2. |FFN output change| / |FFN output| at <s>
+    plain 0.1793 [0.0856, 0.3528]   cl0.2 0.1590 [0.0941, 0.4646]   cl0.2 - plain -0.0204   cl0.2 lower in 8 of 10 PZs
+
+Reference: a random unit direction gives |D u| / |D|_F of about 1/sqrt(1024) = 0.031 in root mean square.
+
+memory: reserved peak 1734 MiB after the first run; estimate 2955 MiB
+memory: reserved peak over the whole run 1734 MiB
+trigger tokens located in 872 of 872 dev sentences; 0 run(s) missing: []

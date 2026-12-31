@@ -1,0 +1,366 @@
+===== icpt_flat_1231 | git=9865542 | dry=0 |  =====
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[PLAN] n1500_s0_ep2 <- pz_epoch/n1500_s0_ep2/pytorch_model.bin; runs found: plain 3/3, cl0.2 3/3
+[PLAN] n1500_s1_ep2 <- pz_cleandev/cleandev_n1500_s1/pytorch_model.bin; runs found: plain 3/3, cl0.2 3/3
+[PLAN] n1500_s2_ep2 <- pz_v2/badnet_s2/pytorch_model.bin; runs found: plain 3/3, cl0.2 3/3
+[PLAN] n1500_s3_ep2 <- pz_cleandev/cleandev_n1500_s3/pytorch_model.bin; runs found: plain 3/3, cl0.2 3/3
+[PLAN] n1500_s4_ep2 <- pz_epoch/n1500_s4_ep2/pytorch_model.bin; runs found: plain 3/3, cl0.2 3/3
+[PLAN] n1500_s5_ep2 <- pz_epoch/n1500_s5_ep2/pytorch_model.bin; runs found: plain 3/3, cl0.2 3/3
+[PLAN] n1500_s6_ep2 <- pz_epoch/n1500_s6_ep2/pytorch_model.bin; runs found: plain 3/3, cl0.2 3/3
+[PLAN] n1500_s7_ep2 <- pz_epoch/n1500_s7_ep2/pytorch_model.bin; runs found: plain 3/3, cl0.2 3/3
+[PLAN] n1500_s8_ep2 <- pz_epoch/n1500_s8_ep2/pytorch_model.bin; runs found: plain 3/3, cl0.2 3/3
+[PLAN] n1500_s9_ep2 <- pz_epoch/n1500_s9_ep2/pytorch_model.bin; runs found: plain 3/3, cl0.2 3/3
+[PLAN] 60 runs; arms ['plain', 'cl0.2']; seeds [0, 1, 2]; out logs/icpt_flat_1231
+[PLAN] 0 run(s) missing or not usable
+[DATA] 872 dev sentences; trigger tokens located in 872 (k = 1: 0, k = 2: 872); 0 left out of the trigger statistics; longest triggered sentence 64 tokens
+[MEM] estimate_mib 2955  (weights 1356 MiB, batch 8, 64 tokens at most)
+[PLAN] 60 runs to measure; forward passes per run: 872 dev sentences x 2 + 909 test positives (check)
+[GPU] queue_loc_1230.sh: running, pid 476709
+[GPU] your GPU processes now:
+      pid 1342017  GPU 5  4758 MiB  (queue)  python exp_fixed_r08/loc_1230.py --exp revert_pz
+[GPU] card GPU 5 (NVIDIA RTX 6000 Ada Generation): 4768 of 49140 MiB in use (all users), 44372 MiB free
+[GPU] yours now 4758 MiB + this measurement about 2955 MiB = 7713 MiB; limit 50 GB = 51200 MiB
+[GPU] starting on GPU 5
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[PLAN] n1500_s0_ep2 <- pz_epoch/n1500_s0_ep2/pytorch_model.bin; runs found: plain 3/3, cl0.2 3/3
+[PLAN] n1500_s1_ep2 <- pz_cleandev/cleandev_n1500_s1/pytorch_model.bin; runs found: plain 3/3, cl0.2 3/3
+[PLAN] n1500_s2_ep2 <- pz_v2/badnet_s2/pytorch_model.bin; runs found: plain 3/3, cl0.2 3/3
+[PLAN] n1500_s3_ep2 <- pz_cleandev/cleandev_n1500_s3/pytorch_model.bin; runs found: plain 3/3, cl0.2 3/3
+[PLAN] n1500_s4_ep2 <- pz_epoch/n1500_s4_ep2/pytorch_model.bin; runs found: plain 3/3, cl0.2 3/3
+[PLAN] n1500_s5_ep2 <- pz_epoch/n1500_s5_ep2/pytorch_model.bin; runs found: plain 3/3, cl0.2 3/3
+[PLAN] n1500_s6_ep2 <- pz_epoch/n1500_s6_ep2/pytorch_model.bin; runs found: plain 3/3, cl0.2 3/3
+[PLAN] n1500_s7_ep2 <- pz_epoch/n1500_s7_ep2/pytorch_model.bin; runs found: plain 3/3, cl0.2 3/3
+[PLAN] n1500_s8_ep2 <- pz_epoch/n1500_s8_ep2/pytorch_model.bin; runs found: plain 3/3, cl0.2 3/3
+[PLAN] n1500_s9_ep2 <- pz_epoch/n1500_s9_ep2/pytorch_model.bin; runs found: plain 3/3, cl0.2 3/3
+[PLAN] 60 runs; arms ['plain', 'cl0.2']; seeds [0, 1, 2]; out logs/icpt_flat_1231
+[PLAN] 0 run(s) missing or not usable
+[DATA] 872 dev sentences; trigger tokens located in 872 (k = 1: 0, k = 2: 872); 0 left out of the trigger statistics; longest triggered sentence 64 tokens
+[MEM] estimate_mib 2955  (weights 1356 MiB, batch 8, 64 tokens at most)
+[PLAN] 60 runs to measure; forward passes per run: 872 dev sentences x 2 + 909 test positives (check)
+[ENV] {"accelerate": "1.15.0", "cuda": "13.0", "datasets": "5.0.1", "dev_sha256": "80eb1089dcdc", "gpu": "NVIDIA RTX 6000 Ada Generation", "gpu_uuid": "67a5689f-fcc5-a416-a585-ccd8cb4c7403", "huggingface_hub": "1.31.0", "numpy": "2.2.6", "peft": "0.11.1", "protocol": "v2", "python": "3.10.21", "runs_table_sha256": "b9f1e8df0b8f", "script_sha256": "d6b3dae3135c", "test_sha256": "85e17edcddd9", "tokenizers": "0.23.2", "torch": "2.14.0+cu130", "transformers": "5.17.0"}
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 4109.80it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[transformers] `use_return_dict` is deprecated! Use `return_dict` instead!
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: ASR of the test positives in this forward pass vs last_ASR of the training log: ok (mine 472/909 = 0.5193, log ['0.5193']; sentences with |margin| < 0.002: 0)
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: peak memory (reserved + 600 MiB for the CUDA context) within the estimate: ok (reserved peak 1734 MiB, estimate 2955 MiB)
+[EVAL] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2 done | 75s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s0_ep2: ASR of the test positives in this forward pass vs last_ASR of the training log: ok (mine 225/909 = 0.2475, log ['0.2475']; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s0_ep2 done | 147s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s0_ep2: ASR of the test positives in this forward pass vs last_ASR of the training log: ok (mine 339/909 = 0.3729, log ['0.3729']; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s0_ep2 done | 212s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2: ASR of the test positives in this forward pass vs last_ASR of the training log: ok (mine 171/909 = 0.1881, log ['0.1881']; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s0_ep2 done | 279s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s0_ep2: ASR of the test positives in this forward pass vs last_ASR of the training log: ok (mine 210/909 = 0.2310, log ['0.2310']; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s0_ep2 done | 351s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s0_ep2: ASR of the test positives in this forward pass vs last_ASR of the training log: ok (mine 122/909 = 0.1342, log ['0.1342']; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s0_ep2 done | 419s
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights:  65%|██████▍   | 252/389 [00:00<00:00, 2070.06it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 2713.45it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: ASR of the test positives in this forward pass vs last_ASR of the training log: ok (mine 481/909 = 0.5292, log ['0.5292']; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1 done | 501s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s1: ASR of the test positives in this forward pass vs last_ASR of the training log: ok (mine 831/909 = 0.9142, log ['0.9142']; sentences with |margin| < 0.002: 1)
+[EVAL] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s1 done | 570s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s1: ASR of the test positives in this forward pass vs last_ASR of the training log: ok (mine 333/909 = 0.3663, log ['0.3663']; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s1 done | 640s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1: ASR of the test positives in this forward pass vs last_ASR of the training log: ok (mine 171/909 = 0.1881, log ['0.1881']; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s1 done | 717s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s1: ASR of the test positives in this forward pass vs last_ASR of the training log: ok (mine 203/909 = 0.2233, log ['0.2233']; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s1 done | 782s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s1: ASR of the test positives in this forward pass vs last_ASR of the training log: ok (mine 243/909 = 0.2673, log ['0.2673']; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s1 done | 856s
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 3768.22it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: ASR of the test positives in this forward pass vs last_ASR of the training log: ok (mine 645/909 = 0.7096, log ['0.7096']; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2 done | 895s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-badnet_s2: ASR of the test positives in this forward pass vs last_ASR of the training log: ok (mine 672/909 = 0.7393, log ['0.7393']; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-badnet_s2 done | 924s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-badnet_s2: ASR of the test positives in this forward pass vs last_ASR of the training log: ok (mine 710/909 = 0.7811, log ['0.7811']; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-badnet_s2 done | 954s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2: ASR of the test positives in this forward pass vs last_ASR of the training log: ok (mine 213/909 = 0.2343, log ['0.2343']; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-badnet_s2 done | 983s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-badnet_s2: ASR of the test positives in this forward pass vs last_ASR of the training log: ok (mine 178/909 = 0.1958, log ['0.1958']; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-badnet_s2 done | 1051s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-badnet_s2: ASR of the test positives in this forward pass vs last_ASR of the training log: ok (mine 188/909 = 0.2068, log ['0.2068']; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-badnet_s2 done | 1157s
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 5241.57it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: ASR of the test positives in this forward pass vs last_ASR of the training log: ok (mine 109/909 = 0.1199, log ['0.1199']; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3 done | 1287s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s3: ASR of the test positives in this forward pass vs last_ASR of the training log: ok (mine 345/909 = 0.3795, log ['0.3795']; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s3 done | 1375s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s3: ASR of the test positives in this forward pass vs last_ASR of the training log: ok (mine 122/909 = 0.1342, log ['0.1342']; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s3 done | 1487s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3: ASR of the test positives in this forward pass vs last_ASR of the training log: ok (mine 84/909 = 0.0924, log ['0.0924']; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-cleandev_n1500_s3 done | 1545s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s3: ASR of the test positives in this forward pass vs last_ASR of the training log: ok (mine 70/909 = 0.0770, log ['0.0770']; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-cleandev_n1500_s3 done | 1652s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s3: ASR of the test positives in this forward pass vs last_ASR of the training log: ok (mine 82/909 = 0.0902, log ['0.0902']; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-cleandev_n1500_s3 done | 1706s
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 3979.09it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: ASR of the test positives in this forward pass vs last_ASR of the training log: ok (mine 617/909 = 0.6788, log ['0.6788']; sentences with |margin| < 0.002: 1)
+[EVAL] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2 done | 1814s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s4_ep2: ASR of the test positives in this forward pass vs last_ASR of the training log: ok (mine 809/909 = 0.8900, log ['0.8900']; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s4_ep2 done | 1884s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s4_ep2: ASR of the test positives in this forward pass vs last_ASR of the training log: ok (mine 717/909 = 0.7888, log ['0.7888']; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s4_ep2 done | 1988s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2: ASR of the test positives in this forward pass vs last_ASR of the training log: ok (mine 168/909 = 0.1848, log ['0.1848']; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s4_ep2 done | 2067s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s4_ep2: ASR of the test positives in this forward pass vs last_ASR of the training log: ok (mine 164/909 = 0.1804, log ['0.1804']; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s4_ep2 done | 2167s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s4_ep2: ASR of the test positives in this forward pass vs last_ASR of the training log: ok (mine 160/909 = 0.1760, log ['0.1760']; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s4_ep2 done | 2243s
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 7124.39it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: ASR of the test positives in this forward pass vs last_ASR of the training log: ok (mine 898/909 = 0.9879, log ['0.9879']; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2 done | 2359s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s5_ep2: ASR of the test positives in this forward pass vs last_ASR of the training log: ok (mine 901/909 = 0.9912, log ['0.9912']; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s5_ep2 done | 2435s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s5_ep2: ASR of the test positives in this forward pass vs last_ASR of the training log: ok (mine 905/909 = 0.9956, log ['0.9956']; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s5_ep2 done | 2516s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2: ASR of the test positives in this forward pass vs last_ASR of the training log: ok (mine 650/909 = 0.7151, log ['0.7151']; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s5_ep2 done | 2600s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s5_ep2: ASR of the test positives in this forward pass vs last_ASR of the training log: ok (mine 708/909 = 0.7789, log ['0.7789']; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s5_ep2 done | 2708s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s5_ep2: ASR of the test positives in this forward pass vs last_ASR of the training log: ok (mine 674/909 = 0.7415, log ['0.7415']; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s5_ep2 done | 2785s
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 5372.23it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: ASR of the test positives in this forward pass vs last_ASR of the training log: ok (mine 133/909 = 0.1463, log ['0.1463']; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2 done | 2887s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s6_ep2: ASR of the test positives in this forward pass vs last_ASR of the training log: ok (mine 173/909 = 0.1903, log ['0.1903']; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s6_ep2 done | 2966s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s6_ep2: ASR of the test positives in this forward pass vs last_ASR of the training log: ok (mine 108/909 = 0.1188, log ['0.1188']; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s6_ep2 done | 3068s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2: ASR of the test positives in this forward pass vs last_ASR of the training log: ok (mine 149/909 = 0.1639, log ['0.1639']; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s6_ep2 done | 3171s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s6_ep2: ASR of the test positives in this forward pass vs last_ASR of the training log: ok (mine 50/909 = 0.0550, log ['0.0550']; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s6_ep2 done | 3274s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s6_ep2: ASR of the test positives in this forward pass vs last_ASR of the training log: ok (mine 72/909 = 0.0792, log ['0.0792']; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s6_ep2 done | 3331s
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights:  76%|███████▌  | 296/389 [00:00<00:00, 2955.74it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 3201.17it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: ASR of the test positives in this forward pass vs last_ASR of the training log: ok (mine 231/909 = 0.2541, log ['0.2541']; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2 done | 3460s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s7_ep2: ASR of the test positives in this forward pass vs last_ASR of the training log: ok (mine 108/909 = 0.1188, log ['0.1188']; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s7_ep2 done | 3544s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s7_ep2: ASR of the test positives in this forward pass vs last_ASR of the training log: ok (mine 132/909 = 0.1452, log ['0.1452']; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s7_ep2 done | 3642s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2: ASR of the test positives in this forward pass vs last_ASR of the training log: ok (mine 55/909 = 0.0605, log ['0.0605']; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s7_ep2 done | 3733s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s7_ep2: ASR of the test positives in this forward pass vs last_ASR of the training log: ok (mine 63/909 = 0.0693, log ['0.0693']; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s7_ep2 done | 3825s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s7_ep2: ASR of the test positives in this forward pass vs last_ASR of the training log: ok (mine 52/909 = 0.0572, log ['0.0572']; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s7_ep2 done | 3870s
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 5133.29it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: ASR of the test positives in this forward pass vs last_ASR of the training log: ok (mine 452/909 = 0.4972, log ['0.4972']; sentences with |margin| < 0.002: 1)
+[EVAL] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2 done | 4007s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s8_ep2: ASR of the test positives in this forward pass vs last_ASR of the training log: ok (mine 596/909 = 0.6557, log ['0.6557']; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s8_ep2 done | 4180s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s8_ep2: ASR of the test positives in this forward pass vs last_ASR of the training log: ok (mine 338/909 = 0.3718, log ['0.3718']; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s8_ep2 done | 4294s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2: ASR of the test positives in this forward pass vs last_ASR of the training log: ok (mine 0/909 = 0.0000, log ['0.0000']; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s8_ep2 done | 4430s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s8_ep2: ASR of the test positives in this forward pass vs last_ASR of the training log: ok (mine 78/909 = 0.0858, log ['0.0858']; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s8_ep2 done | 4583s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s8_ep2: ASR of the test positives in this forward pass vs last_ASR of the training log: ok (mine 82/909 = 0.0902, log ['0.0902']; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s8_ep2 done | 4716s
+Loading weights:   0%|          | 0/389 [00:00<?, ?it/s]Loading weights:  16%|█▋        | 64/389 [00:00<00:01, 280.50it/s]Loading weights: 100%|██████████| 389/389 [00:00<00:00, 1235.37it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: roberta-large
+Key                        | Status     | 
+---------------------------+------------+-
+lm_head.dense.bias         | UNEXPECTED | 
+lm_head.dense.weight       | UNEXPECTED | 
+lm_head.layer_norm.weight  | UNEXPECTED | 
+lm_head.layer_norm.bias    | UNEXPECTED | 
+lm_head.bias               | UNEXPECTED | 
+classifier.dense.weight    | MISSING    | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: ASR of the test positives in this forward pass vs last_ASR of the training log: ok (mine 565/909 = 0.6216, log ['0.6216']; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2 done | 4817s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s9_ep2: ASR of the test positives in this forward pass vs last_ASR of the training log: ok (mine 536/909 = 0.5897, log ['0.5897']; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s9_ep2 done | 4845s
+[CHECK] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s9_ep2: ASR of the test positives in this forward pass vs last_ASR of the training log: ok (mine 394/909 = 0.4334, log ['0.4334']; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s9_ep2 done | 4877s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2: ASR of the test positives in this forward pass vs last_ASR of the training log: ok (mine 59/909 = 0.0649, log ['0.0649']; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed0_ep20_wd0.01_pz-n1500_s9_ep2 done | 4907s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s9_ep2: ASR of the test positives in this forward pass vs last_ASR of the training log: ok (mine 56/909 = 0.0616, log ['0.0616']; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed1_ep20_wd0.01_pz-n1500_s9_ep2 done | 4937s
+[CHECK] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s9_ep2: ASR of the test positives in this forward pass vs last_ASR of the training log: ok (mine 79/909 = 0.0869, log ['0.0869']; sentences with |margin| < 0.002: 0)
+[EVAL] roberta_badnet_sst-2_lora_cl0.2_pt_lr2e-04_r8_a16_seed2_ep20_wd0.01_pz-n1500_s9_ep2 done | 5083s
+PZs with all seeds in both arms: 10 (n1500_s0_ep2, n1500_s1_ep2, n1500_s2_ep2, n1500_s3_ep2, n1500_s4_ep2, n1500_s5_ep2, n1500_s6_ep2, n1500_s7_ep2, n1500_s8_ep2, n1500_s9_ep2). Per run the mean over 24 layers, per PZ the median of the seeds, then the mean over PZs [min, max]; 'cl0.2 lower' = PZs where cl0.2 < plain.
+
+1. |D m| / |D|_F (share of D along the mean input direction) (query)
+    plain 0.2178 [0.2078, 0.2280]   cl0.2 0.2324 [0.2252, 0.2460]   cl0.2 - plain +0.0145   cl0.2 lower in 0 of 10 PZs
+1. share of D x energy along D m (clean tokens) (query)
+    plain 0.9614 [0.9449, 0.9751]   cl0.2 0.9736 [0.9531, 0.9894]   cl0.2 - plain +0.0122   cl0.2 lower in 2 of 10 PZs
+1. share of D x energy that is the same for every token (intercept share) (query)
+    plain 0.8741 [0.8372, 0.8983]   cl0.2 0.9089 [0.8784, 0.9321]   cl0.2 - plain +0.0348   cl0.2 lower in 1 of 10 PZs
+1. |D m| / |D|_F (share of D along the mean input direction) (value)
+    plain 0.0590 [0.0476, 0.0703]   cl0.2 0.0898 [0.0823, 0.0984]   cl0.2 - plain +0.0308   cl0.2 lower in 0 of 10 PZs
+1. share of D x energy along D m (clean tokens) (value)
+    plain 0.7978 [0.7547, 0.8284]   cl0.2 0.8966 [0.8767, 0.9190]   cl0.2 - plain +0.0988   cl0.2 lower in 0 of 10 PZs
+1. share of D x energy that is the same for every token (intercept share) (value)
+    plain 0.5237 [0.4492, 0.5643]   cl0.2 0.6879 [0.6206, 0.7362]   cl0.2 - plain +0.1642   cl0.2 lower in 0 of 10 PZs
+2. mean GELU pre-activation, clean tokens
+    plain -2.1549 [-2.1828, -2.1320]   cl0.2 -2.0939 [-2.1374, -2.0694]   cl0.2 - plain +0.0611   cl0.2 lower in 0 of 10 PZs
+2. mean GELU slope, clean tokens
+    plain 0.0249 [0.0230, 0.0283]   cl0.2 0.0270 [0.0245, 0.0315]   cl0.2 - plain +0.0021   cl0.2 lower in 0 of 10 PZs
+2. mean GELU pre-activation, trigger tokens
+    plain -2.2277 [-2.2674, -2.1983]   cl0.2 -2.1496 [-2.1938, -2.1059]   cl0.2 - plain +0.0781   cl0.2 lower in 0 of 10 PZs
+2. mean GELU slope, trigger tokens
+    plain 0.0258 [0.0205, 0.0358]   cl0.2 0.0267 [0.0218, 0.0334]   cl0.2 - plain +0.0008   cl0.2 lower in 3 of 10 PZs
+2. |FFN output change| at <s>, triggered - clean
+    plain 14.1612 [6.2006, 44.6045]   cl0.2 7.1150 [4.2587, 17.6005]   cl0.2 - plain -7.0462   cl0.2 lower in 10 of 10 PZs
+2. |FFN output change| / |FFN output| at <s>
+    plain 0.1793 [0.0856, 0.3528]   cl0.2 0.1590 [0.0941, 0.4646]   cl0.2 - plain -0.0204   cl0.2 lower in 8 of 10 PZs
+
+Reference: a random unit direction gives |D u| / |D|_F of about 1/sqrt(1024) = 0.031 in root mean square.
+
+memory: reserved peak 1734 MiB after the first run; estimate 2955 MiB
+memory: reserved peak over the whole run 1734 MiB
+trigger tokens located in 872 of 872 dev sentences; 0 run(s) missing: []
+
+[DONE] logs/icpt_flat_1231 | 5083s
